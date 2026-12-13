@@ -42,3 +42,6 @@
 ## 快捷键冲突回归
 
 生产容器重新构建并通过健康检查，构建与 32 项单测通过。用 Chrome 运行 `node scripts/movement.mjs`，注入两种模拟拦截器。先注册的 document 捕获监听器未收到 WASD 和 Q，四个方向的位移正确，Q 可右键取消，正常释放后进入冷却。改为在游戏加载前由 window 捕获并吞掉全部字母键，确认 D 被拦截，方向右键和鼠标右键仍使小地图横坐标分别从 16 增至 30、从 30 增至 47，松开后停止。数字 2 与点击第三个技能图标后左键施法均进入冷却，4 键开始回城。未复现用户设备上的具体浮窗，无法确认拦截来源。[测试记录](artifacts/playtest/movement.json) · [技能与回城画面](artifacts/screenshots/controls.jpg)
+
+## 第二期回归
+一期正文与截图按原始版本保留。[二期实测报告](MOBILE_TEST_REPORT.md) 对照 0b34ae3 基线，覆盖双端、加速触控完整对局、三英雄键鼠与 Docker。最新回归证据写入 artifacts/mobile，不覆盖本报告引用的一期结果。

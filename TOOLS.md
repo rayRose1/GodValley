@@ -20,3 +20,21 @@
 官方 curated 目录此次列出 playwright 与 playwright-interactive，未列出独立 Game Studio 或 Develop Web Game。使用宿主 skill-installer 的 install-skill-from-github.py，参数为 `--repo openai/skills --path skills/.curated/playwright-interactive --dest .agents/skills`。SKILL.md SHA-256 为 `f6c1155d923e6ae3ccc12abfef2266f119f8e9546df2ddeee1f5eb369845a0a1`。本次直接读取完整说明。宿主 REPL 导入 Playwright 默认导出失败，改用项目 Node ESM 脚本在同一浏览器与页面复用会话，执行了清单、键鼠、视觉回看、尺寸验证与关闭会话。没有采用技能中关闭沙箱的建议。
 
 本机另有 Blender 4.5.14 LTS。评估 Three.js、GLB 和 Blender 后，首个角色使用精绘透明帧，在斜投影道路上的移动和攻击效果可用，选择 2.5D 全流程。没有使用或安装 GLB 工具、Python 依赖或额外语音服务。生成资产与音频再制作见 [资源清单](ASSETS.md)。
+
+## 第二期工具复核
+
+核对了 [OpenAI Skills 目录](https://github.com/openai/skills/tree/main/skills/.curated)、[Game Studio](https://github.com/openai/plugins/tree/main/plugins/game-studio)、[多触点处理](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events/Multi-touch_interaction)、[屏幕方向](https://developer.mozilla.org/en-US/docs/Web/API/ScreenOrientation/lock) 和 [nipplejs](https://github.com/yoannmoinet/nipplejs)。项目已有 Playwright Interactive，沿用其交互清单、显式视口、截图及边界复核方法，以本地 Node 脚本复用浏览器会话。无需安装额外技能、通用摇杆库或新的游戏引擎。Canvas 2D 与程序化矢量图覆盖本次需求。WebGL、Three.js 分析器、PWA 与 ImageGen 生成流程未启用。
+
+|来源与安装位置|用途及实测|限制|
+|---|---|---|
+|[Playwright 1.66.0](https://playwright.dev/docs/emulation)，项目 node_modules|设备视口、tap、Clock、Chrome CDP 多指与取消。见 [手势记录](artifacts/mobile/gestures/result.json)|移动模拟不含实体触摸硬件|
+|[Playwright 浏览器](https://playwright.dev/docs/browsers)，新增 .tools/playwright-browsers/webkit-2405，附带 ffmpeg-1013|WebKit 27.2 启动并通过 [72 组布局检查](artifacts/mobile/layout/webkit.json) 及 [生产访问](artifacts/mobile/deploy/lan.json)。附带 FFmpeg 未用于转码|WebKit 不能替代 iPhone Safari，CDP 多指仅在 Chrome 执行|
+|[Chrome 性能工具](https://developer.chrome.com/docs/devtools/performance)，已有系统 Chrome 158.0.8127.109|Performance、HeapProfiler、Memory 和帧间隔，见 [生产采样](artifacts/mobile/performance/mobile.json) 和 [完整局](artifacts/mobile/match/match.json)|短窗口、开发机数字，未测真机温度|
+|[移动测试脚本](scripts)，本项目二期源码|mobile-menu、mobile-layout、mobile-gestures、mobile-interrupt、mobile-match、mobile-benchmark、mobile-profile、mobile-performance、mobile-lan 均已运行。入口见 [README](README.md)|开发服使用 5173，生产验证使用 8090。带 Clock 的数据只验证逻辑|
+|[Docker Compose](https://docs.docker.com/compose/)，已有 Docker Desktop，新增 scripts/lan.sh 与 docker-compose.lan.yml|仅增加指定私有地址的同容器映射，见 [监听记录](artifacts/mobile/deploy/ports.txt)|手机须能访问该私网|
+
+首次下载受限于 DNS，使用官方 CDN 安装到项目缓存后，修正了浏览器加载顺序，先设置 PLAYWRIGHT_BROWSERS_PATH 再导入 Playwright。已有依赖只需执行下列命令补 WebKit。新环境可用 sh scripts/setup-tools.sh。浏览器缓存保持忽略，未安装全局包或修改系统配置。
+
+```sh
+PLAYWRIGHT_BROWSERS_PATH="$PWD/.tools/playwright-browsers" ./node_modules/.bin/playwright install webkit
+```

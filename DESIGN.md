@@ -12,3 +12,6 @@
 |战斗与 HUD|[姿态](assets/concept/yan.png)、[图标](assets/concept/icons.png)|[切片](artifacts/tool-verification/slash.jpg)、[团战](artifacts/screenshots/combat2.jpg)|
 
 构图采用界面与战斗切片直接定稿。屏幕中心保留战场，左上小地图、上方比分、左下成长、中下技能、右下商店。玩家绿血条，友军蓝色，敌方红色，中立黄色。小兵攻速与命中时刻由模拟驱动。攻击四帧在约 0.15 秒进入伸展，受击高亮约 0.08 秒，死亡转倒地后淡出。场景按图集落地，没有将战场概念画用作整幅背景。高频特效使用 256 个循环槽，地面区域与在途飞行物直接按实体位置绘制。
+
+## 第二期 · 触控布局
+[移动设计](MOBILE_DESIGN.md) 说明投影、交互和性能参数。触控画面把主角留在水平 45% 附近，右侧留出进攻方向。摇杆和普攻用鎏金刻度、青玉与朱红区分，冷却保留技能底图。见 [移动瞄准](artifacts/mobile/gestures/move-aim.jpg)、[团战](artifacts/mobile/performance/battle-0.jpg) 和 [竖屏选将](artifacts/mobile/layout/webkit-pick-390.jpg)。
