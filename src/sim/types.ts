@@ -3,9 +3,10 @@ export type Team = 0 | 1 | 2 // 蓝 红 中立
 export type Kind = 'hero' | 'tower' | 'core' | 'melee' | 'ranged' | 'wolf' | 'golem'
 export type Vec = { x: number; y: number }
 export type Disc = Vec & { r: number }
+export type AttackPriority = 'auto' | 'creep' | 'siege'
 export type Action =
   | ({ type: 'move' | 'aim' } & Vec)
-  | { type: 'attack'; down: boolean }
+  | { type: 'attack'; down: boolean; priority?: AttackPriority }
   | { type: 'cast' | 'buy'; index: number }
   | { type: 'stop' | 'recall' }
 export interface Unit extends Disc {

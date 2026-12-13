@@ -1,4 +1,5 @@
-import type { Action, Kind, Role, Team, Vec } from './types'
+import type { Action, AttackPriority, Kind, Role, Team, Vec } from './types'
+import { selectTarget } from '../target'
 import { Combat, canSee, inReach } from './combat'
 import { Actor } from './unit'
 import { BUSHES, FOUNTAINS } from './config'
@@ -15,6 +16,7 @@ export class World extends Combat {
   private seq = 0
   private move: Vec = { x: 0, y: 0 }
   private attacking = false
+  private priority?: AttackPriority
   private carry = 0
   private ticks = 0
   private nextWave = 2
@@ -85,6 +87,7 @@ export class World extends Combat {
         break
       case 'attack':
         this.attacking = cmd.down
+        this.priority = cmd.down ? cmd.priority : undefined
         if (cmd.down && p.alive) {
           p.recall = 0
           this.control(p)
@@ -106,6 +109,7 @@ export class World extends Combat {
         break
       case 'stop':
         this.attacking = false
+        this.priority = undefined
         this.move = { x: 0, y: 0 }
         p.recall = 0
         break
@@ -118,6 +122,11 @@ export class World extends Combat {
     const { x, y } = this.move
     u.direction = x || y ? Math.atan2(y, x) : null
     if (!u.lock) u.angle = u.direction ?? angle(u, this.aim)
+    // 普攻选敌和技能预瞄互相独立。仅显式要求辅助瞄准时替换光标选敌。
+    if (this.priority) {
+      u.target = selectTarget(u, this.units, this.priority)?.id ?? 0
+      return
+    }
     let best = Infinity
     u.target = 0
     for (const v of this.units) {

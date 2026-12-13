@@ -1,0 +1,180 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import { Y } from '../src/camera'
+import { HEROES, World, type Role } from '../src/sim'
+import { dist } from '../src/sim/navigation'
+import { Actor } from '../src/sim/unit'
+import { selectTarget } from '../src/target'
+import { direction, TouchInput } from '../src/touch'
+
+afterEach(() => vi.unstubAllGlobals())
+
+it('摇杆补偿镜头纵深，360 个方向等速，零向量停步', () => {
+  expect(direction(0, 0)).toEqual({ x: 0, y: 0 })
+  for (let i = 0; i < 360; i++) {
+    const a = (i * Math.PI) / 180
+    const d = direction(240 * Math.cos(a), 240 * Math.sin(a))
+    expect(Math.hypot(d.x, d.y)).toBeCloseTo(1)
+    expect(Math.cos(Math.atan2(d.y * Y, d.x) - a)).toBeCloseTo(1)
+  }
+})
+
+it('智能普攻优先级、目标黏性、技能过滤和目标失效', () => {
+  const p = new Actor(1, 'hero', 0, 1, 50, 16)
+  const first = new Actor(2, 'hero', 1, 0, 55, 16)
+  const second = new Actor(3, 'hero', 1, 0, 55.5, 16)
+  const soldier = new Actor(4, 'melee', 1, 0, 51, 16)
+  const tower = new Actor(5, 'tower', 1, 0, 56, 16)
+  const wolf = new Actor(6, 'wolf', 2, 0, 53, 17)
+  const core = new Actor(7, 'core', 1, 0, 57, 16)
+  core.protected = true
+  const units = [first, second, soldier, tower, wolf, core, p]
+  const auto = () => selectTarget(p, units, 'auto')
+  expect(auto()).toBe(first)
+  second.hp = 1
+  expect(auto()).toBe(second)
+  p.target = second.id
+  second.hp = second.maxHp
+  expect(auto()).toBe(second)
+  expect(selectTarget(p, units, 'creep')).toBe(soldier)
+  expect(selectTarget(p, units, 'siege')).toBe(tower)
+  first.hidden = true
+  second.hp = 0
+  expect(auto()).toBe(soldier)
+  soldier.x = 90
+  expect(auto()).toBe(tower)
+  expect(selectTarget(p, units, 'auto', HEROES[p.role].skills[0])).toBe(wolf)
+  tower.hp = 0
+  expect(auto()).toBe(wolf)
+  core.protected = false
+  expect(auto()).toBe(core)
+})
+
+// 仅替代 DOM 几何与捕获接口。浏览器事件派发由 Playwright 另测。
+function controls(role: Role = 1, stick: 'fixed' | 'floating' = 'fixed') {
+  vi.stubGlobal('innerWidth', 844)
+  vi.stubGlobal('innerHeight', 390)
+  const w = new World(role)
+  const p = w.player
+  const send = vi.fn((a: Parameters<World['action']>[0]) => w.action(a))
+  const input = new TouchInput(w, send, { stick, sensitivity: 100 }, vi.fn())
+  const nodes = new Map<string, ReturnType<typeof node>>()
+  function node(id: string, left: number, top: number, width: number, skill?: number) {
+    return {
+      id,
+      dataset: { skill },
+      style: {} as CSSStyleDeclaration,
+      classList: { add: vi.fn(), remove: vi.fn(), toggle: vi.fn() },
+      getBoundingClientRect: () => ({ left, top, width, height: width }),
+      setPointerCapture: vi.fn(),
+      hasPointerCapture: () => true,
+      releasePointerCapture: vi.fn(),
+      querySelector: (key: string): unknown => nodes.get(key),
+      closest: (key: string): unknown => (key === '#hud' ? nodes.get(key) : nodes.get('#' + id)),
+    }
+  }
+  const knob = node('knob', 0, 0, 36)
+  const base = node('stick', 40, 220, 120)
+  const elements = [
+    node('hud', 0, 0, 844),
+    node('cancel', 670, 70, 60),
+    node('stickZone', 0, 170, 200),
+    base,
+    knob,
+    node('attack', 740, 290, 80),
+    ...[0, 1, 2].map((i) => node('skill' + i, 600, 260, 60, i)),
+  ]
+  for (const el of elements) nodes.set('#' + el.id, el)
+  const finger = (pointerId: number, clientX: number, clientY: number, target = '') =>
+    ({
+      pointerId,
+      clientX,
+      clientY,
+      target: nodes.get('#' + target),
+      button: 0,
+      preventDefault: vi.fn(),
+    }) as unknown as PointerEvent
+  return { input, w, p, finger, knob, base, send }
+}
+
+it.each(['fixed', 'floating'] as const)('%s 摇杆死区、超出半径、指针取消、技能跨区和松手', (mode) => {
+  const { input, w, p, finger, knob, base } = controls(1, mode)
+  const x = mode === 'fixed' ? 100 : 155
+  input.down(finger(11, x, 280, 'stickZone'))
+  if (mode === 'floating') expect(base.style.left).toBe('140px')
+  input.move(finger(11, x + 2, 280))
+  w.step(0.1)
+  expect(p.x).toBe(3)
+  input.move(finger(11, x + 200, 280))
+  expect(parseFloat(knob.style.translate)).toBeCloseTo(43.2)
+  input.down(finger(19, 630, 290, 'skill1'))
+  input.move(finger(19, 700, 100))
+  expect(input.invalid).toBe(true)
+  input.up(finger(19, 700, 100))
+  expect(p.cd[1]).toBe(0)
+  expect(input.preview).toBe(-1)
+  w.step(0.1)
+  expect(p.x).toBeGreaterThan(3)
+  input.down(finger(21, 630, 290, 'skill1'))
+  input.move(finger(21, 100, 280))
+  input.cancel(finger(11, 0, 0))
+  expect(knob.style.translate).toBe('')
+  expect(input.preview).toBe(1)
+  const stopped = p.x
+  w.step(0.1)
+  expect(p.x).toBe(stopped)
+  input.up(finger(21, 100, 280))
+  expect(w.zones).toHaveLength(1)
+  expect(dist(p, w.zones[0])).toBeCloseTo(8)
+})
+
+it('目标失效、触点取消、出屏或重置都不会施法', () => {
+  const { input, p, w, finger } = controls()
+  const skill = finger(2, 630, 290, 'skill0')
+  const enemy = w.heroes[3]
+  enemy.x = 6
+  input.down(skill)
+  expect(input.invalid).toBe(false)
+  enemy.hidden = true
+  input.up(skill)
+  for (const op of ['cancel', 'outside', 'reset']) {
+    input.down(skill)
+    input.move(finger(2, 690, 290))
+    if (op === 'cancel') input.cancel(skill)
+    else if (op === 'outside') input.move(finger(2, 845, 290))
+    else input.reset()
+    input.up(finger(2, 690, 290))
+    expect(input.preview).toBe(-1)
+  }
+  expect(p.cd[0]).toBe(0)
+  expect(w.projectiles).toHaveLength(0)
+})
+
+it.each([0, 1, 2] as const)('英雄 %i 的三个技能均经过同一指令入口，每触点只触发一次', (role) => {
+  for (const i of [0, 1, 2]) {
+    const { input, p, w, finger, send } = controls(role)
+    w.heroes[3].x = 5
+    const e = finger(3, 630, 290, 'skill' + i)
+    input.down(e)
+    input.up(e)
+    input.up(e)
+    expect(p.cd[i]).toBe(HEROES[role].skills[i].cd)
+    expect(send.mock.calls.filter(([a]) => a.type === 'cast')).toHaveLength(1)
+  }
+})
+
+it('长按以原攻速攻击，瞄准不会抢夺普攻目标，取消后停攻', () => {
+  const { input, p, w, finger } = controls()
+  const foe = w.heroes[3]
+  foe.x = 7
+  w.units = [p, foe]
+  w.buildings = []
+  input.down(finger(4, 780, 320, 'attack'))
+  input.down(finger(7, 630, 290, 'skill1'))
+  input.move(finger(7, 500, 290))
+  w.step(2.1)
+  expect(p.target).toBe(foe.id)
+  input.cancel(finger(4, 780, 320))
+  expect(input.preview).toBe(1)
+  w.step(2)
+  expect(w.events.filter((e) => e.id === p.id && e.type === 'bolt')).toHaveLength(3)
+})

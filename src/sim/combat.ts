@@ -19,6 +19,12 @@ interface Field extends Zone {
 export const reduced = (n: number, def: number) => Math.max(1, Math.round((n * 100) / (100 + def)))
 export const inReach = (u: Actor, v: Actor) => dist(u, v) <= u.range + v.r
 export const canSee = (u: Actor, v: Actor) => v.alive && u.team !== v.team && !v.hidden && !v.protected
+export const canCast = (u: Actor, index: number) =>
+  u.alive &&
+  !!HEROES[u.role].skills[index] &&
+  u.cd[index] === 0 &&
+  !u.dash &&
+  !(u.anim.startsWith('skill') && u.lock > 0.19)
 
 export class Combat {
   units: Actor[] = []
@@ -169,9 +175,8 @@ export class Combat {
     })
   }
   cast(u: Actor, index: number, aim: Vec) {
+    if (!canCast(u, index)) return false
     const sk = HEROES[u.role]!.skills[index]
-    if (!u.alive || !sk || u.cd[index]! > 0 || u.dash || (u.anim.startsWith('skill') && u.lock > 0.19))
-      return false
     const a = angle(u, aim)
     u.cd[index] = sk.cd
     u.recall = u.windup = 0
