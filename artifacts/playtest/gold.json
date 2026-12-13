@@ -1,0 +1,240 @@
+{
+  "chrome": "158.0.8127.109",
+  "errors": [],
+  "views": [
+    {
+      "name": "home",
+      "width": 1366,
+      "height": 768,
+      "clipped": []
+    },
+    {
+      "name": "pick",
+      "width": 1366,
+      "height": 768,
+      "clipped": []
+    },
+    {
+      "name": "battle",
+      "width": 1366,
+      "height": 768,
+      "clipped": []
+    }
+  ],
+  "controls": [
+    "guide, keys, mute, sliders, quality, back"
+  ],
+  "rounds": [],
+  "manual": [
+    {
+      "time": 15.333333333333334,
+      "winner": null,
+      "trace": {
+        "self.buy": 1,
+        "self.recall": 1,
+        "self.spawn": 1,
+        "pierce": 2,
+        "missile": 3,
+        "damage": 93,
+        "arrowHit": 21,
+        "warn": 3,
+        "rain": 2,
+        "dash": 1,
+        "ice": 2,
+        "wind": 1,
+        "star": 2,
+        "hit": 22,
+        "bow": 20,
+        "fire": 1,
+        "slash": 2,
+        "sword": 16,
+        "kill": 1,
+        "death": 3,
+        "level": 5,
+        "bolt": 4,
+        "tower": 1,
+        "self.sword": 3,
+        "target.hero": 1,
+        "self.damage": 8,
+        "self.hurt": 8,
+        "self.hit": 2,
+        "self.slash": 1,
+        "self.dash": 1,
+        "target.melee": 2,
+        "self.warn": 1,
+        "self.fire": 1,
+        "self.kill": 2,
+        "self.level": 2,
+        "self.gold": 6
+      },
+      "frames": 913,
+      "fps": 58.09070548713308,
+      "player": {
+        "id": 1,
+        "kind": "hero",
+        "team": 0,
+        "role": 0,
+        "x": 48.47498808729325,
+        "y": 13.72532590452014,
+        "r": 0.53,
+        "name": "苍炎",
+        "hp": 1260,
+        "maxHp": 1656,
+        "atk": 108,
+        "def": 58,
+        "speed": 6.449999999999999,
+        "range": 2.15,
+        "rate": 1.18,
+        "power": 1,
+        "level": 3,
+        "xp": 230,
+        "nextXp": 290,
+        "gold": 638,
+        "earned": 998,
+        "kills": 2,
+        "deaths": 0,
+        "assists": 0,
+        "damage": 2319,
+        "items": [
+          3
+        ],
+        "cd": [
+          1.0833333333333437,
+          4.500000000000009,
+          19.01666666666678
+        ],
+        "attackCd": 0,
+        "respawn": 0,
+        "recall": 0,
+        "angle": -4.396592621089591e-8,
+        "moving": false,
+        "anim": "idle",
+        "animTime": 0.5166666666666666,
+        "hit": 0,
+        "slow": 0,
+        "hidden": false,
+        "protected": false,
+        "state": "advance",
+        "target": 0,
+        "home": {
+          "x": 3,
+          "y": 14.35
+        },
+        "think": 0,
+        "reveal": 1.3333333333333357,
+        "lock": 0,
+        "windup": 0,
+        "retreat": 0,
+        "nextBuy": 0,
+        "contributors": {},
+        "direction": null
+      },
+      "audio": {
+        "state": "running",
+        "scene": "battle",
+        "musicPlaying": true,
+        "musicTime": 15.557333333333334,
+        "activeEffects": 2,
+        "music": 0.47,
+        "sound": 0.75,
+        "muted": false,
+        "decoded": [
+          "click",
+          "sword",
+          "dash",
+          "slash",
+          "bolt",
+          "bow",
+          "fire",
+          "missile",
+          "pierce",
+          "start",
+          "hit",
+          "ice",
+          "arrowHit",
+          "wind",
+          "hurt",
+          "star",
+          "level",
+          "rain",
+          "buy",
+          "gold",
+          "death",
+          "kill",
+          "tower",
+          "crystal",
+          "warn",
+          "collapse",
+          "recall",
+          "spawn",
+          "lobby",
+          "battle"
+        ],
+        "failed": [],
+        "played": {
+          "click": 8,
+          "lobby": 2,
+          "start": 1,
+          "battle": 1,
+          "buy": 1,
+          "recall": 1,
+          "spawn": 1,
+          "bow": 9,
+          "sword": 14,
+          "hit": 15,
+          "arrowHit": 12,
+          "bolt": 3,
+          "missile": 1,
+          "tower": 1,
+          "slash": 2,
+          "hurt": 8,
+          "level": 2,
+          "dash": 1,
+          "warn": 1,
+          "fire": 1,
+          "kill": 1,
+          "death": 1,
+          "gold": 3
+        }
+      },
+      "scores": [
+        2,
+        1
+      ],
+      "preview": -1,
+      "buildings": [
+        [
+          "tower",
+          0,
+          5400
+        ],
+        [
+          "tower",
+          0,
+          5400
+        ],
+        [
+          "core",
+          0,
+          6900
+        ],
+        [
+          "tower",
+          1,
+          5400
+        ],
+        [
+          "tower",
+          1,
+          5400
+        ],
+        [
+          "core",
+          1,
+          6900
+        ]
+      ],
+      "units": 21
+    }
+  ]
+}

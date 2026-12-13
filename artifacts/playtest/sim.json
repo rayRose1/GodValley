@@ -1,0 +1,1121 @@
+[
+  {
+    "mode": "idle",
+    "role": "苍炎",
+    "seconds": 398.67,
+    "winner": 1,
+    "score": [
+      16,
+      13
+    ],
+    "players": [
+      {
+        "player": true,
+        "name": "苍炎",
+        "team": 0,
+        "level": 6,
+        "kills": 0,
+        "deaths": 0,
+        "assists": 0,
+        "earned": 2588,
+        "items": [],
+        "damage": 0
+      },
+      {
+        "player": false,
+        "name": "星璃",
+        "team": 0,
+        "level": 12,
+        "kills": 7,
+        "deaths": 7,
+        "assists": 7,
+        "earned": 6109,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1,
+          4
+        ],
+        "damage": 52409
+      },
+      {
+        "player": false,
+        "name": "风羽",
+        "team": 0,
+        "level": 12,
+        "kills": 9,
+        "deaths": 6,
+        "assists": 7,
+        "earned": 6469,
+        "items": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 63907
+      },
+      {
+        "player": false,
+        "name": "苍炎",
+        "team": 1,
+        "level": 10,
+        "kills": 0,
+        "deaths": 6,
+        "assists": 2,
+        "earned": 4236,
+        "items": [
+          3,
+          0,
+          2,
+          1,
+          5,
+          4
+        ],
+        "damage": 21771
+      },
+      {
+        "player": false,
+        "name": "星璃",
+        "team": 1,
+        "level": 12,
+        "kills": 9,
+        "deaths": 4,
+        "assists": 3,
+        "earned": 6883,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1,
+          4
+        ],
+        "damage": 47370
+      },
+      {
+        "player": false,
+        "name": "风羽",
+        "team": 1,
+        "level": 12,
+        "kills": 4,
+        "deaths": 6,
+        "assists": 6,
+        "earned": 5181,
+        "items": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 47182
+      }
+    ],
+    "states": [
+      "advance",
+      "fight",
+      "kite",
+      "retreat",
+      "cover",
+      "dead",
+      "clear",
+      "siege"
+    ],
+    "maxPopulation": 34,
+    "counts": {
+      "pierce": 75,
+      "missile": 82,
+      "damage": 2596,
+      "arrowHit": 952,
+      "warn": 35,
+      "rain": 25,
+      "dash": 8,
+      "ice": 48,
+      "wind": 6,
+      "star": 26,
+      "hit": 728,
+      "bow": 949,
+      "fire": 9,
+      "slash": 26,
+      "sword": 356,
+      "kill": 29,
+      "death": 32,
+      "level": 58,
+      "bolt": 237,
+      "tower": 125,
+      "spawn": 31,
+      "collapse": 3,
+      "gold": 4,
+      "crystal": 1
+    },
+    "timeline": [
+      {
+        "at": 235.2,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 36
+      },
+      {
+        "at": 349.2,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 22
+      },
+      {
+        "at": 390.5,
+        "name": "红方镇界塔已摧毁",
+        "position": 64
+      },
+      {
+        "at": 398.67,
+        "name": "蓝方水晶已摧毁",
+        "position": 8
+      }
+    ],
+    "playerAttacks": {}
+  },
+  {
+    "mode": "idle",
+    "role": "星璃",
+    "seconds": 337.68,
+    "winner": 1,
+    "score": [
+      7,
+      19
+    ],
+    "players": [
+      {
+        "player": false,
+        "name": "苍炎",
+        "team": 0,
+        "level": 10,
+        "kills": 3,
+        "deaths": 10,
+        "assists": 1,
+        "earned": 4018,
+        "items": [
+          3,
+          0,
+          2,
+          1,
+          5,
+          4
+        ],
+        "damage": 31876
+      },
+      {
+        "player": true,
+        "name": "星璃",
+        "team": 0,
+        "level": 6,
+        "kills": 0,
+        "deaths": 0,
+        "assists": 0,
+        "earned": 2295,
+        "items": [],
+        "damage": 0
+      },
+      {
+        "player": false,
+        "name": "风羽",
+        "team": 0,
+        "level": 10,
+        "kills": 4,
+        "deaths": 9,
+        "assists": 0,
+        "earned": 3939,
+        "items": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 37678
+      },
+      {
+        "player": false,
+        "name": "苍炎",
+        "team": 1,
+        "level": 11,
+        "kills": 2,
+        "deaths": 4,
+        "assists": 8,
+        "earned": 4329,
+        "items": [
+          3,
+          0,
+          2,
+          1,
+          5,
+          4
+        ],
+        "damage": 23096
+      },
+      {
+        "player": false,
+        "name": "星璃",
+        "team": 1,
+        "level": 12,
+        "kills": 10,
+        "deaths": 2,
+        "assists": 8,
+        "earned": 6844,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1,
+          4
+        ],
+        "damage": 41690
+      },
+      {
+        "player": false,
+        "name": "风羽",
+        "team": 1,
+        "level": 12,
+        "kills": 7,
+        "deaths": 1,
+        "assists": 10,
+        "earned": 6441,
+        "items": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 46246
+      }
+    ],
+    "states": [
+      "advance",
+      "fight",
+      "kite",
+      "retreat",
+      "dead",
+      "clear",
+      "cover",
+      "siege"
+    ],
+    "maxPopulation": 32,
+    "counts": {
+      "pierce": 69,
+      "rain": 25,
+      "dash": 26,
+      "damage": 2120,
+      "missile": 44,
+      "slash": 54,
+      "ice": 22,
+      "warn": 33,
+      "arrowHit": 862,
+      "bow": 882,
+      "fire": 21,
+      "bolt": 169,
+      "sword": 407,
+      "star": 12,
+      "hit": 695,
+      "kill": 26,
+      "death": 27,
+      "level": 55,
+      "wind": 16,
+      "spawn": 25,
+      "tower": 141,
+      "collapse": 2,
+      "gold": 10,
+      "crystal": 1
+    },
+    "timeline": [
+      {
+        "at": 130.3,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 36
+      },
+      {
+        "at": 201.9,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 22
+      },
+      {
+        "at": 337.68,
+        "name": "蓝方水晶已摧毁",
+        "position": 8
+      }
+    ],
+    "playerAttacks": {}
+  },
+  {
+    "mode": "idle",
+    "role": "风羽",
+    "seconds": 301.45,
+    "winner": 1,
+    "score": [
+      3,
+      20
+    ],
+    "players": [
+      {
+        "player": false,
+        "name": "苍炎",
+        "team": 0,
+        "level": 9,
+        "kills": 1,
+        "deaths": 10,
+        "assists": 1,
+        "earned": 3340,
+        "items": [
+          3,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 22011
+      },
+      {
+        "player": false,
+        "name": "星璃",
+        "team": 0,
+        "level": 9,
+        "kills": 2,
+        "deaths": 9,
+        "assists": 0,
+        "earned": 3323,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1
+        ],
+        "damage": 32068
+      },
+      {
+        "player": true,
+        "name": "风羽",
+        "team": 0,
+        "level": 6,
+        "kills": 0,
+        "deaths": 1,
+        "assists": 0,
+        "earned": 2262,
+        "items": [],
+        "damage": 0
+      },
+      {
+        "player": false,
+        "name": "苍炎",
+        "team": 1,
+        "level": 11,
+        "kills": 3,
+        "deaths": 1,
+        "assists": 7,
+        "earned": 4417,
+        "items": [
+          3,
+          0,
+          2,
+          1,
+          5,
+          4
+        ],
+        "damage": 17684
+      },
+      {
+        "player": false,
+        "name": "星璃",
+        "team": 1,
+        "level": 12,
+        "kills": 6,
+        "deaths": 1,
+        "assists": 11,
+        "earned": 5753,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1,
+          4
+        ],
+        "damage": 32718
+      },
+      {
+        "player": false,
+        "name": "风羽",
+        "team": 1,
+        "level": 12,
+        "kills": 11,
+        "deaths": 1,
+        "assists": 9,
+        "earned": 6877,
+        "items": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 49289
+      }
+    ],
+    "states": [
+      "advance",
+      "fight",
+      "kite",
+      "retreat",
+      "dead",
+      "clear",
+      "siege",
+      "cover"
+    ],
+    "maxPopulation": 31,
+    "counts": {
+      "pierce": 36,
+      "dash": 16,
+      "warn": 38,
+      "damage": 1894,
+      "rain": 14,
+      "ice": 32,
+      "fire": 17,
+      "slash": 46,
+      "missile": 62,
+      "bow": 669,
+      "star": 21,
+      "hit": 708,
+      "sword": 373,
+      "arrowHit": 634,
+      "bolt": 207,
+      "kill": 23,
+      "death": 23,
+      "level": 53,
+      "spawn": 22,
+      "tower": 116,
+      "wind": 7,
+      "collapse": 2,
+      "gold": 17,
+      "hurt": 19,
+      "crystal": 1
+    },
+    "timeline": [
+      {
+        "at": 128.1,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 36
+      },
+      {
+        "at": 170.7,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 22
+      },
+      {
+        "at": 301.45,
+        "name": "蓝方水晶已摧毁",
+        "position": 8
+      }
+    ],
+    "playerAttacks": {}
+  },
+  {
+    "mode": "pilot",
+    "role": "苍炎",
+    "seconds": 452.87,
+    "winner": 0,
+    "score": [
+      22,
+      17
+    ],
+    "players": [
+      {
+        "player": true,
+        "name": "苍炎",
+        "team": 0,
+        "level": 12,
+        "kills": 2,
+        "deaths": 11,
+        "assists": 9,
+        "earned": 5464,
+        "items": [
+          3,
+          0,
+          5,
+          1,
+          2,
+          4
+        ],
+        "damage": 42236
+      },
+      {
+        "player": false,
+        "name": "星璃",
+        "team": 0,
+        "level": 12,
+        "kills": 8,
+        "deaths": 3,
+        "assists": 14,
+        "earned": 8495,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1,
+          4
+        ],
+        "damage": 71157
+      },
+      {
+        "player": false,
+        "name": "风羽",
+        "team": 0,
+        "level": 12,
+        "kills": 12,
+        "deaths": 3,
+        "assists": 9,
+        "earned": 8741,
+        "items": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 74424
+      },
+      {
+        "player": false,
+        "name": "苍炎",
+        "team": 1,
+        "level": 12,
+        "kills": 4,
+        "deaths": 11,
+        "assists": 7,
+        "earned": 5543,
+        "items": [
+          3,
+          0,
+          2,
+          1,
+          5,
+          4
+        ],
+        "damage": 38259
+      },
+      {
+        "player": false,
+        "name": "星璃",
+        "team": 1,
+        "level": 12,
+        "kills": 10,
+        "deaths": 6,
+        "assists": 6,
+        "earned": 7812,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1,
+          4
+        ],
+        "damage": 61655
+      },
+      {
+        "player": false,
+        "name": "风羽",
+        "team": 1,
+        "level": 12,
+        "kills": 3,
+        "deaths": 5,
+        "assists": 8,
+        "earned": 6568,
+        "items": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 68932
+      }
+    ],
+    "states": [
+      "advance",
+      "fight",
+      "kite",
+      "retreat",
+      "dead",
+      "clear",
+      "cover",
+      "siege"
+    ],
+    "maxPopulation": 34,
+    "counts": {
+      "buy": 6,
+      "pierce": 91,
+      "missile": 103,
+      "damage": 2989,
+      "arrowHit": 970,
+      "rain": 33,
+      "hurt": 284,
+      "ice": 57,
+      "dash": 33,
+      "hit": 842,
+      "warn": 58,
+      "wind": 14,
+      "bow": 962,
+      "fire": 29,
+      "slash": 66,
+      "bolt": 337,
+      "star": 29,
+      "sword": 394,
+      "kill": 39,
+      "death": 40,
+      "level": 66,
+      "gold": 61,
+      "spawn": 46,
+      "recall": 13,
+      "tower": 109,
+      "collapse": 4,
+      "crystal": 1
+    },
+    "timeline": [
+      {
+        "at": 201.5,
+        "name": "红方镇界塔已摧毁",
+        "position": 64
+      },
+      {
+        "at": 321.4,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 36
+      },
+      {
+        "at": 377.7,
+        "name": "红方镇界塔已摧毁",
+        "position": 78
+      },
+      {
+        "at": 381.5,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 22
+      },
+      {
+        "at": 452.87,
+        "name": "红方水晶已摧毁",
+        "position": 92
+      }
+    ],
+    "playerAttacks": {
+      "hero": 30,
+      "wolf": 1,
+      "minion": 21,
+      "tower": 6,
+      "core": 3
+    }
+  },
+  {
+    "mode": "pilot",
+    "role": "星璃",
+    "seconds": 469.12,
+    "winner": 1,
+    "score": [
+      19,
+      17
+    ],
+    "players": [
+      {
+        "player": false,
+        "name": "苍炎",
+        "team": 0,
+        "level": 12,
+        "kills": 2,
+        "deaths": 9,
+        "assists": 6,
+        "earned": 5249,
+        "items": [
+          3,
+          0,
+          2,
+          1,
+          5,
+          4
+        ],
+        "damage": 35808
+      },
+      {
+        "player": true,
+        "name": "星璃",
+        "team": 0,
+        "level": 12,
+        "kills": 8,
+        "deaths": 3,
+        "assists": 7,
+        "earned": 7109,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1,
+          4
+        ],
+        "damage": 72785
+      },
+      {
+        "player": false,
+        "name": "风羽",
+        "team": 0,
+        "level": 12,
+        "kills": 9,
+        "deaths": 5,
+        "assists": 7,
+        "earned": 7143,
+        "items": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 74200
+      },
+      {
+        "player": false,
+        "name": "苍炎",
+        "team": 1,
+        "level": 12,
+        "kills": 6,
+        "deaths": 9,
+        "assists": 4,
+        "earned": 6121,
+        "items": [
+          3,
+          0,
+          2,
+          1,
+          5,
+          4
+        ],
+        "damage": 41791
+      },
+      {
+        "player": false,
+        "name": "星璃",
+        "team": 1,
+        "level": 12,
+        "kills": 5,
+        "deaths": 6,
+        "assists": 8,
+        "earned": 6832,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1,
+          4
+        ],
+        "damage": 63941
+      },
+      {
+        "player": false,
+        "name": "风羽",
+        "team": 1,
+        "level": 12,
+        "kills": 6,
+        "deaths": 4,
+        "assists": 7,
+        "earned": 7232,
+        "items": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 73784
+      }
+    ],
+    "states": [
+      "advance",
+      "fight",
+      "kite",
+      "dead",
+      "retreat",
+      "clear",
+      "siege",
+      "cover"
+    ],
+    "maxPopulation": 34,
+    "counts": {
+      "buy": 6,
+      "rain": 35,
+      "damage": 3254,
+      "hurt": 112,
+      "missile": 102,
+      "dash": 26,
+      "warn": 60,
+      "sword": 461,
+      "ice": 57,
+      "wind": 12,
+      "pierce": 99,
+      "hit": 919,
+      "fire": 28,
+      "arrowHit": 1122,
+      "slash": 68,
+      "bow": 1094,
+      "star": 32,
+      "bolt": 312,
+      "kill": 36,
+      "death": 39,
+      "level": 66,
+      "gold": 83,
+      "recall": 32,
+      "spawn": 60,
+      "tower": 135,
+      "collapse": 3,
+      "crystal": 1
+    },
+    "timeline": [
+      {
+        "at": 361.4,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 36
+      },
+      {
+        "at": 390,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 22
+      },
+      {
+        "at": 398.6,
+        "name": "红方镇界塔已摧毁",
+        "position": 64
+      },
+      {
+        "at": 469.12,
+        "name": "蓝方水晶已摧毁",
+        "position": 8
+      }
+    ],
+    "playerAttacks": {
+      "hero": 59,
+      "minion": 77,
+      "tower": 15
+    }
+  },
+  {
+    "mode": "pilot",
+    "role": "风羽",
+    "seconds": 467.28,
+    "winner": 0,
+    "score": [
+      19,
+      22
+    ],
+    "players": [
+      {
+        "player": false,
+        "name": "苍炎",
+        "team": 0,
+        "level": 12,
+        "kills": 1,
+        "deaths": 11,
+        "assists": 12,
+        "earned": 5831,
+        "items": [
+          3,
+          0,
+          2,
+          1,
+          5,
+          4
+        ],
+        "damage": 48850
+      },
+      {
+        "player": false,
+        "name": "星璃",
+        "team": 0,
+        "level": 12,
+        "kills": 12,
+        "deaths": 6,
+        "assists": 5,
+        "earned": 8031,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1,
+          4
+        ],
+        "damage": 77867
+      },
+      {
+        "player": true,
+        "name": "风羽",
+        "team": 0,
+        "level": 12,
+        "kills": 6,
+        "deaths": 5,
+        "assists": 11,
+        "earned": 7230,
+        "items": [
+          3,
+          4,
+          0,
+          5,
+          2,
+          1
+        ],
+        "damage": 63196
+      },
+      {
+        "player": false,
+        "name": "苍炎",
+        "team": 1,
+        "level": 12,
+        "kills": 8,
+        "deaths": 9,
+        "assists": 6,
+        "earned": 6565,
+        "items": [
+          3,
+          0,
+          2,
+          1,
+          5,
+          4
+        ],
+        "damage": 47251
+      },
+      {
+        "player": false,
+        "name": "星璃",
+        "team": 1,
+        "level": 12,
+        "kills": 4,
+        "deaths": 5,
+        "assists": 12,
+        "earned": 6972,
+        "items": [
+          3,
+          5,
+          0,
+          2,
+          1,
+          4
+        ],
+        "damage": 56062
+      },
+      {
+        "player": false,
+        "name": "风羽",
+        "team": 1,
+        "level": 12,
+        "kills": 10,
+        "deaths": 5,
+        "assists": 6,
+        "earned": 7501,
+        "items": [
+          3,
+          4,
+          0,
+          2,
+          1,
+          5
+        ],
+        "damage": 76381
+      }
+    ],
+    "states": [
+      "advance",
+      "fight",
+      "kite",
+      "retreat",
+      "dead",
+      "clear",
+      "cover",
+      "siege"
+    ],
+    "maxPopulation": 35,
+    "counts": {
+      "buy": 6,
+      "pierce": 96,
+      "dash": 28,
+      "rain": 34,
+      "warn": 58,
+      "damage": 3382,
+      "arrowHit": 1154,
+      "missile": 118,
+      "hurt": 155,
+      "ice": 60,
+      "fire": 30,
+      "slash": 78,
+      "bow": 1139,
+      "star": 28,
+      "sword": 547,
+      "hit": 1097,
+      "kill": 41,
+      "death": 45,
+      "gold": 85,
+      "level": 66,
+      "bolt": 397,
+      "wind": 14,
+      "spawn": 67,
+      "tower": 144,
+      "recall": 36,
+      "collapse": 4,
+      "crystal": 1
+    },
+    "timeline": [
+      {
+        "at": 111.8,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 36
+      },
+      {
+        "at": 306.8,
+        "name": "蓝方镇界塔已摧毁",
+        "position": 22
+      },
+      {
+        "at": 399.6,
+        "name": "红方镇界塔已摧毁",
+        "position": 64
+      },
+      {
+        "at": 436.3,
+        "name": "红方镇界塔已摧毁",
+        "position": 78
+      },
+      {
+        "at": 467.28,
+        "name": "红方水晶已摧毁",
+        "position": 92
+      }
+    ],
+    "playerAttacks": {
+      "hero": 196,
+      "minion": 82,
+      "tower": 19,
+      "wolf": 1,
+      "core": 1
+    }
+  }
+]

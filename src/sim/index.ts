@@ -1,0 +1,266 @@
+import type { Action, Kind, Role, Team, Vec } from './types'
+import { Combat, canSee, inReach } from './combat'
+import { Actor } from './unit'
+import { BUSHES, FOUNTAINS } from './config'
+import { angle, constrain, dist, point } from './navigation'
+import { decide } from './ai'
+export * from './config'
+export * from './types'
+export { reduced } from './combat'
+
+// 抹平逐帧相减产生的浮点尾差，避免冷却归零后还需再等一帧。
+const remaining = (seconds: number, dt: number) => (seconds <= dt + 1e-9 ? 0 : seconds - dt)
+export class World extends Combat {
+  aim: Vec = { x: 50, y: 16 }
+  private seq = 0
+  private move: Vec = { x: 0, y: 0 }
+  private attacking = false
+  private carry = 0
+  private ticks = 0
+  private nextWave = 2
+  private nextGold = 1
+  private spawn(kind: Kind, team: Team, x: number, y: number, role: Role = 0) {
+    const u = new Actor(++this.seq, kind, team, role, x, y)
+    this.units.push(u)
+    if (u.kind === 'hero') this.heroes.push(u)
+    if (u.building) this.buildings.push(u)
+    return u
+  }
+  constructor(
+    role: Role = 0,
+    readonly slice = false,
+  ) {
+    super()
+    if (slice) {
+      this.player = this.spawn('hero', 0, 53, 16, 0)
+      this.spawn('hero', 1, 58, 16, 0)
+      this.spawn('tower', 1, 64, 16)
+      this.aim = { x: 58, y: 16 }
+      return
+    }
+    for (const team of [0, 1] as const) {
+      const x = (position: number) => (team === 0 ? position : 100 - position)
+      for (const r of [0, 1, 2] as const) {
+        const unit = this.spawn('hero', team, x(3), 16 + (r - 1) * 1.65, r)
+        if (team === 0 && r === role) this.player = unit
+      }
+      this.spawn('tower', team, x(36), 16)
+      this.spawn('tower', team, x(22), 16).protected = true
+      this.spawn('core', team, x(8), 16).protected = true
+      this.spawn('golem', 2, x(33), team === 0 ? 8 : 24)
+      this.spawn('wolf', 2, x(42), team === 0 ? 23 : 9)
+    }
+  }
+  private wave() {
+    for (const team of [0, 1] as const) {
+      const breach = 3 - this.buildings.filter((t) => t.team !== team).length
+      const strength = 1 + this.time / 350 + Math.max(0, this.time - 240) / 87 + breach * 0.45
+      // 双方同一时刻增援，后期强化近战兵的承伤能力。
+      for (const k of [0, 1, 2, 3]) {
+        const x = k < 2 ? 11.8 : 10.5
+        const u = this.spawn(
+          k < 2 ? 'melee' : 'ranged',
+          team,
+          team === 0 ? x : 100 - x,
+          16 + (k % 2 ? 1 : -1) * 1.05,
+        )
+        u.maxHp = u.hp = Math.round(u.hp * strength)
+        u.atk = Math.round(u.atk * Math.sqrt(strength))
+      }
+    }
+    this.nextWave += this.time < 270 ? 18 : 14
+  }
+  action(cmd: Action) {
+    if (this.winner !== null) return
+    if ((cmd.type === 'move' || cmd.type === 'aim') && (!Number.isFinite(cmd.x) || !Number.isFinite(cmd.y)))
+      return
+    const p = this.player
+    switch (cmd.type) {
+      case 'aim':
+        this.aim = { x: cmd.x, y: cmd.y }
+        break
+      case 'move':
+        this.move = { x: cmd.x, y: cmd.y }
+        if (cmd.x || cmd.y) p.recall = 0
+        break
+      case 'attack':
+        this.attacking = cmd.down
+        if (cmd.down && p.alive) {
+          p.recall = 0
+          this.control(p)
+          const v = this.units.find((b) => b.id === p.target)
+          if (v) this.attack(p, v)
+        }
+        break
+      case 'cast':
+        if (Number.isInteger(cmd.index)) this.cast(p, cmd.index, this.aim)
+        break
+      case 'recall':
+        if (!p.alive || p.recall || p.dash) return
+        this.action({ type: 'stop' })
+        p.swing = undefined
+        p.windup = 0
+        p.recall = 4
+        p.animate('recall')
+        this.emit(p, 'recall', 1, 4)
+        break
+      case 'stop':
+        this.attacking = false
+        this.move = { x: 0, y: 0 }
+        p.recall = 0
+        break
+      case 'buy':
+        if (Number.isInteger(cmd.index) && p.buy(cmd.index)) this.emit(p, 'buy', 0, cmd.index)
+        break
+    }
+  }
+  private control(u: Actor) {
+    const { x, y } = this.move
+    u.direction = x || y ? Math.atan2(y, x) : null
+    if (!u.lock) u.angle = u.direction ?? angle(u, this.aim)
+    let best = Infinity
+    u.target = 0
+    for (const v of this.units) {
+      if (!canSee(u, v) || !inReach(u, v)) continue
+      const d = dist(v, this.aim) - v.r
+      if (d >= best || (v.team === 2 && d > 2)) continue
+      best = d
+      u.target = v.id
+    }
+  }
+  private walk(u: Actor, dt: number) {
+    const dash = u.dash
+    u.moving = u.direction !== null || !!dash
+    if (!u.moving) return
+    const step = dash ? Math.min(dash.left, dash.speed * dt) : u.speed * dt * (u.slow > 0 ? 0.55 : 1)
+    let a = dash?.angle ?? u.direction!
+    // 直行正好对准塔心会卡住。仅在接触附近改变切线方向，保留细微走位。
+    if (u === this.player && !dash) {
+      for (const b of this.buildings) {
+        if (dist(u, b) > b.r + u.r + step + 0.03) continue
+        const rel = angle(u, b) - a
+        if (Math.cos(rel) > 0.65) {
+          const side = Math.sin(rel)
+          a += Math.abs(side) < 0.02 ? -1.1 : -Math.sign(side) * 1.1
+        }
+      }
+    }
+    if (!u.lock && u !== this.player) u.angle = a
+    Object.assign(u, point(u, a, step))
+    constrain(u, this.buildings)
+    if (dash) {
+      dash.left -= step
+      if (dash.damage)
+        for (const v of this.units)
+          if (!v.building && v.team !== u.team && !dash.hit.has(v.id) && dist(u, v) < 1 + v.r) {
+            this.damage(u, v, dash.damage)
+            dash.hit.add(v.id)
+          }
+      if (dash.left <= 0) u.dash = undefined
+    }
+  }
+  private update(u: Actor, dt: number) {
+    u.animTime += dt
+    if (u.kind === 'hero') {
+      for (let i = 0; i < 3; i++) u.cd[i] = remaining(u.cd[i]!, dt)
+    }
+    if (!u.alive) {
+      if (u.respawn > 0 && (u.respawn = remaining(u.respawn, dt)) === 0) {
+        u.hp = u.maxHp
+        u.respawn = u.hit = u.slow = u.reveal = 0
+        u.state = 'advance'
+        u.contributors.clear()
+        u.animate('idle')
+        Object.assign(u, u.home)
+        this.emit(u, 'spawn', 1)
+      }
+      return
+    }
+    u.hit = remaining(u.hit, dt)
+    u.slow = remaining(u.slow, dt)
+    u.lock = remaining(u.lock, dt)
+    u.attackCd = remaining(u.attackCd, dt)
+    u.reveal = remaining(u.reveal, dt)
+    if (u.kind === 'hero') {
+      if (dist(u, FOUNTAINS[u.team]!) <= 3.8) u.hp = Math.min(u.maxHp, u.hp + dt * u.maxHp * 0.22)
+      if (u.recall > 0) {
+        u.moving = false
+        if ((u.recall = remaining(u.recall, dt)) === 0) {
+          u.recall = 0
+          Object.assign(u, u.home)
+          u.animate('idle')
+          this.emit(u, 'spawn', 1)
+        }
+        return
+      }
+    } else if (u.team === 2 && (u.state === 'guard' || u.state === 'reset')) {
+      u.hp = Math.min(u.maxHp, u.hp + dt * u.maxHp * 0.19)
+    }
+    if (u.windup > 0 && (u.windup -= dt) <= 0) {
+      u.windup = 0
+      this.strike(u)
+    }
+    if (u === this.player) this.control(u)
+    else if ((u.think -= dt) <= 0) decide(this, u, this.slice)
+    if (!u.building) this.walk(u, dt)
+    if (u.target && (u !== this.player || this.attacking)) {
+      const v = this.units.find((b) => b.id === u.target)
+      if (v) this.attack(u, v)
+    }
+    if (!u.lock) u.animate(u.moving ? 'run' : 'idle', 0, false)
+  }
+  private separate() {
+    // 软碰撞允许闪避穿过人群。先沿质心连线分离，再处理硬障碍。
+    for (let i = 0; i < this.units.length; i++) {
+      const u = this.units[i]!
+      if (u.building || !u.alive || u.dash) continue
+      for (let j = i + 1; j < this.units.length; j++) {
+        const v = this.units[j]!
+        const gap = u.r + v.r + 0.08
+        if (Math.abs(u.x - v.x) >= gap || Math.abs(u.y - v.y) >= gap || v.building || !v.alive || v.dash)
+          continue
+        const d = dist(u, v)
+        if (d >= gap) continue
+        const a = angle(u, v),
+          force = (gap - d) * 0.16
+        const dx = Math.cos(a) * force,
+          dy = Math.sin(a) * force
+        u.x -= dx
+        u.y -= dy
+        v.x += dx
+        v.y += dy
+        constrain(v, this.buildings)
+      }
+      constrain(u, this.buildings)
+    }
+  }
+  step(dt: number) {
+    if (!Number.isFinite(dt) || dt <= 0) return
+    this.carry += dt
+    const tick = 1 / 60
+    while (this.carry >= tick - 1e-10 && this.winner === null) {
+      this.carry -= tick
+      this.time = ++this.ticks / 60
+      if (!this.slice) {
+        if (this.time >= this.nextWave) this.wave()
+        if (this.time >= this.nextGold) {
+          for (const h of this.heroes) if (h.reward(5, 4)) this.emit(h, 'level', 1, h.level)
+          this.nextGold++
+        }
+      }
+      for (const u of this.units) {
+        if (this.winner !== null) return
+        this.update(u, tick)
+        if (u.kind === 'hero')
+          u.hidden =
+            u.alive &&
+            !u.reveal &&
+            BUSHES.some((b) => dist(u, b) <= b.r) &&
+            !this.units.some((v) => v.team !== u.team && v.alive && dist(u, v) < 2.4)
+      }
+      this.separate()
+      this.advanceEffects(tick)
+      this.units = this.units.filter((u) => !u.soldier || u.alive || u.animTime < 1.25)
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "chrome": "158.0.8127.109",
+  "tracks": {
+    "lobby": {
+      "seconds": 72,
+      "loop": true,
+      "peak": 0.22496
+    },
+    "battle": {
+      "seconds": 64,
+      "loop": true,
+      "peak": 0.27538
+    },
+    "win": {
+      "seconds": 8.3,
+      "loop": false,
+      "peak": 0.41254
+    },
+    "lose": {
+      "seconds": 8.3,
+      "loop": false,
+      "peak": 0.33674
+    }
+  },
+  "muted": 0,
+  "effects": {
+    "click": 0.37015,
+    "sword": 0.46493,
+    "start": 0.56931,
+    "slash": 0.50024,
+    "dash": 0.40878,
+    "bolt": 0.43844,
+    "fire": 0.51407,
+    "ice": 0.45622,
+    "bow": 0.53528,
+    "star": 0.58143,
+    "missile": 0.46497,
+    "pierce": 0.44287,
+    "wind": 0.34743,
+    "arrowHit": 0.4492,
+    "rain": 0.42849,
+    "hurt": 0.4122,
+    "hit": 0.40162,
+    "kill": 0.56536,
+    "death": 0.67229,
+    "level": 0.46111,
+    "gold": 0.2693,
+    "tower": 0.51536,
+    "buy": 0.42295,
+    "collapse": 0.66307,
+    "warn": 0.19318,
+    "crystal": 0.60757,
+    "recall": 0.39454,
+    "spawn": 0.70536
+  },
+  "state": "running",
+  "decoded": 32,
+  "failed": []
+}

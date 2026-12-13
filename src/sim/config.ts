@@ -1,0 +1,161 @@
+import type { Disc, Hero } from './types'
+
+export const HEROES: Hero[] = [
+  {
+    name: '苍炎',
+    job: '战士',
+    hp: 1460,
+    atk: 94,
+    def: 50,
+    speed: 5.6,
+    range: 2.15,
+    rate: 1.18,
+    skills: [
+      {
+        name: '烈焰斩',
+        desc: '向前挥出火焰剑气，对扇形范围内的敌人造成伤害。',
+        type: 'cone',
+        range: 4.6,
+        r: 1.05,
+        cd: 4,
+        fx: 'slash',
+      },
+      {
+        name: '破阵冲锋',
+        desc: '向前突进，撞伤沿途的敌人。',
+        type: 'dash',
+        range: 5.4,
+        r: 1,
+        cd: 7,
+        fx: 'dash',
+      },
+      {
+        name: '天火降临',
+        desc: '短暂蓄力后引爆脚下天火，重创周身敌人。',
+        type: 'self',
+        range: 0,
+        r: 4.8,
+        cd: 21,
+        fx: 'fire',
+      },
+    ],
+  },
+  {
+    name: '星璃',
+    job: '法师',
+    hp: 1010,
+    atk: 75,
+    def: 22,
+    speed: 5.2,
+    range: 6.5,
+    rate: 1,
+    skills: [
+      {
+        name: '星辰飞弹',
+        desc: '直线发出星光弹，伤害第一个命中的敌人。',
+        type: 'line',
+        range: 10,
+        r: 0.36,
+        cd: 3.8,
+        fx: 'missile',
+      },
+      {
+        name: '寒冰领域',
+        desc: '凝结霜华，持续 3 秒造成伤害并减速 45%。',
+        type: 'circle',
+        range: 8,
+        r: 3,
+        cd: 9,
+        fx: 'ice',
+      },
+      {
+        name: '星陨',
+        desc: '标记一片区域，0.8 秒后落下星辰并引爆。',
+        type: 'circle',
+        range: 9,
+        r: 3.8,
+        cd: 22,
+        fx: 'star',
+      },
+    ],
+  },
+  {
+    name: '风羽',
+    job: '射手',
+    hp: 1060,
+    atk: 83,
+    def: 26,
+    speed: 5.5,
+    range: 7,
+    rate: 1.58,
+    skills: [
+      {
+        name: '穿透箭',
+        desc: '发射贯穿长箭，伤害沿途所有敌人。',
+        type: 'line',
+        range: 11,
+        r: 0.36,
+        cd: 5,
+        fx: 'pierce',
+      },
+      {
+        name: '疾风闪避',
+        desc: '向指定方向翻跃，迅速拉开距离。',
+        type: 'dash',
+        range: 5.4,
+        r: 0.53,
+        cd: 7.5,
+        fx: 'wind',
+      },
+      {
+        name: '苍穹箭雨',
+        desc: '在目标区域落下 6 波箭雨，持续 3 秒。',
+        type: 'circle',
+        range: 9,
+        r: 3.7,
+        cd: 20,
+        fx: 'rain',
+      },
+    ],
+  },
+]
+export const ITEMS = [
+  { name: '赤霄剑', price: 680, desc: '攻击力 +38' },
+  { name: '玄铁甲', price: 620, desc: '防御力 +45' },
+  { name: '长生玉', price: 580, desc: '最大生命 +480' },
+  { name: '逐风靴', price: 360, desc: '移速 +0.85' },
+  { name: '流光弓', price: 720, desc: '攻速 +45%' },
+  { name: '星辉杖', price: 760, desc: '技能伤害 +38%' },
+]
+export const FOUNTAINS: Disc[] = [
+  { x: 3, y: 16, r: 3.8 },
+  { x: 97, y: 16, r: 3.8 },
+]
+function mirrored(data: number[][]): Disc[] {
+  return data.flatMap(([x, y, r]) => [
+    { x, y, r },
+    { x: 100 - x, y: 32 - y, r },
+  ])
+}
+export const ROCKS = mirrored([
+  [8, 8, 2.6],
+  [9, 25, 2.7],
+  [17, 4, 2.2],
+  [18, 21.9, 1.45],
+  [25, 24, 2.7],
+  [27, 10.5, 1.8],
+  [31, 4, 2.2],
+  [34, 22, 1.45],
+  [38, 9, 2.7],
+  [42, 27, 2.6],
+  [46, 10.2, 1.7],
+  [48, 4, 1.2],
+])
+export const BUSHES = mirrored([
+  [22, 10, 1.85],
+  [31, 21, 1.5],
+  [35, 10.8, 1.65],
+  [42, 11.6, 1.7],
+  [44, 20.9, 1.85],
+  [51, 10.4, 1.7],
+])

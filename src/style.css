@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+body,
+button {
+  font:
+    16px 'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: #ffedc3;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #071322;
+  user-select: none;
+}
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    filter 0.22s,
+    transform 0.22s;
+}
+button:hover {
+  filter: brightness(1.28);
+  transform: translateY(-2px);
+}
+button:active {
+  transform: scale(0.96);
+}
+svg {
+  width: 1.4em;
+  height: 1.4em;
+  vertical-align: middle;
+}
+#app,
+#field,
+#hud {
+  position: absolute;
+  inset: 0;
+}
+#field {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+#hud {
+  pointer-events: none;
+  color: white;
+  background: linear-gradient(0deg, #021121b0, transparent 19%, transparent 87%, #02112180);
+}
+#hud button,
+.spell {
+  pointer-events: auto;
+}
+#hud > *,
+.tools {
+  position: absolute;
+}
+.tools {
+  right: 2.5vw;
+  top: 3.5vh;
+  display: flex;
+  gap: 14px;
+}
+.small {
+  border-radius: 50%;
+  height: 44px;
+  width: 44px;
+  border: 1px solid #eed19a99;
+  background: #081520a8;
+  box-shadow:
+    inset 0 0 12px #d4a45620,
+    0 2px 10px #0003;
+}
+#mini {
+  width: clamp(220px, 18vw, 342px);
+  left: 1.6vw;
+  top: 2.5vh;
+  border: 2px solid #c2a270;
+  outline: 4px solid #08151dcc;
+  box-shadow: 0 5px 14px #051116aa;
+}
+#score,
+.skills,
+.hero,
+#shop,
+#state,
+#notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(#122739f5, #04101ef7);
+  border: 1px solid #c4a168;
+  box-shadow: 0 3px 16px #0015;
+}
+#score,
+.skills,
+#state,
+#notice {
+  left: 50%;
+  transform: translateX(-50%);
+}
+#score {
+  top: -1px;
+  padding: 8px 40px;
+  gap: 44px;
+  clip-path: polygon(0 0, 100% 0, 89% 100%, 11% 100%);
+  font: 20px Georgia;
+  font-variant-numeric: tabular-nums;
+}
+#score b {
+  font: bold 26px Georgia;
+  color: #6ad6ff;
+}
+#score b:last-child {
+  color: #ff7c70;
+}
+.hero {
+  left: 1.6vw;
+  bottom: 3vh;
+  gap: 10px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 60px 4px 4px 60px;
+}
+.hero > img {
+  width: 78px;
+  border-radius: 100%;
+  border: 2px solid #efd094;
+}
+#lv {
+  position: absolute;
+  bottom: 3px;
+  left: 37px;
+  border-radius: 50%;
+  background: #0e2536;
+  color: gold;
+  border: 1px solid #cba468;
+  width: 25px;
+  text-align: center;
+  font: bold 16px/23px Georgia;
+}
+.info {
+  width: 176px;
+  font-size: 13px;
+}
+#kda {
+  float: right;
+  color: #d8e3ec;
+}
+#hp {
+  margin-top: 4px;
+  background: linear-gradient(90deg, #179466 var(--hp), #283a45 var(--hp));
+  text-align: center;
+  text-shadow: 0 1px 2px black;
+  line-height: 17px;
+}
+#xp {
+  height: 3px;
+  background: #59caff;
+  margin: 3px 0 6px;
+}
+#items {
+  display: flex;
+  gap: 5px;
+}
+#items i {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #71654f;
+  background: #020b15;
+}
+#items img,
+.spell img {
+  width: 100%;
+}
+.skills {
+  bottom: 2.8vh;
+  gap: 20px;
+  padding: 11px 28px 29px;
+  border-radius: 4px;
+}
+.spell {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  color: white;
+}
+.spell:nth-child(4) {
+  width: 48px;
+  height: 48px;
+  margin-left: 12px;
+}
+.spell img,
+.spell b {
+  border-radius: 50%;
+  border: 2px solid #dbb978;
+}
+.spell b {
+  position: absolute;
+  inset: 0;
+  background: #061128bc;
+  display: grid;
+  place-items: center;
+  font: 24px Georgia;
+}
+.spell b:empty,
+#state:empty,
+#notice:empty {
+  display: none;
+}
+kbd {
+  font: bold 13px/20px sans-serif;
+  background: #0c1827;
+  color: #ffedb9;
+  min-width: 22px;
+  display: inline-block;
+  border: 1px solid #b29765;
+  border-radius: 4px;
+  text-align: center;
+}
+.spell kbd {
+  position: absolute;
+  bottom: 0;
+  left: -4px;
+}
+.spell label {
+  position: absolute;
+  top: calc(50% + 34px);
+  text-align: center;
+  font-size: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.skills span {
+  font-size: 14px;
+  color: #f1e4c6;
+  border-left: 1px solid #9d8455;
+  padding-left: 18px;
+}
+#shop {
+  bottom: 3vh;
+  right: 2vw;
+  padding: 12px 20px;
+  gap: 12px;
+  color: #ffda86;
+  border-radius: 3px;
+}
+#state,
+#notice {
+  padding: 8px 32px;
+  top: 11%;
+  font: bold 18px serif;
+  color: #fff1bd;
+  white-space: nowrap;
+}
+#state {
+  top: 67%;
+}
+@media (max-width: 1100px) {
+  #hud > .hero {
+    transform: scale(0.78);
+    transform-origin: left bottom;
+  }
+  .skills {
+    zoom: 0.78;
+  }
+  #shop {
+    zoom: 0.8;
+  }
+}

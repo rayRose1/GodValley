@@ -1,0 +1,11 @@
+name: gods-arena
+services:
+  game:
+    build: .
+    ports:
+      - "127.0.0.1:${ARENA_PORT:-8088}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 4
