@@ -63,7 +63,21 @@ export class AudioBus {
   private played: Record<string, number> = {}
   private started = 0
 
+  suspend() {
+    if (this.ctx && this.ctx.state !== 'closed') void this.ctx.suspend().catch(() => {})
+  }
+
   unlock() {
+    if (document.hidden) return
+    try {
+      this.activate()
+    } catch {
+      // 浏览器暂不允许创建上下文时，让下一次有效手势再次尝试。
+      this.ctx = undefined
+    }
+  }
+
+  private activate() {
     if (!this.ctx) {
       if (typeof AudioContext === 'undefined') return
       const ctx = (this.ctx = new AudioContext({ latencyHint: 'interactive' }))
@@ -81,8 +95,10 @@ export class AudioBus {
       limit.connect(this.output).connect(ctx.destination)
       this.set(this.levels.music, this.levels.sound, this.levels.muted)
       void this.switchTrack()
-      for (const name of cues) void this.load(name)
+      // 战斗音效在首次需要时解码并缓存，避免首次触摸同时请求全部文件。
+      for (const name of ['click', 'start']) void this.load(name)
     }
+    if (this.failed.has(this.requested) && !this.main) void this.switchTrack()
     if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => {})
   }
 
@@ -121,7 +137,10 @@ export class AudioBus {
 
   scene(name: Scene) {
     this.requested = name
-    if (this.ctx) void this.switchTrack()
+    if (this.ctx) {
+      if (name === 'battle') for (const cue of cues) void this.load(cue)
+      void this.switchTrack()
+    }
   }
 
   private async switchTrack() {

@@ -1,6 +1,11 @@
 import './menu.css'
-import { home, choose, panel, end, type Settings } from './menus'
+import { home, choose, panel, end, loading, loadError } from './menus'
 import './style.css'
+import './pad.css'
+import './pages.css'
+import { pad, syncPad } from './pad'
+import { TouchInput } from './touch'
+import { root, rotation, fullscreen, preferences, touchDefault } from './device'
 import { World, type Role, type Action } from './sim'
 import { View } from './render'
 import { Input, isCombatKey, isMovement, keyCode } from './input'
@@ -21,7 +26,74 @@ let w: World,
   update = 0,
   ending = 0,
   noticeUntil = 0
-const playing = () => mode === 'game' && !modal
+const prefs = preferences(),
+  options = prefs.options
+let touch = false,
+  fingers: TouchInput,
+  rotated = false,
+  background = false
+const speed = import.meta.env.DEV ? Math.max(1, Math.min(10, Number(query.get('speed')) || 1)) : 1
+const playing = () => mode === 'game' && !modal && !rotated && !background
+const preview = () => (touch ? fingers.preview : input.preview)
+const secondary = new Map<number, HTMLButtonElement>()
+function reset() {
+  secondary.clear()
+  loadingKeys.clear()
+  if (mode === 'game') {
+    fingers.reset()
+    input.reset()
+  }
+}
+function notify(text: string) {
+  $('#notice').textContent = text
+  noticeUntil = performance.now() + 1300
+}
+function layout() {
+  const height = Math.round(window.visualViewport?.height || innerHeight)
+  root.style.setProperty('--vh', height + 'px')
+  const rotate = touch && mode === 'game' && !modal && height > innerWidth
+  if (rotate !== rotated) {
+    rotated = rotate
+    reset()
+    last = performance.now()
+    $('#overlay').innerHTML = rotate ? rotation() : ''
+  }
+  if (mode === 'game' && !playing()) view.draw(w, 0, -1)
+}
+function controls(enabled: boolean) {
+  reset()
+  touch = enabled
+  root.classList.toggle('touch', touch)
+  prefs.switchQuality(touch)
+  const level = document.querySelector<HTMLSelectElement>('#quality')
+  if (level) level.value = String(options.quality)
+  if (mode === 'game') {
+    view.cam.touch = touch
+    view.quality = options.quality
+    syncPad(w)
+    $('#notice').textContent = ''
+  }
+  layout()
+}
+function auto() {
+  return options.control === 'auto' ? touchDefault() : options.control === 'touch'
+}
+let oldBounds = ''
+function resize() {
+  const bounds = [innerWidth, innerHeight, window.visualViewport?.height].join(',')
+  if (bounds === oldBounds) return
+  oldBounds = bounds
+  if (touch) reset()
+  layout()
+}
+window.addEventListener('resize', resize)
+window.visualViewport?.addEventListener('resize', resize)
+window.addEventListener('orientationchange', () => {
+  reset()
+  resize()
+})
+if ('ResizeObserver' in window) new ResizeObserver(resize).observe(app)
+
 const send = (a: Action) => w.action(a)
 const loadingKeys = new Set<string>()
 function focusField() {
@@ -35,20 +107,39 @@ async function start() {
   show('')
   loadingKeys.clear()
   mode = 'load'
-  app.insertAdjacentHTML('beforeend', '<div id="loading">载入峡谷…</div>')
+  app.innerHTML = loading(role, touch)
+  const progress = $('#progress'),
+    bar = $<HTMLProgressElement>('#loadBar')
+  let timeout: number | undefined
   try {
-    await loadArt(slice)
+    await Promise.race([
+      loadArt(slice, (percent) => {
+        bar.value = percent
+        progress.textContent = percent + '%'
+      }),
+      new Promise<never>((_, reject) => {
+        timeout = window.setTimeout(reject, 30000)
+      }),
+    ])
     if (import.meta.env.DEV && query.has('pilot')) agent = (await import('../tests/pilot')).pilot
   } catch {
-    mode = 'lobby'
-    app.innerHTML = home(options.muted)
-    show('settings')
-    $('.dialog h2').innerText = '资源加载失败，请检查网络后重试'
+    mode = 'error'
+    app.innerHTML = loadError()
     return
+  } finally {
+    clearTimeout(timeout)
   }
   w = new World(role, slice)
   app.innerHTML = hud(w)
+  $('#hud').insertAdjacentHTML('beforeend', pad(w))
+  if (!$<HTMLCanvasElement>('#field').getContext('2d', { alpha: false })) {
+    mode = 'error'
+    app.innerHTML = '<div id="loading">当前浏览器无法绘制战场，请启用 Canvas 2D 或更新浏览器。</div>'
+    return
+  }
   view = new View($('#field'), $('#mini'))
+  view.cam.touch = touch
+  fingers = new TouchInput(w, send, options, notify)
   view.quality = options.quality
   input = new Input(send, view.cam)
   started = last = performance.now()
@@ -56,13 +147,17 @@ async function start() {
   trace = {}
   mode = 'game'
   focusField()
-  for (const code of loadingKeys) input.key(code, true)
+  if (!touch) for (const code of loadingKeys) input.key(code, true)
   loadingKeys.clear()
   bus.scene('battle')
   bus.play('start')
   sync(w)
+  if (touch) syncPad(w)
+  view.draw(w, 0, -1)
+  if (background) show('settings')
+  layout()
   if (!slice) {
-    $('#notice').textContent = '全军出击　·　按 D 或 → 推进，或按住右键移动'
+    $('#notice').textContent = touch ? '全军出击　·　向右推进' : '全军出击　·　按 D 或 → 推进，或按住右键移动'
     noticeUntil = last + 3400
   }
   if (import.meta.env.DEV)
@@ -75,7 +170,23 @@ async function start() {
       player: { ...w.player, swing: undefined, dash: undefined },
       audio: bus.status(),
       scores: w.score,
-      preview: input.preview,
+      preview: preview(),
+      invalid: touch && fingers.invalid,
+      touch,
+      aim: w.aim,
+      roster: w.units.map(({ id, team, kind, hp, x, y, hidden, protected: shield, r, range }) => ({
+        id,
+        team,
+        kind,
+        hp,
+        x,
+        y,
+        hidden,
+        protected: shield,
+        r,
+        range,
+      })),
+      camera: { x: view.cam.x, y: view.cam.y, scale: view.cam.scale },
       buildings: w.buildings.map((u) => [u.kind, u.team, u.hp]),
       units: w.units.length,
     })
@@ -93,14 +204,17 @@ function tick(now: number) {
       w.step(0.1)
     }
   } else {
-    input.aim(w.player)
-    w.step(dt)
+    if (touch) fingers.aim()
+    else input.aim(w.player)
+    w.step(dt * speed)
+    if (touch && (fingers.preview >= 0 || !w.player.alive)) fingers.aim()
   }
   const p = w.player
   for (const e of w.events) {
     const u = w.units.find((v) => v.id === e.id)
     const dist = Math.hypot(p.x - e.x, p.y - e.y)
     const self = e.id === p.id
+    if (self && (e.type === 'death' || e.type === 'spawn')) update = 0
     if (import.meta.env.DEV) {
       const k = (self ? 'self.' : '') + e.type
       trace[k] = (trace[k] || 0) + 1
@@ -134,49 +248,99 @@ function tick(now: number) {
     $('#notice').textContent = ''
     noticeUntil = 0
   }
-  view.draw(w, dt, input.preview)
+  view.draw(w, dt, preview(), touch && fingers.invalid)
   if (now >= update) {
     sync(w)
+    if (touch) syncPad(w)
     update = now + 85
   }
   if (w.winner !== null && (ending += dt) > 1.25) result()
 }
 requestAnimationFrame(tick)
+// 每类监听只注册一次。触控模式下屏蔽浏览器合成的鼠标事件。
+window.addEventListener(
+  'pointerdown',
+  (e) => {
+    bus.unlock()
+    if (options.control === 'auto' && !modal) {
+      if (e.pointerType === 'touch' && !touch) controls(true)
+      if (e.pointerType === 'mouse' && touch && matchMedia('(hover:hover)').matches) controls(false)
+    }
+    if (playing() && touch) {
+      // 浏览器只为主指针合成 click。左手持续移动时，第二指也要能打开面板或回城。
+      const button = (e.target as Element).closest<HTMLButtonElement>('#hud button[data-a]')
+      if (button && !e.isPrimary && e.pointerType === 'touch') {
+        e.preventDefault()
+        secondary.set(e.pointerId, button)
+      } else fingers.down(e)
+    }
+  },
+  true,
+)
+window.addEventListener('pointermove', (e) => {
+  if (playing() && touch) fingers.move(e)
+})
+window.addEventListener('pointerup', (e) => {
+  if (e.pointerType === 'touch') bus.unlock()
+  if (playing() && touch) {
+    const button = secondary.get(e.pointerId)
+    secondary.delete(e.pointerId)
+    if (button?.contains(document.elementFromPoint(e.clientX, e.clientY))) button.click()
+    else fingers.up(e)
+  }
+})
+for (const event of ['lostpointercapture', 'pointercancel'] as const)
+  window.addEventListener(
+    event,
+    (e) => {
+      secondary.delete(e.pointerId)
+      if (mode === 'game' && touch) fingers.cancel(e)
+    },
+    true,
+  )
 document.addEventListener('mousemove', (e) => {
-  if (!playing()) return
+  if (!playing() || touch) return
   if (input.steering && !(e.buttons & 2)) input.mouse(2, false)
   if (input.steering || (e.target as HTMLElement).id === 'field') input.pointer(e)
 })
 // 鼠标左右键可同时按住，分别处理每个按钮的按下和释放。
 document.addEventListener('mousedown', (e) => {
   bus.unlock()
-  if (playing() && (e.target as HTMLElement).id === 'field') {
+  if (playing() && !touch && (e.target as HTMLElement).id === 'field') {
     focusField()
     input.pointer(e)
     input.mouse(e.button, true)
   }
 })
 window.addEventListener('mouseup', (e) => {
-  if (playing()) input.mouse(e.button, false)
+  if (playing() && !touch) input.mouse(e.button, false)
 })
 function suspendPlay() {
-  loadingKeys.clear()
-  if (mode === 'game') {
-    input.reset()
-    if (!modal && !agent) show('settings')
-  }
+  background = true
+  reset()
+  bus.suspend()
+  if (mode === 'game' && !modal && !rotated && !agent) show('settings')
+}
+function resume() {
+  if (document.hidden) return
+  background = false
+  last = performance.now()
+  layout()
 }
 window.addEventListener('blur', suspendPlay)
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) suspendPlay()
-})
+window.addEventListener('focus', resume)
+window.addEventListener('pagehide', suspendPlay)
+window.addEventListener('pageshow', resume)
+document.addEventListener('visibilitychange', () => (document.hidden ? suspendPlay() : resume()))
 // 在事件到达 document 和页面快捷键之前接收战斗按键，放行浏览器组合键与菜单输入。
 function handleKey(e: KeyboardEvent) {
   const down = e.type === 'keydown'
   const code = keyCode(e)
   const shortcut = e.metaKey || e.altKey || e.ctrlKey
   if (down && shortcut) return
-  const combat = (playing() && isCombatKey(code)) || (mode === 'load' && isMovement(code))
+  if (rotated) return
+  if (down && playing() && touch && options.control === 'auto' && isCombatKey(code)) controls(false)
+  const combat = !touch && ((playing() && isCombatKey(code)) || (mode === 'load' && isMovement(code)))
   const shop = code === 'KeyP' && mode === 'game' && (!modal || modal === 'shop')
   const stats = code === 'Tab' && (playing() || modal === 'stats')
   if (!combat && !shop && !stats && code !== 'Escape') return
@@ -200,25 +364,26 @@ function handleKey(e: KeyboardEvent) {
 window.addEventListener('keydown', handleKey, true)
 window.addEventListener('keyup', handleKey, true)
 let agent: ((w: World) => Action[]) | undefined
-let options: Settings = { music: 0.48, sound: 0.74, muted: false, quality: 1 }
-try {
-  Object.assign(options, JSON.parse(localStorage.getItem('gods-prefs') || '{}'))
-} catch {}
 function apply() {
   bus.set(options.music, options.sound, options.muted)
+  root.style.setProperty('--stick-size', String(options.size / 100))
   if (view) view.quality = options.quality
-  try {
-    localStorage.setItem('gods-prefs', JSON.stringify(options))
-  } catch {}
+  prefs.save(touch)
 }
 function show(kind: string) {
+  reset()
   modal = kind
-  if (mode === 'game') input.reset()
+  rotated = false
   $('#overlay').innerHTML = kind ? panel(kind, options, mode === 'game' ? w : undefined) : ''
-  if (playing()) focusField()
+  layout()
+  if (playing()) {
+    last = performance.now()
+    focusField()
+  }
   if (!kind && mode === 'lobby' && !slice) app.innerHTML = home(options.muted)
 }
 function result() {
+  reset()
   mode = 'end'
   bus.scene(w.winner ? 'lose' : 'win')
   app.innerHTML = end(w)
@@ -231,11 +396,17 @@ document.addEventListener('input', (e) => {
   if (el.id === 'music' || el.id === 'sound') options[el.id] = Number(el.value) / 100
   if (el.id === 'mute') options.muted = el.checked
   if (el.id === 'quality') options.quality = Number(el.value)
+  if (el.id === 'control') {
+    options.control = el.value as typeof options.control
+    controls(auto())
+  }
+  if (el.id === 'stickMode') options.stick = el.value === 'floating' ? 'floating' : 'fixed'
+  if (el.id === 'size' || el.id === 'sensitivity') options[el.id] = Number(el.value)
   apply()
 })
 document.addEventListener('click', (e) => {
   const el = e.target as HTMLElement
-  if (el.id === 'overlay') {
+  if (el.id === 'overlay' && !rotated) {
     show('')
     return
   }
@@ -243,6 +414,7 @@ document.addEventListener('click', (e) => {
   if (!k) return
   bus.play('click')
   if (k === 'back') {
+    reset()
     mode = 'lobby'
     show('')
     bus.scene('lobby')
@@ -251,8 +423,7 @@ document.addEventListener('click', (e) => {
     mode = 'select'
     app.innerHTML = choose(role)
   } else if (k === 'full') {
-    if (document.fullscreenElement) void document.exitFullscreen()
-    else void document.documentElement.requestFullscreen().catch(() => {})
+    void fullscreen(touch, rotated)
   } else if (k === 'muted' || k === 'sound') {
     options.muted = !options.muted
     apply()
@@ -260,7 +431,8 @@ document.addEventListener('click', (e) => {
   } else if (k === 'start') void start()
   else if (k === 'close') show('')
   else if (k === 'recall') {
-    input.key('KeyB', true)
+    reset()
+    send({ type: 'recall' })
     focusField()
   } else if (k.startsWith('cast')) {
     input.select(Number(k.slice(-1)))
@@ -268,9 +440,11 @@ document.addEventListener('click', (e) => {
   } else if (k.startsWith('buy')) {
     send({ type: 'buy', index: Number(k.slice(-1)) })
     sync(w)
+    if (touch) syncPad(w)
     show('shop')
   } else show(k)
 })
+controls(auto())
 apply()
 if (slice) {
   app.innerHTML = '<button id="go" style="font-size:40px">苍炎 · 对练</button>'

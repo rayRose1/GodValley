@@ -1,16 +1,19 @@
 import type { Unit } from './sim'
 const atlas: Record<string, HTMLImageElement> = {}
 export const art = (name: string | number) => '/art/' + name + '.webp'
-export async function loadArt(slice = false) {
+export async function loadArt(slice = false, progress?: (percent: number) => void) {
   const names = ['terrain', 'yan', ...Array.from({ length: 9 }, (_, i) => 'p' + i)]
   if (!slice) names.push('li', 'yu', 'creeps', 'red', ...Array.from({ length: 16 }, (_, i) => String(i)))
+  let finished = 0
   await Promise.all(
     names.map(async (key) => {
-      if (atlas[key]) return
-      const im = new Image()
-      im.src = art(key)
-      await im.decode()
-      atlas[key] = im
+      if (!atlas[key]) {
+        const im = new Image()
+        im.src = art(key)
+        await im.decode()
+        atlas[key] = im
+      }
+      progress?.(Math.round((++finished * 100) / names.length))
     }),
   )
 }

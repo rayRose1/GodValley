@@ -1,4 +1,5 @@
 import { World, HEROES, ROCKS, BUSHES, FOUNTAINS, type Unit } from './sim'
+import { constrain, point } from './sim/navigation'
 import { Camera, Y } from './camera'
 import { drawActor, texture, prop, type Pen } from './sprites'
 import { Effects } from './effects'
@@ -21,7 +22,7 @@ function shade(c: Pen, x: number, y: number, r: number) {
   c.fillRect(-r, -r, r * 2, r * 2)
   c.restore()
 }
-function aim(c: Pen, w: World, i: number) {
+function aim(c: Pen, w: World, i: number, invalid: boolean) {
   const p = w.player,
     s = HEROES[p.role].skills[i]
   if (!s || p.hp <= 0) return
@@ -32,9 +33,24 @@ function aim(c: Pen, w: World, i: number) {
   c.translate(p.x, p.y * Y)
   c.scale(1, Y)
   c.rotate(a)
-  c.fillStyle = p.cd[i] ? '#ff58452c' : '#35caff44'
-  c.strokeStyle = p.cd[i] ? '#f99' : '#90faff'
-  c.lineWidth = 0.052
+  c.fillStyle = invalid || p.cd[i] ? '#ff58452c' : '#35caff44'
+  c.strokeStyle = invalid || p.cd[i] ? '#f99' : '#90faff'
+  c.lineWidth = 0.062
+  if (s.type === 'dash') {
+    // 逐步预估冲刺落点，沿用模拟的固定步长和障碍物约束。
+    const dest = { x: p.x, y: p.y, r: p.r }
+    for (let left = s.range; left > 0; left -= 22 / 60) {
+      Object.assign(dest, point(dest, a, Math.min(left, 22 / 60)))
+      constrain(dest, w.buildings)
+    }
+    c.save()
+    c.rotate(-a)
+    c.beginPath()
+    c.arc(dest.x - p.x, dest.y - p.y, p.r + 0.12, 0, tau)
+    c.fill()
+    c.stroke()
+    c.restore()
+  }
   c.beginPath()
   if (s.type === 'cone') {
     c.moveTo(0, 0)
@@ -61,7 +77,7 @@ function aim(c: Pen, w: World, i: number) {
 function terrain(c: Pen, cam: Camera, t: number) {
   const im = texture('terrain')
   // 镜像相接避免道路接缝，延伸两侧草地到边界外。
-  for (let i = Math.floor((cam.x - 16) / 24); i <= (cam.x + 16) / 24; i++) {
+  for (let i = Math.floor((cam.x - 19) / 24); i <= (cam.x + 21) / 24; i++) {
     c.save()
     c.translate(i * 24 + (i % 2 ? 24 : 0), 0)
     if (i % 2) c.scale(-1, 1)
@@ -93,6 +109,7 @@ function terrain(c: Pen, cam: Camera, t: number) {
     prop(c, o.r > 2 ? 6 : i % 3 === 0 ? 5 : 7, o.x, o.y * Y + h * 0.32, h)
   }
   for (const o of BUSHES) {
+    if (Math.abs(o.x - cam.x) > 20) continue
     shade(c, o.x, o.y * Y, o.r * 1.3)
     prop(c, 8, o.x + Math.sin(t * 2 + o.x) * 0.04, o.y * Y + o.r * 0.63, o.r * 1.65)
   }
@@ -110,7 +127,7 @@ function terrain(c: Pen, cam: Camera, t: number) {
   for (const x of [-2, 102])
     if (Math.abs(x - cam.x) < 20) for (let i = 0; i <= 12; i++) prop(c, i % 3 ? 6 : 7, x, 2.35 * i, 4.8)
 }
-function bar(c: Pen, u: Unit, h: number, player: boolean, y: number) {
+function bar(c: Pen, u: Unit, h: number, player: boolean, y: number, large: boolean) {
   const big = u.kind === 'core' || u.kind === 'tower',
     hero = u.kind === 'hero'
   const w = big ? 3.25 : hero ? 2.04 : 1.04,
@@ -124,7 +141,7 @@ function bar(c: Pen, u: Unit, h: number, player: boolean, y: number) {
   if (hero || big) {
     c.fillStyle = '#10212d99'
     for (let i = 1; i < 10; i++) c.fillRect(-w / 2 + (w * i) / 10, 0, 0.018, b)
-    c.font = 'bold .29px sans-serif'
+    c.font = large ? 'bold .41px sans-serif' : 'bold .29px sans-serif'
     c.lineWidth = 0.064
     c.strokeStyle = '#07141b'
     c.textAlign = 'center'
@@ -153,30 +170,46 @@ export class View {
   c: Pen
   mini: Pen
   quality = 1
+  private elapsed = 0
+  private samples = 0
+  private auto = (navigator.hardwareConcurrency || 4) <= 4 ? 1 : 1.28
+  private nextMap = 0
+  // 仅在持续慢帧时降低一档，暂停期间不采样，单局内不反复升降分辨率。
+  private density(dt: number) {
+    if (!this.cam.touch) return Math.min(1.65, devicePixelRatio) * (this.quality || 1)
+    if (!this.quality && dt > 0) {
+      this.elapsed += dt
+      this.samples++
+      if (this.elapsed >= 3) {
+        if (this.elapsed / this.samples > 1 / 28) this.auto = this.auto > 1 ? 1 : 0.68
+        this.elapsed = this.samples = 0
+      }
+    }
+    return Math.min(1.5, devicePixelRatio) * (this.quality || this.auto)
+  }
   constructor(canvas: HTMLCanvasElement, map: HTMLCanvasElement) {
     this.c = canvas.getContext('2d', { alpha: false })!
     this.mini = map.getContext('2d')!
   }
-  draw(w: World, dt: number, preview: number) {
+  draw(w: World, dt: number, preview: number, invalid = false) {
     const { cam, c } = this,
       p = w.player
-    const dpi = Math.min(1.65, devicePixelRatio) * this.quality
-    if (
-      c.canvas.width !== Math.round(innerWidth * dpi) ||
-      c.canvas.height !== Math.round(innerHeight * dpi)
-    ) {
-      c.canvas.width = Math.round(innerWidth * dpi)
-      c.canvas.height = Math.round(innerHeight * dpi)
+    cam.follow(w.winner === null ? p : (w.units.find((u) => u.kind === 'core' && u.hp <= 0) ?? p), dt)
+    const dpi = this.density(dt)
+    const width = Math.round(innerWidth * dpi),
+      height = Math.round(cam.height * dpi)
+    if (c.canvas.width !== width || c.canvas.height !== height) {
+      c.canvas.width = width
+      c.canvas.height = height
     }
     c.setTransform(dpi, 0, 0, dpi, 0, 0)
-    cam.follow(w.winner === null ? p : (w.units.find((u) => u.kind === 'core' && u.hp <= 0) ?? p), dt)
     cam.project(c)
     terrain(c, cam, w.time)
     const all = w.units.filter((u) => !(u.team === 1 && u.hidden))
     const near = all
       .filter(
         (u) =>
-          Math.abs(u.x - cam.x) < 19 &&
+          Math.abs(u.x - cam.x) < (cam.touch ? 23 : 19) &&
           Math.abs(u.y - cam.y) < 18 &&
           (u.hp > 0 || u.animTime < 1.3 || u.kind === 'tower'),
       )
@@ -215,7 +248,7 @@ export class View {
       }
     }
     this.fx.draw(c, w, dt, false)
-    aim(c, w, preview)
+    aim(c, w, preview, invalid)
     const bars: { u: Unit; y: number; h: number }[] = []
     for (const u of near) {
       c.save()
@@ -250,12 +283,18 @@ export class View {
     const used: typeof bars = []
     for (const b of bars.reverse()) {
       if (b.u.kind === 'hero') {
-        while (used.some((a) => Math.abs(a.u.x - b.u.x) < 2.28 && Math.abs(a.y - b.y) < 0.72)) b.y -= 0.73
+        while (
+          used.some((a) => Math.abs(a.u.x - b.u.x) < 2.28 && Math.abs(a.y - b.y) < (cam.touch ? 0.85 : 0.72))
+        )
+          b.y -= cam.touch ? 0.86 : 0.73
         used.push(b)
       }
-      bar(c, b.u, b.h, b.u === p, b.y)
+      bar(c, b.u, b.h, b.u === p, b.y, cam.touch)
     }
-    this.map(all, p)
+    if (!cam.touch || w.time >= this.nextMap || w.winner !== null || !dt) {
+      this.map(all, p)
+      this.nextMap = w.time + 1 / 15
+    }
   }
   map(units: Unit[], p: Unit) {
     const c = this.mini
@@ -288,9 +327,9 @@ export class View {
         }
       }
     const w = innerWidth / this.cam.scale,
-      h = innerHeight / this.cam.scale / Y
+      h = this.cam.height / this.cam.scale / Y
     c.strokeStyle = '#fff9'
     c.lineWidth = 0.45
-    c.strokeRect(this.cam.x - w / 2, this.cam.y - h / 2, w, h)
+    c.strokeRect(this.cam.x - w * this.cam.anchor, this.cam.y - h / 2, w, h)
   }
 }

@@ -73,7 +73,9 @@ export function choose(r: Role) {
     )
     .join('')
   return (
-    '<section class="scene choice" ' +
+    '<section class="scene choice" data-role="' +
+    r +
+    '" ' +
     panelBg(r) +
     '><div class="back">' +
     btn('back', '返回大厅') +
@@ -113,7 +115,10 @@ export function scores(w: World) {
           '"><span>' +
           img('face' + u.role) +
           u.name +
-          (u === w.player ? '　我' : '') +
+          '<small>Lv.' +
+          u.level +
+          '</small>' +
+          (u === w.player ? '<b>我</b>' : '') +
           '</span><span>' +
           u.kills +
           ' / ' +
@@ -153,7 +158,44 @@ export function end(w: World) {
     '</footer></article></section>'
   )
 }
-export type Settings = { music: number; sound: number; muted: boolean; quality: number }
+export function loading(role: Role, touch: boolean) {
+  const hero = HEROES[role]
+  return `<section id="loading" ${panelBg(role)}>
+    <div>${img('face' + role)}<h2>${hero.name} · ${hero.job}</h2>
+    <label for="loadBar">载入峡谷<span id="progress">0%</span></label>
+    <progress id="loadBar" max="100" value="0"></progress>
+    <p>${touch ? '左手拖动摇杆，右手按住技能瞄准，松开施放。' : '按住 Q、E 或 R 瞄准，松开施放，右键取消。'}</p></div>
+  </section>`
+}
+export function loadError() {
+  return `<section id="loading"><div role="alert"><h2>峡谷资源加载失败</h2>
+    <p>请检查网络连接后重新载入。</p>
+    <footer><button class="ghost" data-a="back">返回大厅</button>
+    <button class="ghost" data-a="start">重试</button></footer></div></section>`
+}
+export type Settings = {
+  music: number
+  sound: number
+  muted: boolean
+  quality: number
+  control: 'auto' | 'desktop' | 'touch'
+  stick: 'fixed' | 'floating'
+  size: number
+  sensitivity: number
+}
+function select(id: string, title: string, current: string | number, values: [string | number, string][]) {
+  return `<label>${title}<select id="${id}">${values
+    .map(
+      ([value, name]) => `<option value="${value}" ${value === current ? 'selected' : ''}>${name}</option>`,
+    )
+    .join('')}</select></label>`
+}
+function slider(id: string, title: string, value: number, min = 0, max = 100) {
+  return `<label>${title}<input type="range" id="${id}" min="${min}" max="${max}" value="${Math.round(value)}"></label>`
+}
+function controls(title: string, rows: [string, string][]) {
+  return `<section><h3>${title}</h3><dl>${rows.map(([key, desc]) => `<div><dt>${key}</dt><dd>${desc}</dd></div>`).join('')}</dl></section>`
+}
 export function panel(kind: string, o: Settings, w?: World) {
   let title = '游戏设置',
     body = ''
@@ -161,25 +203,31 @@ export function panel(kind: string, o: Settings, w?: World) {
     case 'keys':
       title = '操作说明'
       body =
-        '<dl>' +
-        [
-          ['WASD / 方向键', '移动英雄，或按住右键朝鼠标移动'],
-          ['技能图标', '点击后左键施法，右键取消'],
+        '<div class="controls">' +
+        controls('触控', [
+          ['左侧摇杆', '拖动移动，松开停步。可在设置切换固定或浮动摇杆'],
+          ['右侧普攻', '轻点攻击，长按连击。按兵或塔优先清兵或拆建筑'],
+          ['技能', '轻点快放，拖动瞄准，松开施放。拖到取消区松开可放弃施法'],
+          ['回城', '点回城返回泉水，移动或受伤会中断'],
+          ['商店', '点金币购买装备'],
+        ]) +
+        controls('键盘鼠标', [
+          ['WASD / 方向键', '移动英雄，也可按住右键移动'],
           ['左键', '点按普攻，按住连续攻击'],
-          ['QER / 123', '按住预览，松开施法，右键取消'],
+          ['QER / 123', '按住瞄准，松开施法，右键取消'],
+          ['技能图标', '点击图标后左键施法，右键取消'],
           ['B / 4', '回城，移动或受伤会中断'],
-          ['P', '装备商店'],
-          ['Tab', '按住查看双方战绩'],
-          ['Esc', '暂停对战或关闭面板'],
-        ]
-          .map(([k, d]) => '<dt>' + k + '</dt><dd>' + d + '</dd>')
-          .join('') +
-        '</dl>'
+          ['P / Tab / Esc', '商店、按住查看战绩、暂停或关闭面板'],
+        ]) +
+        '</div>'
       break
     case 'guide':
       title = '玩法介绍'
       body =
-        '<h3>三人组队，摧毁敌方水晶</h3><p>你与两名 AI 队友组成蓝方，从左侧泉水出发。沿石板路向右推进，依次攻破两座镇界塔，再摧毁红方水晶。</p><h3>跟随兵线推进</h3><p>让小兵先进入红色塔圈。没有己方小兵掩护时，建筑受到的伤害大幅降低。后期兵线会变强。</p><h3>积累优势</h3><p>清兵、击杀英雄或狩猎野怪可获取经验和金币。按 P 随时购买装备，每件限购一次。草丛可隐藏行踪，接敌或攻击时显形。按 B 回泉水恢复生命。</p><button data-a="keys" class="ghost">操作说明</button>'
+        '<h3>三人组队，摧毁水晶</h3><p>跟随两名蓝方队友向右推进，拆掉两座镇界塔，再摧毁红方水晶。</p>' +
+        '<h3>跟随兵线推进</h3><p>让小兵先进入塔圈。没有己方小兵时，建筑受到的伤害大幅降低。</p>' +
+        '<h3>积累优势</h3><p>清兵、击杀英雄或狩猎野怪，赚取金币购买装备。回泉水可恢复生命。</p>' +
+        '<button data-a="keys" class="ghost">操作说明</button>'
       break
     case 'shop': {
       const p = w!.player
@@ -218,24 +266,30 @@ export function panel(kind: string, o: Settings, w?: World) {
       break
     default:
       body =
-        '<div class="settings"><label>背景音乐<input id="music" type="range" min="0" max="100" value="' +
-        Math.round(o.music * 100) +
-        '"></label><label>音效音量<input id="sound" type="range" min="0" max="100" value="' +
-        Math.round(o.sound * 100) +
-        '"></label><label>全部静音<input id="mute" type="checkbox" ' +
-        (o.muted ? 'checked' : '') +
-        '></label><label>战场画质<select id="quality">' +
-        [
+        '<div class="settings">' +
+        select('control', '操作模式', o.control, [
+          ['auto', '自动识别'],
+          ['desktop', '键盘鼠标'],
+          ['touch', '触控'],
+        ]) +
+        select('quality', '战场画质', o.quality, [
+          [0, '自动'],
           [0.68, '流畅'],
           [1, '标准'],
           [1.28, '精细'],
-        ]
-          .map(
-            ([v, n]) =>
-              '<option value="' + v + '" ' + (v === o.quality ? 'selected' : '') + '>' + n + '</option>',
-          )
-          .join('') +
-        '</select></label></div><footer>' +
+        ]) +
+        select('stickMode', '移动摇杆', o.stick, [
+          ['fixed', '固定'],
+          ['floating', '浮动'],
+        ]) +
+        slider('size', '摇杆大小', o.size, 80, 120) +
+        slider('sensitivity', '瞄准灵敏度', o.sensitivity, 60, 160) +
+        '<label>全部静音<input id="mute" type="checkbox" ' +
+        (o.muted ? 'checked' : '') +
+        '></label>' +
+        slider('music', '背景音乐', o.music * 100) +
+        slider('sound', '音效音量', o.sound * 100) +
+        '</div><footer>' +
         (w ? '<button data-a="leave" class="ghost">退出对战</button>' : '') +
         '<button class="ghost" data-a="close">' +
         (w ? '继续对战' : '完成') +
