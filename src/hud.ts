@@ -38,7 +38,7 @@ export const btn = (k: string, title: string) =>
 export function hud(w: World) {
   const p = w.player
   return (
-    '<canvas id="field"></canvas><section id="hud"><canvas width="400" height="128" id="mini"></canvas><div id="score"></div><div class="tools">' +
+    '<canvas id="field" tabindex="-1" aria-label="战场，WASD 或方向键移动"></canvas><section id="hud"><canvas width="400" height="128" id="mini"></canvas><div id="score"></div><div class="tools">' +
     btn('stats', '战绩 Tab') +
     btn('settings', '设置 Esc') +
     '</div><div id="notice"></div><div id="state"></div><div class="hero">' +

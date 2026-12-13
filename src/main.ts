@@ -3,7 +3,7 @@ import { home, choose, panel, end, type Settings } from './menus'
 import './style.css'
 import { World, type Role, type Action } from './sim'
 import { View } from './render'
-import { Input } from './input'
+import { Input, isMovement, keyCode } from './input'
 import { AudioBus } from './audio'
 import { loadArt } from './sprites'
 import { $, hud, sync } from './hud'
@@ -23,12 +23,17 @@ let w: World,
   noticeUntil = 0
 const playing = () => mode === 'game' && !modal
 const send = (a: Action) => w.action(a)
+const loadingKeys = new Set<string>()
+function focusField() {
+  $('#field').focus({ preventScroll: true })
+}
 let trace: Record<string, number> = {},
   frames = 0,
   started = 0
 async function start() {
   if (mode === 'load') return
   show('')
+  loadingKeys.clear()
   mode = 'load'
   app.insertAdjacentHTML('beforeend', '<div id="loading">载入峡谷…</div>')
   try {
@@ -50,6 +55,9 @@ async function start() {
   frames = update = ending = noticeUntil = 0
   trace = {}
   mode = 'game'
+  focusField()
+  for (const code of loadingKeys) input.key(code, true)
+  loadingKeys.clear()
   bus.scene('battle')
   bus.play('start')
   sync(w)
@@ -140,6 +148,7 @@ document.addEventListener('pointermove', (e) => {
 document.addEventListener('pointerdown', (e) => {
   bus.unlock()
   if (playing() && (e.target as HTMLElement).id === 'field' && e.button === 0) {
+    focusField()
     input.pointer(e)
     send({ type: 'attack', down: true })
   }
@@ -148,6 +157,7 @@ window.addEventListener('pointerup', () => {
   if (mode === 'game') send({ type: 'attack', down: false })
 })
 function suspendPlay() {
+  loadingKeys.clear()
   if (mode === 'game') {
     input.reset()
     if (!modal && !agent) show('settings')
@@ -159,27 +169,37 @@ document.addEventListener('visibilitychange', () => {
 })
 window.addEventListener('keydown', (e) => {
   bus.unlock()
-  if (['Tab', 'Space', 'KeyB', 'KeyP'].includes(e.code)) e.preventDefault()
+  const code = keyCode(e)
+  if (e.metaKey || e.altKey || e.ctrlKey) return
+  if (isMovement(code) && (playing() || mode === 'load')) {
+    e.preventDefault()
+    if (mode === 'load') loadingKeys.add(code)
+    else if (!input.keys.has(code)) input.key(code, true)
+    return
+  }
+  if (['Tab', 'Space', 'KeyB', 'KeyP'].includes(code)) e.preventDefault()
   if (e.repeat || mode === 'load') return
-  if (e.code === 'Escape') {
+  if (code === 'Escape') {
     show(modal ? '' : 'settings')
     return
   }
   if (mode === 'game') {
-    if (e.code === 'KeyP' && (!modal || modal === 'shop')) {
+    if (code === 'KeyP' && (!modal || modal === 'shop')) {
       show(modal ? '' : 'shop')
       return
     }
-    if (e.code === 'Tab' && !modal) {
+    if (code === 'Tab' && !modal) {
       show('stats')
       return
     }
   }
-  if (playing()) input.key(e.code, true)
+  if (playing()) input.key(code, true)
 })
 window.addEventListener('keyup', (e) => {
-  if (e.code === 'Tab' && modal === 'stats') show('')
-  else if (playing()) input.key(e.code, false)
+  const code = keyCode(e)
+  loadingKeys.delete(code)
+  if (code === 'Tab' && modal === 'stats') show('')
+  else if (playing()) input.key(code, false)
 })
 let agent: ((w: World) => Action[]) | undefined
 let options: Settings = { music: 0.48, sound: 0.74, muted: false, quality: 1 }
@@ -197,6 +217,7 @@ function show(kind: string) {
   modal = kind
   if (mode === 'game') input.reset()
   $('#overlay').innerHTML = kind ? panel(kind, options, mode === 'game' ? w : undefined) : ''
+  if (playing()) focusField()
   if (!kind && mode === 'lobby' && !slice) app.innerHTML = home(options.muted)
 }
 function result() {

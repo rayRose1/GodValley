@@ -163,7 +163,7 @@ export function panel(kind: string, o: Settings, w?: World) {
       body =
         '<dl>' +
         [
-          ['W A S D', '移动英雄'],
+          ['W A S D', '移动英雄，也可使用方向键'],
           ['鼠标', '指向目标或施法位置'],
           ['左键', '点按普攻，按住连续攻击'],
           ['Q  E  R', '按住预览，松开施法，右键取消'],

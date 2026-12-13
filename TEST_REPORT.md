@@ -34,3 +34,7 @@
 ## 部署与限制
 
 [构建及健康日志](artifacts/tool-verification/docker-build.txt) 记录 Node 24 Alpine、NGINX、镜像更新和最终 healthy 状态。[生产战场](artifacts/screenshots/production.jpg) 使用本机 Docker 服务。资源比对、界面与失焦重测在最后版本完成，完整三局在合并金币显示和增加页面隐藏处理之前完成，之后未改战斗规则。当前未发现阻断核心玩法的 JavaScript 错误。仍可见有限帧切换、镜像换手、密集伤害数字偶有重叠，未覆盖其他浏览器或移动端。
+
+## 移动回归 · 内置浏览器
+
+734×775 下原版苍炎向左走到地图边界后完全移出画面。镜头现按视口动态限位，开战和关面板时聚焦战场，接收载入期间保持按下的移动键，支持仅返回 key 的事件与方向键。新增镜头、坐标逆变换及输入测试后 30/30 通过。Docker 已重新构建，执行 `node scripts/movement.mjs` 验证读图时按住 D 和从暂停恢复后分别按 A、W、S、D、方向下，小地图绿点逐次向对应方向移动。[位移记录](artifacts/playtest/movement.json) · [左边界画面](artifacts/screenshots/left-edge.jpg)

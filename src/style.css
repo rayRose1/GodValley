@@ -273,3 +273,47 @@ kbd {
     zoom: 0.8;
   }
 }
+
+#field:focus {
+  outline: none;
+}
+@media (max-width: 850px) {
+  #hud > .hero {
+    bottom: calc(3vh + 94px);
+    transform: scale(0.7);
+  }
+  #hud .skills {
+    left: 1.6vw;
+    transform: none;
+  }
+  #mini {
+    width: 25vw;
+  }
+  #score {
+    padding: 7px 22px;
+    gap: 20px;
+  }
+  #notice {
+    top: max(11%, 12vw);
+    font-size: 15px;
+    padding: 6px 12px;
+  }
+}
+@media (max-width: 530px) {
+  #hud .skills {
+    zoom: 0.65;
+    gap: 11px;
+    padding-inline: 12px;
+  }
+  #hud > .hero {
+    bottom: calc(3vh + 76px);
+  }
+  #shop {
+    padding: 8px;
+    gap: 5px;
+  }
+  #shop kbd,
+  .skills span {
+    display: none;
+  }
+}
