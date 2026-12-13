@@ -261,7 +261,7 @@ requestAnimationFrame(tick)
 window.addEventListener(
   'pointerdown',
   (e) => {
-    bus.unlock()
+    if (!background) bus.unlock()
     if (options.control === 'auto' && !modal) {
       if (e.pointerType === 'touch' && !touch) controls(true)
       if (e.pointerType === 'mouse' && touch && matchMedia('(hover:hover)').matches) controls(false)
@@ -281,7 +281,7 @@ window.addEventListener('pointermove', (e) => {
   if (playing() && touch) fingers.move(e)
 })
 window.addEventListener('pointerup', (e) => {
-  if (e.pointerType === 'touch') bus.unlock()
+  if (!background && e.pointerType === 'touch') bus.unlock()
   if (playing() && touch) {
     const button = secondary.get(e.pointerId)
     secondary.delete(e.pointerId)
@@ -305,7 +305,6 @@ document.addEventListener('mousemove', (e) => {
 })
 // 鼠标左右键可同时按住，分别处理每个按钮的按下和释放。
 document.addEventListener('mousedown', (e) => {
-  bus.unlock()
   if (playing() && !touch && (e.target as HTMLElement).id === 'field') {
     focusField()
     input.pointer(e)
@@ -356,7 +355,7 @@ function handleKey(e: KeyboardEvent) {
     return
   }
   if (down && e.repeat) return
-  if (down) bus.unlock()
+  if (down && !background) bus.unlock()
   if (combat) input.key(code, down)
   else if (stats) show(down ? 'stats' : '')
   else if (down) show(modal ? '' : shop ? 'shop' : 'settings')

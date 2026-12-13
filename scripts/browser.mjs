@@ -2,7 +2,8 @@ import { resolve } from 'node:path'
 if (existsSync('.tools/playwright-browsers'))
   process.env.PLAYWRIGHT_BROWSERS_PATH = resolve('.tools/playwright-browsers')
 
-import { chromium } from 'playwright'
+const { chromium, webkit } = await import('playwright')
+export { webkit }
 import { existsSync } from 'node:fs'
 export const launch = () =>
   chromium.launch({

@@ -1,0 +1,205 @@
+{
+  "chrome": "158.0.8127.109",
+  "errors": [],
+  "samples": [
+    {
+      "stage": "moving, aiming, holding attack",
+      "time": 0.7,
+      "x": 4.38666666666667,
+      "moving": true,
+      "preview": 1,
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "active": 3,
+      "viewport": [
+        568,
+        320
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "audio": "running"
+    },
+    {
+      "stage": "rotate",
+      "time": 0.7666666666666667,
+      "x": 4.733333333333338,
+      "moving": true,
+      "preview": -1,
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "active": 0,
+      "viewport": [
+        320,
+        568
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "audio": "running"
+    },
+    {
+      "stage": "rejected fullscreen",
+      "time": 0.7666666666666667,
+      "x": 4.733333333333338,
+      "moving": true,
+      "preview": -1,
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "active": 0,
+      "viewport": [
+        320,
+        568
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "audio": "running"
+    },
+    {
+      "stage": "landscape again",
+      "time": 0.9333333333333333,
+      "x": 4.733333333333338,
+      "moving": false,
+      "preview": -1,
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "active": 0,
+      "viewport": [
+        568,
+        320
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "audio": "running"
+    },
+    {
+      "stage": "reduced height",
+      "time": 1.2,
+      "x": 4.9933333333333385,
+      "moving": false,
+      "preview": -1,
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "active": 0,
+      "viewport": [
+        568,
+        280
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "audio": "running"
+    },
+    {
+      "stage": "before blur",
+      "time": 1.4833333333333334,
+      "x": 6.111956661047109,
+      "moving": true,
+      "preview": 2,
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "active": 3,
+      "viewport": [
+        568,
+        280
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "audio": "running"
+    },
+    {
+      "stage": "blur",
+      "time": 1.4833333333333334,
+      "x": 6.111956661047109,
+      "moving": true,
+      "preview": -1,
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "active": 0,
+      "viewport": [
+        568,
+        280
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "audio": "running"
+    },
+    {
+      "stage": "continue",
+      "time": 1.6333333333333333,
+      "x": 6.111956661047109,
+      "moving": false,
+      "preview": -1,
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "active": 0,
+      "viewport": [
+        568,
+        280
+      ],
+      "zoom": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "audio": "running"
+    }
+  ],
+  "prefs": {
+    "music": 0.48,
+    "sound": 0.74,
+    "muted": false,
+    "quality": 1,
+    "control": "auto",
+    "stick": "fixed",
+    "size": 100,
+    "sensitivity": 100,
+    "mobileQuality": 0
+  },
+  "clearance": {
+    "recall": -14.484375,
+    "hp": -29.375
+  }
+}

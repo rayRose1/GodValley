@@ -1,0 +1,2883 @@
+{
+  "version": "158.0.8127.109",
+  "url": "http://127.0.0.1:5173/",
+  "mobile": {
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "hasTouch": true,
+    "isMobile": true,
+    "deviceScaleFactor": 3
+  },
+  "errors": [],
+  "shots": [
+    "quality-0.68",
+    "quality-1",
+    "quality-1.28",
+    "quality-0",
+    "move-aim",
+    "move-cancel",
+    "move-cast",
+    "line",
+    "menu",
+    "aim-0",
+    "skill2-0",
+    "ultimate-0",
+    "aim-1",
+    "skill2-1",
+    "ultimate-1",
+    "aim-2",
+    "skill2-2",
+    "ultimate-2"
+  ],
+  "records": [
+    {
+      "name": "fixed origin",
+      "time": 0.6,
+      "x": 3,
+      "y": 16,
+      "angle": 0,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 4,
+        "y": 16
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "dead zone",
+      "time": 0.7,
+      "x": 3,
+      "y": 16,
+      "angle": 0,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 4,
+        "y": 16
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "joystick 0",
+      "time": 0.8,
+      "x": 3.5200000000000014,
+      "y": 16,
+      "angle": 0,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 4,
+        "y": 16
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "joystick 45",
+      "time": 0.9,
+      "x": 3.8346432991174515,
+      "y": 16.414004340944004,
+      "angle": 0.920925877382949,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 4.520000000000001,
+        "y": 16
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "joystick 90",
+      "time": 1,
+      "x": 3.8346432991174515,
+      "y": 16.934004340944,
+      "angle": 1.5707963267948966,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 4.439726566651009,
+        "y": 17.210166535067106
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "joystick 135",
+      "time": 1.1,
+      "x": 3.520000023910251,
+      "y": 17.348008700059793,
+      "angle": 2.2206667184532223,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 3.8346432991174515,
+        "y": 17.934004340944
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "joystick 180",
+      "time": 1.2,
+      "x": 3.00000002391025,
+      "y": 17.348008700059793,
+      "angle": 3.141592653589793,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 2.9149168023579444,
+        "y": 18.144170929128645
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "joystick 225",
+      "time": 1.3,
+      "x": 2.6853567487030494,
+      "y": 16.934004340944,
+      "angle": -2.2206667184532223,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 2.00000002391025,
+        "y": 17.348008700059793
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "joystick 270",
+      "time": 1.4,
+      "x": 2.6853567487030494,
+      "y": 16.414004340944004,
+      "angle": -1.5707963267948966,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 2.0802735271507427,
+        "y": 16.13784211187515
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "joystick 315",
+      "time": 1.5,
+      "x": 3.0000000478204996,
+      "y": 15.999999999999998,
+      "angle": -0.920925877382949,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 2.6853567487030494,
+        "y": 15.414004340944004
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "release stops",
+      "time": 1.6,
+      "x": 3.0000000478204996,
+      "y": 15.999999999999998,
+      "angle": -0.9209258773829488,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 3.6050833153540576,
+        "y": 15.203837805876896
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "tap with no target",
+      "time": 1.6,
+      "x": 3.0000000478204996,
+      "y": 15.999999999999998,
+      "angle": -0.9209258773829488,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 7.8406661880889645,
+        "y": 9.630702447015178
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "quality 0.68",
+      "time": 1.8,
+      "x": 3.0000000478204996,
+      "y": 15.999999999999998,
+      "angle": -2.4311354913641288,
+      "moving": false,
+      "preview": 1,
+      "invalid": false,
+      "aim": {
+        "x": -3.0645103759840895,
+        "y": 10.782556821625604
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "skill1"
+      ],
+      "resolution": [
+        861,
+        398
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "quality 1",
+      "time": 2.1,
+      "x": 3.0000000478204996,
+      "y": 15.999999999999998,
+      "angle": -2.4311354913641288,
+      "moving": false,
+      "preview": 1,
+      "invalid": false,
+      "aim": {
+        "x": -3.0645103759840895,
+        "y": 10.782556821625604
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "skill1"
+      ],
+      "resolution": [
+        1266,
+        585
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "quality 1.28",
+      "time": 2.4,
+      "x": 3.0000000478204996,
+      "y": 15.999999999999998,
+      "angle": -2.4311354913641288,
+      "moving": false,
+      "preview": 1,
+      "invalid": false,
+      "aim": {
+        "x": -3.0645103759840895,
+        "y": 10.782556821625604
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "skill1"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "quality 0",
+      "time": 2.7,
+      "x": 3.0000000478204996,
+      "y": 15.999999999999998,
+      "angle": -2.4311354913641288,
+      "moving": false,
+      "preview": 1,
+      "invalid": false,
+      "aim": {
+        "x": -3.0645103759840895,
+        "y": 10.782556821625604
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "skill1"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "floating + aim",
+      "time": 3,
+      "x": 3.520000047820501,
+      "y": 15.999999999999998,
+      "angle": 0,
+      "moving": true,
+      "preview": 1,
+      "invalid": false,
+      "aim": {
+        "x": -2.544510375984088,
+        "y": 10.782556821625604
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick",
+        "skill1"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "both fingers change direction",
+      "time": 3.1,
+      "x": 3.520000047820501,
+      "y": 15.480000000000002,
+      "angle": -1.5707963267948966,
+      "moving": true,
+      "preview": 1,
+      "invalid": false,
+      "aim": {
+        "x": 7.477564805544114,
+        "y": 20.340167246327248
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick",
+        "skill1"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "cancel, keep moving",
+      "time": 3.3,
+      "x": 4.560000047820504,
+      "y": 15.480000000000002,
+      "angle": 0,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 5.040000047820502,
+        "y": 15.480000000000002
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "release left, keep aiming",
+      "time": 3.5,
+      "x": 5.080000047820505,
+      "y": 15.480000000000002,
+      "angle": -2.4311354913641288,
+      "moving": false,
+      "preview": 1,
+      "invalid": false,
+      "aim": {
+        "x": -0.9845103759840841,
+        "y": 10.262556821625608
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "skill1"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "lost skill capture",
+      "time": 3.7,
+      "x": 6.120000047820508,
+      "y": 15.480000000000002,
+      "angle": 0,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 6.600000047820506,
+        "y": 15.480000000000002
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {},
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "cast, keep moving",
+      "time": 3.9,
+      "x": 6.591740014103113,
+      "y": 14.55314434553611,
+      "angle": -2.4311354913641288,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 5.597806227986236,
+        "y": 14.364391775471256
+      },
+      "cd": [
+        0,
+        8.899999999999995,
+        0
+      ],
+      "damage": 0,
+      "self": {
+        "self.ice": 1
+      },
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1266,
+        585
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "tap on cooldown",
+      "time": 4,
+      "x": 7.014866820895129,
+      "y": 14.39877777325359,
+      "angle": -2.4311354913641288,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 5.833676211127539,
+        "y": 13.90096394823931
+      },
+      "cd": [
+        0,
+        8.79999999999999,
+        0
+      ],
+      "damage": 0,
+      "self": {
+        "self.ice": 1
+      },
+      "held": [
+        "stick"
+      ],
+      "resolution": [
+        1266,
+        585
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "switch to line while moving",
+      "time": 4.1,
+      "x": 7.447963647153192,
+      "y": 14.202875667869472,
+      "angle": -2.4311354913641288,
+      "moving": true,
+      "preview": 0,
+      "invalid": false,
+      "aim": {
+        "x": 16.808359961885508,
+        "y": 10.6839296848874
+      },
+      "cd": [
+        0,
+        8.699999999999985,
+        0
+      ],
+      "damage": 0,
+      "self": {
+        "self.ice": 1
+      },
+      "held": [
+        "stick",
+        "skill0"
+      ],
+      "resolution": [
+        1266,
+        585
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "browser touchCancel",
+      "time": 4.2,
+      "x": 7.447963647153192,
+      "y": 14.202875667869472,
+      "angle": -2.4311354913641288,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 6.689899844177618,
+        "y": 13.550695270572673
+      },
+      "cd": [
+        0,
+        8.59999999999998,
+        0
+      ],
+      "damage": 0,
+      "self": {
+        "self.ice": 1
+      },
+      "held": [],
+      "resolution": [
+        1266,
+        585
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "menu interruption",
+      "time": 4.4,
+      "x": 7.9532657151097474,
+      "y": 14.120580965666305,
+      "angle": 0,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 8.953265715109747,
+        "y": 14.120580965666305
+      },
+      "cd": [
+        0,
+        8.39999999999997,
+        0
+      ],
+      "damage": 0,
+      "self": {
+        "self.ice": 1
+      },
+      "held": [],
+      "resolution": [
+        1266,
+        585
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "drag out of viewport",
+      "time": 4.6,
+      "x": 8.473269045663026,
+      "y": 14.120424213052125,
+      "angle": 0,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 9.473269045663026,
+        "y": 14.120424213052125
+      },
+      "cd": [
+        0,
+        8.19999999999996,
+        0
+      ],
+      "damage": 0,
+      "self": {
+        "self.ice": 1
+      },
+      "held": [],
+      "resolution": [
+        1266,
+        585
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "one tap one attack",
+      "time": 2,
+      "x": 53,
+      "y": 16,
+      "angle": 0,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 54,
+        "y": 16
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 63,
+      "self": {
+        "self.damage": 3,
+        "self.hurt": 3,
+        "self.sword": 1,
+        "target.hero": 1,
+        "self.hit": 1
+      },
+      "held": [],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "hold attack for two seconds",
+      "time": 4,
+      "x": 53,
+      "y": 16,
+      "angle": 0,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 54,
+        "y": 16
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 252,
+      "self": {
+        "self.damage": 5,
+        "self.hurt": 5,
+        "self.sword": 4,
+        "target.hero": 4,
+        "self.hit": 4
+      },
+      "held": [
+        "attack"
+      ],
+      "resolution": [
+        1266,
+        585
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "release stops repeat",
+      "time": 5.1,
+      "x": 53,
+      "y": 16,
+      "angle": 0,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 54,
+        "y": 16
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 252,
+      "self": {
+        "self.damage": 7,
+        "self.hurt": 7,
+        "self.sword": 4,
+        "target.hero": 4,
+        "self.hit": 4
+      },
+      "held": [],
+      "resolution": [
+        1266,
+        585
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "advance + attack 0",
+      "time": 6.3,
+      "x": 40.12170084350862,
+      "y": 14.120115058018381,
+      "angle": 0,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 41.01420084350862,
+        "y": 14.120115058018381
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {
+        "self.buy": 1
+      },
+      "held": [
+        "stick",
+        "attack"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "engage 0",
+      "time": 7.266666666666667,
+      "x": 46.35670084350872,
+      "y": 14.120115058018381,
+      "angle": 1.0706343631687416,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 46.836268512278075,
+        "y": 14.997619958899921
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 0,
+      "self": {
+        "self.buy": 1,
+        "self.damage": 1,
+        "self.hurt": 1,
+        "self.sword": 1,
+        "target.hero": 1
+      },
+      "held": [
+        "attack"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "combat 0",
+      "time": 9.6,
+      "x": 51.57747464458481,
+      "y": 15.599309433447385,
+      "angle": 3.0415094876061177,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 50.56616292300714,
+        "y": 15.702607730553856
+      },
+      "cd": [
+        1.7000000000000082,
+        5.350000000000006,
+        19.766666666666737
+      ],
+      "damage": 916,
+      "self": {
+        "self.buy": 1,
+        "self.damage": 11,
+        "self.hurt": 11,
+        "self.sword": 2,
+        "target.hero": 2,
+        "self.slash": 1,
+        "self.dash": 1,
+        "self.warn": 1,
+        "self.fire": 1,
+        "self.hit": 1
+      },
+      "held": [],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "advance + attack 1",
+      "time": 6.866666666666666,
+      "x": 40.03550707318964,
+      "y": 14.076894476447523,
+      "angle": 0,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 40.93467373985631,
+        "y": 14.076894476447523
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 108,
+      "self": {
+        "self.buy": 1,
+        "self.bolt": 2,
+        "target.golem": 2,
+        "self.hit": 2
+      },
+      "held": [
+        "stick",
+        "attack"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "engage 1",
+      "time": 7.466666666666667,
+      "x": 43.665507073189666,
+      "y": 14.076894476447523,
+      "angle": 0,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 42.653010559438464,
+        "y": 13.665956226256117
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 108,
+      "self": {
+        "self.buy": 1,
+        "self.bolt": 3,
+        "target.golem": 3,
+        "self.hit": 2
+      },
+      "held": [
+        "attack"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "combat 1",
+      "time": 9.95,
+      "x": 43.665507073189666,
+      "y": 14.076894476447523,
+      "angle": 0.24727074353938455,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 44.635091114281245,
+        "y": 14.3216531070625
+      },
+      "cd": [
+        1.500000000000008,
+        7.249999999999954,
+        20.666666666666742
+      ],
+      "damage": 1429,
+      "self": {
+        "self.buy": 1,
+        "self.bolt": 5,
+        "target.golem": 3,
+        "self.hit": 4,
+        "self.missile": 1,
+        "self.damage": 1,
+        "self.hurt": 1,
+        "target.hero": 2,
+        "self.ice": 1,
+        "self.warn": 1,
+        "self.star": 1,
+        "self.kill": 2,
+        "self.level": 2,
+        "self.gold": 2
+      },
+      "held": [],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "advance + attack 2",
+      "time": 6.416666666666667,
+      "x": 40.140579540469126,
+      "y": 17.891406772940176,
+      "angle": 0,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 41.03723383893776,
+        "y": 17.891814354368805
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 67,
+      "self": {
+        "self.buy": 1,
+        "self.bow": 1,
+        "target.wolf": 1,
+        "self.arrowHit": 1
+      },
+      "held": [
+        "stick",
+        "attack"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "engage 2",
+      "time": 6.983333333333333,
+      "x": 43.65130743538272,
+      "y": 17.87708677417786,
+      "angle": 0,
+      "moving": true,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 44.55088343414949,
+        "y": 17.87777473415957
+      },
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "damage": 134,
+      "self": {
+        "self.buy": 1,
+        "self.bow": 2,
+        "target.wolf": 2,
+        "self.arrowHit": 2
+      },
+      "held": [
+        "attack"
+      ],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "combat 2",
+      "time": 9.533333333333333,
+      "x": 48.843088194593996,
+      "y": 19.362149920405358,
+      "angle": -1.1427892407239195,
+      "moving": false,
+      "preview": -1,
+      "invalid": false,
+      "aim": {
+        "x": 49.25814667987495,
+        "y": 18.45235518872338
+      },
+      "cd": [
+        2.616666666666675,
+        5.68333333333334,
+        18.583333333333414
+      ],
+      "damage": 644,
+      "self": {
+        "self.buy": 1,
+        "self.bow": 4,
+        "target.wolf": 3,
+        "self.arrowHit": 3,
+        "self.pierce": 1,
+        "self.damage": 2,
+        "self.hurt": 2,
+        "self.wind": 1,
+        "self.rain": 1,
+        "target.hero": 1
+      },
+      "held": [],
+      "resolution": [
+        1620,
+        749
+      ],
+      "viewport": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "events": [
+    {
+      "role": "gestures",
+      "pointers": [
+        {
+          "type": "pointerdown",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 141.828125,
+          "y": 272.125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 143.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointermove",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 143.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointermove",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 231.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointermove",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 205.46774291992188,
+          "y": 335.7646179199219
+        },
+        {
+          "type": "pointermove",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 141.828125,
+          "y": 362.125
+        },
+        {
+          "type": "pointermove",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 78.18851470947266,
+          "y": 335.7646179199219
+        },
+        {
+          "type": "pointermove",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 51.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointermove",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 78.18851470947266,
+          "y": 208.48538208007812
+        },
+        {
+          "type": "pointermove",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 141.828125,
+          "y": 182.125
+        },
+        {
+          "type": "pointermove",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 205.46774291992188,
+          "y": 208.48538208007812
+        },
+        {
+          "type": "pointerup",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 141.828125,
+          "y": 272.125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 5,
+          "control": "stick",
+          "trusted": true,
+          "x": 141.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointerdown",
+          "id": 6,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 6,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "pointerup",
+          "id": 6,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 6,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 9,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 9,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 9,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointercancel",
+          "id": 9,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 9,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 12,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 12,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 12,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointercancel",
+          "id": 12,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 12,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 15,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 15,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 15,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointercancel",
+          "id": 15,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 15,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 18,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 18,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 18,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointercancel",
+          "id": 18,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 18,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 19,
+          "control": "stick",
+          "trusted": true,
+          "x": 173.828125,
+          "y": 260.125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 19,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "pointermove",
+          "id": 19,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "pointerdown",
+          "id": 20,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 20,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 20,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 19,
+          "control": "stick",
+          "trusted": true,
+          "x": 173.828125,
+          "y": 180.125
+        },
+        {
+          "type": "pointermove",
+          "id": 20,
+          "control": "skill1",
+          "trusted": true,
+          "x": 699.5859375,
+          "y": 243.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 19,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "pointermove",
+          "id": 20,
+          "control": "skill1",
+          "trusted": true,
+          "x": 609.140625,
+          "y": 118.875
+        },
+        {
+          "type": "pointerup",
+          "id": 20,
+          "control": "skill1",
+          "trusted": true,
+          "x": 609.140625,
+          "y": 118.875
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 20,
+          "control": "skill1",
+          "trusted": true,
+          "x": 609.140625,
+          "y": 118.875
+        },
+        {
+          "type": "pointerdown",
+          "id": 21,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 21,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 21,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointerup",
+          "id": 19,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 19,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "pointerdown",
+          "id": 22,
+          "control": "stick",
+          "trusted": true,
+          "x": 173.828125,
+          "y": 260.125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 22,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "pointermove",
+          "id": 22,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 21,
+          "control": "skill1",
+          "trusted": true,
+          "x": 637.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 23,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 23,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 23,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointerup",
+          "id": 23,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 23,
+          "control": "skill1",
+          "trusted": true,
+          "x": 617.5859375,
+          "y": 181.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 24,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 24,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "pointerup",
+          "id": 24,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 24,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 25,
+          "control": "skill0",
+          "trusted": true,
+          "x": 618.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 25,
+          "control": "skill0",
+          "trusted": true,
+          "x": 674.2109375,
+          "y": 290.2578125
+        },
+        {
+          "type": "pointermove",
+          "id": 25,
+          "control": "skill0",
+          "trusted": true,
+          "x": 674.2109375,
+          "y": 290.2578125
+        },
+        {
+          "type": "pointercancel",
+          "id": 22,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 22,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "pointercancel",
+          "id": 25,
+          "control": "skill0",
+          "trusted": true,
+          "x": 674.2109375,
+          "y": 290.2578125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 25,
+          "control": "skill0",
+          "trusted": true,
+          "x": 674.2109375,
+          "y": 290.2578125
+        },
+        {
+          "type": "pointerdown",
+          "id": 26,
+          "control": "stick",
+          "trusted": true,
+          "x": 173.828125,
+          "y": 260.125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 26,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "pointermove",
+          "id": 26,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "pointerdown",
+          "id": 27,
+          "control": "skill0",
+          "trusted": true,
+          "x": 618.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 27,
+          "control": "skill0",
+          "trusted": true,
+          "x": 576.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "pointermove",
+          "id": 27,
+          "control": "skill0",
+          "trusted": true,
+          "x": 576.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 26,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 27,
+          "control": "skill0",
+          "trusted": true,
+          "x": 576.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "pointerdown",
+          "id": 30,
+          "control": "stick",
+          "trusted": true,
+          "x": 173.828125,
+          "y": 260.125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 30,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "pointermove",
+          "id": 30,
+          "control": "stick",
+          "trusted": true,
+          "x": 257.828125,
+          "y": 260.125
+        },
+        {
+          "type": "pointermove",
+          "id": 30,
+          "control": "stick",
+          "trusted": true,
+          "x": 860,
+          "y": 260.125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 30,
+          "control": "stick",
+          "trusted": true,
+          "x": 860,
+          "y": 260.125
+        }
+      ]
+    },
+    {
+      "role": 0,
+      "pointers": [
+        {
+          "type": "pointerdown",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 141.828125,
+          "y": 272.125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointermove",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointerdown",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "pointerup",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointerdown",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 618.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 618.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "pointerup",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 618.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 618.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "pointerdown",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "pointerup",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 760.2578125,
+          "y": 164.2109375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 760.2578125,
+          "y": 164.2109375
+        },
+        {
+          "type": "pointerup",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 760.2578125,
+          "y": 164.2109375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 760.2578125,
+          "y": 164.2109375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "pointerup",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "pointerdown",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        },
+        {
+          "type": "pointerup",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        }
+      ]
+    },
+    {
+      "role": 1,
+      "pointers": [
+        {
+          "type": "pointerdown",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 141.828125,
+          "y": 272.125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointermove",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointerdown",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "pointerup",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointerdown",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 618.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 670.2109375,
+          "y": 316.2578125
+        },
+        {
+          "type": "pointermove",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 670.2109375,
+          "y": 316.2578125
+        },
+        {
+          "type": "pointerup",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 670.2109375,
+          "y": 316.2578125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 670.2109375,
+          "y": 316.2578125
+        },
+        {
+          "type": "pointerdown",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "pointerup",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 760.2578125,
+          "y": 164.2109375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 803.2578125,
+          "y": 174.2109375
+        },
+        {
+          "type": "pointermove",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 803.2578125,
+          "y": 174.2109375
+        },
+        {
+          "type": "pointerup",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 803.2578125,
+          "y": 174.2109375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 803.2578125,
+          "y": 174.2109375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "pointerup",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "pointerdown",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        },
+        {
+          "type": "pointerup",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        }
+      ]
+    },
+    {
+      "role": 2,
+      "pointers": [
+        {
+          "type": "pointerdown",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 141.828125,
+          "y": 272.125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointermove",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointerdown",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "pointerup",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 8,
+          "control": "stick",
+          "trusted": true,
+          "x": 203.828125,
+          "y": 272.125
+        },
+        {
+          "type": "pointerdown",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 618.2109375,
+          "y": 306.2578125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 670.2109375,
+          "y": 316.2578125
+        },
+        {
+          "type": "pointermove",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 670.2109375,
+          "y": 316.2578125
+        },
+        {
+          "type": "pointerup",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 670.2109375,
+          "y": 316.2578125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 10,
+          "control": "skill0",
+          "trusted": true,
+          "x": 670.2109375,
+          "y": 316.2578125
+        },
+        {
+          "type": "pointerdown",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 669.5859375,
+          "y": 215.5859375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "pointermove",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "pointerup",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 11,
+          "control": "skill1",
+          "trusted": true,
+          "x": 715.5859375,
+          "y": 225.5859375
+        },
+        {
+          "type": "pointerdown",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 760.2578125,
+          "y": 164.2109375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 803.2578125,
+          "y": 174.2109375
+        },
+        {
+          "type": "pointermove",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 803.2578125,
+          "y": 174.2109375
+        },
+        {
+          "type": "pointerup",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 803.2578125,
+          "y": 174.2109375
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 12,
+          "control": "skill2",
+          "trusted": true,
+          "x": 803.2578125,
+          "y": 174.2109375
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "pointerup",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 9,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6875,
+          "y": 308.6875
+        },
+        {
+          "type": "pointerdown",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        },
+        {
+          "type": "gotpointercapture",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        },
+        {
+          "type": "pointerup",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        },
+        {
+          "type": "lostpointercapture",
+          "id": 13,
+          "control": "attack",
+          "trusted": true,
+          "x": 762.6799926757812,
+          "y": 308.67999267578125
+        }
+      ]
+    }
+  ],
+  "combat": [
+    {
+      "role": 0,
+      "trace": {
+        "self.buy": 1,
+        "pierce": 2,
+        "missile": 2,
+        "damage": 34,
+        "arrowHit": 7,
+        "warn": 3,
+        "rain": 2,
+        "self.damage": 11,
+        "self.hurt": 11,
+        "dash": 1,
+        "self.sword": 2,
+        "target.hero": 2,
+        "self.slash": 1,
+        "ice": 2,
+        "wind": 2,
+        "bow": 6,
+        "star": 2,
+        "fire": 1,
+        "self.dash": 1,
+        "hit": 6,
+        "slash": 1,
+        "bolt": 2,
+        "sword": 3,
+        "self.warn": 1,
+        "self.fire": 1,
+        "self.hit": 1
+      },
+      "damage": 916
+    },
+    {
+      "role": 1,
+      "trace": {
+        "self.buy": 1,
+        "self.bolt": 5,
+        "target.golem": 3,
+        "damage": 53,
+        "self.hit": 4,
+        "pierce": 2,
+        "rain": 2,
+        "dash": 2,
+        "missile": 1,
+        "slash": 2,
+        "ice": 1,
+        "warn": 3,
+        "arrowHit": 7,
+        "self.missile": 1,
+        "bow": 6,
+        "fire": 2,
+        "self.damage": 1,
+        "self.hurt": 1,
+        "target.hero": 2,
+        "bolt": 2,
+        "sword": 2,
+        "self.ice": 1,
+        "star": 1,
+        "hit": 4,
+        "self.warn": 1,
+        "kill": 1,
+        "death": 3,
+        "level": 3,
+        "self.star": 1,
+        "self.kill": 2,
+        "self.level": 2,
+        "self.gold": 2
+      },
+      "damage": 1429
+    },
+    {
+      "role": 2,
+      "trace": {
+        "self.buy": 1,
+        "self.bow": 4,
+        "target.wolf": 3,
+        "damage": 38,
+        "self.arrowHit": 3,
+        "pierce": 1,
+        "dash": 1,
+        "warn": 4,
+        "rain": 1,
+        "sword": 4,
+        "self.pierce": 1,
+        "self.damage": 2,
+        "self.hurt": 2,
+        "hit": 8,
+        "ice": 2,
+        "fire": 2,
+        "slash": 2,
+        "missile": 2,
+        "bow": 3,
+        "star": 2,
+        "self.wind": 1,
+        "arrowHit": 2,
+        "bolt": 4,
+        "self.rain": 1,
+        "kill": 1,
+        "death": 1,
+        "level": 1,
+        "target.hero": 1
+      },
+      "damage": 644
+    }
+  ],
+  "passed": true
+}

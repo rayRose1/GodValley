@@ -110,7 +110,8 @@
   height: 44px;
 }
 .touch #hud .info {
-  width: 122px;
+  /* 状态条从面板 48% 左移 36px 开始，右边始终为一技能留出空间。 */
+  width: clamp(88px, calc((100vw - var(--left) - var(--right)) * 0.52 + 30px - 4.11 * var(--s)), 122px);
 }
 .touch #hud #hp {
   font: 600 11px/15px sans-serif;
@@ -120,11 +121,13 @@
   margin: 1px 0 3px;
 }
 .touch #items {
-  gap: 4px;
+  gap: 3px;
 }
 .touch #items i {
-  width: 17px;
-  height: 17px;
+  width: calc((100% - 15px) / 6);
+  height: auto;
+  aspect-ratio: 1;
+  line-height: 0;
 }
 .touch #lv {
   bottom: auto;
@@ -156,9 +159,8 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 32%;
-  max-width: 360px;
-  height: 58%;
+  width: min(32%, calc(48% - 94px), 360px);
+  height: min(58%, calc(100% - var(--map) * 0.32 - 56px));
   pointer-events: auto;
 }
 #stick {

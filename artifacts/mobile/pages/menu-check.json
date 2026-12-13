@@ -1,0 +1,43 @@
+{
+  "chrome": "158.0.8127.109",
+  "errors": [],
+  "steps": [
+    "guide",
+    "keys",
+    "close",
+    "settings",
+    "close",
+    "muted",
+    "select",
+    "back",
+    "select",
+    "pick0",
+    "pick2",
+    "pick1",
+    "start",
+    "start",
+    "shop",
+    "buy3",
+    "close",
+    "stats",
+    "close",
+    "settings",
+    "leave",
+    "back"
+  ],
+  "view": [
+    568,
+    320
+  ],
+  "saved": {
+    "music": 0.25,
+    "sound": 0.25,
+    "muted": true,
+    "quality": 1,
+    "control": "auto",
+    "stick": "floating",
+    "size": 90,
+    "sensitivity": 85,
+    "mobileQuality": 0.68
+  }
+}

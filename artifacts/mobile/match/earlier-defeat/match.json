@@ -1,0 +1,1282 @@
+{
+  "browser": "158.0.8127.109",
+  "mobile": {
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "deviceScaleFactor": 2,
+    "hasTouch": true,
+    "isMobile": true
+  },
+  "url": "http://127.0.0.1:5173/?speed=5",
+  "intervalMs": 50,
+  "method": "Chromium emulation, Playwright Clock, taps and CDP Input.dispatchTouchEvent. No direct game commands.",
+  "errors": [],
+  "touches": {
+    "touchStart": 212,
+    "touchMove": 392,
+    "touchEnd": 200
+  },
+  "samples": [
+    {
+      "stage": "battle",
+      "time": 0.25,
+      "units": 16,
+      "effects": 5,
+      "heapBytes": 3184552,
+      "documents": 1,
+      "nodes": 323,
+      "jsEventListeners": 59
+    },
+    {
+      "stage": "battle",
+      "time": 90,
+      "units": 19,
+      "effects": 16,
+      "heapBytes": 3828816,
+      "documents": 1,
+      "nodes": 278,
+      "jsEventListeners": 70
+    },
+    {
+      "stage": "battle",
+      "time": 180,
+      "units": 20,
+      "effects": 15,
+      "heapBytes": 4134568,
+      "documents": 1,
+      "nodes": 278,
+      "jsEventListeners": 69
+    },
+    {
+      "stage": "battle",
+      "time": 270,
+      "units": 20,
+      "effects": 15,
+      "heapBytes": 4170008,
+      "documents": 1,
+      "nodes": 282,
+      "jsEventListeners": 69
+    },
+    {
+      "stage": "battle",
+      "time": 360,
+      "units": 28,
+      "effects": 11,
+      "heapBytes": 4331092,
+      "documents": 1,
+      "nodes": 280,
+      "jsEventListeners": 65
+    },
+    {
+      "stage": "battle",
+      "time": 450,
+      "units": 26,
+      "effects": 11,
+      "heapBytes": 4268476,
+      "documents": 1,
+      "nodes": 279,
+      "jsEventListeners": 65
+    },
+    {
+      "stage": "restart",
+      "time": 1.25,
+      "units": 16,
+      "effects": 1,
+      "heapBytes": 4146076,
+      "documents": 1,
+      "nodes": 603,
+      "jsEventListeners": 55
+    }
+  ],
+  "events": [
+    {
+      "name": "buy3",
+      "time": 0,
+      "x": 3,
+      "y": 17.65,
+      "hp": 1060,
+      "earned": 400,
+      "items": [
+        3
+      ],
+      "scores": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "self.recall",
+      "time": 1.75,
+      "x": 13.01,
+      "y": 17.7,
+      "hp": 1060,
+      "earned": 405,
+      "items": [
+        3
+      ],
+      "scores": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 5.5,
+      "x": 3,
+      "y": 17.65,
+      "hp": 1060,
+      "earned": 425,
+      "items": [
+        3
+      ],
+      "scores": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "self.pierce",
+      "time": 12,
+      "x": 43.98,
+      "y": 18.12,
+      "hp": 1060,
+      "earned": 460,
+      "items": [
+        3
+      ],
+      "scores": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "self.rain",
+      "time": 12.5,
+      "x": 45.56,
+      "y": 18.14,
+      "hp": 1060,
+      "earned": 460,
+      "items": [
+        3
+      ],
+      "scores": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "target.hero",
+      "time": 12.5,
+      "x": 45.56,
+      "y": 18.14,
+      "hp": 1060,
+      "earned": 460,
+      "items": [
+        3
+      ],
+      "scores": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "target.tower",
+      "time": 17,
+      "x": 56.4,
+      "y": 18.34,
+      "hp": 1004,
+      "earned": 638,
+      "items": [
+        3
+      ],
+      "scores": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "self.death",
+      "time": 28.5,
+      "x": 56.27,
+      "y": 18.52,
+      "hp": 0,
+      "earned": 693,
+      "items": [
+        3
+      ],
+      "scores": [
+        0,
+        3
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 37.5,
+      "x": 3,
+      "y": 17.65,
+      "hp": 1256,
+      "earned": 818,
+      "items": [
+        3
+      ],
+      "scores": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "self.wind",
+      "time": 50.25,
+      "x": 46.61,
+      "y": 18.49,
+      "hp": 425,
+      "earned": 925,
+      "items": [
+        3
+      ],
+      "scores": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "self.kill",
+      "time": 56.75,
+      "x": 52,
+      "y": 18.76,
+      "hp": 331,
+      "earned": 1182,
+      "items": [
+        3
+      ],
+      "scores": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "buy4",
+      "time": 56.75,
+      "x": 52,
+      "y": 18.76,
+      "hp": 331,
+      "earned": 1182,
+      "items": [
+        3,
+        4
+      ],
+      "scores": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "self.death",
+      "time": 64.5,
+      "x": 57.58,
+      "y": 18.87,
+      "hp": 0,
+      "earned": 1264,
+      "items": [
+        3,
+        4
+      ],
+      "scores": [
+        2,
+        5
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 75.5,
+      "x": 3,
+      "y": 17.65,
+      "hp": 1354,
+      "earned": 1319,
+      "items": [
+        3,
+        4
+      ],
+      "scores": [
+        2,
+        7
+      ]
+    },
+    {
+      "name": "target.melee",
+      "time": 85.75,
+      "x": 43.53,
+      "y": 18.66,
+      "hp": 394,
+      "earned": 1449,
+      "items": [
+        3,
+        4
+      ],
+      "scores": [
+        3,
+        7
+      ]
+    },
+    {
+      "name": "self.death",
+      "time": 89,
+      "x": 40.41,
+      "y": 18.46,
+      "hp": 0,
+      "earned": 1490,
+      "items": [
+        3,
+        4
+      ],
+      "scores": [
+        3,
+        8
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 101,
+      "x": 3,
+      "y": 17.65,
+      "hp": 1452,
+      "earned": 1550,
+      "items": [
+        3,
+        4
+      ],
+      "scores": [
+        3,
+        10
+      ]
+    },
+    {
+      "name": "buy0",
+      "time": 108.5,
+      "x": 28.83,
+      "y": 17.61,
+      "hp": 1550,
+      "earned": 1814,
+      "items": [
+        3,
+        4,
+        0
+      ],
+      "scores": [
+        4,
+        10
+      ]
+    },
+    {
+      "name": "target.ranged",
+      "time": 119.5,
+      "x": 54.9,
+      "y": 18.14,
+      "hp": 1061,
+      "earned": 1932,
+      "items": [
+        3,
+        4,
+        0
+      ],
+      "scores": [
+        4,
+        10
+      ]
+    },
+    {
+      "name": "self.death",
+      "time": 130.5,
+      "x": 62.93,
+      "y": 17.73,
+      "hp": 0,
+      "earned": 2031,
+      "items": [
+        3,
+        4,
+        0
+      ],
+      "scores": [
+        4,
+        12
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 144.5,
+      "x": 3,
+      "y": 17.65,
+      "hp": 1550,
+      "earned": 2101,
+      "items": [
+        3,
+        4,
+        0
+      ],
+      "scores": [
+        4,
+        13
+      ]
+    },
+    {
+      "name": "self.death",
+      "time": 152,
+      "x": 37.85,
+      "y": 17.88,
+      "hp": 0,
+      "earned": 2141,
+      "items": [
+        3,
+        4,
+        0
+      ],
+      "scores": [
+        4,
+        15
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 166,
+      "x": 3,
+      "y": 17.65,
+      "hp": 1648,
+      "earned": 2211,
+      "items": [
+        3,
+        4,
+        0
+      ],
+      "scores": [
+        5,
+        15
+      ]
+    },
+    {
+      "name": "buy2",
+      "time": 169.25,
+      "x": 17.21,
+      "y": 17.9,
+      "hp": 2128,
+      "earned": 2411,
+      "items": [
+        3,
+        4,
+        0,
+        2
+      ],
+      "scores": [
+        6,
+        15
+      ]
+    },
+    {
+      "name": "collapse",
+      "time": 184.5,
+      "x": 56.61,
+      "y": 18.68,
+      "hp": 1298,
+      "earned": 2751,
+      "items": [
+        3,
+        4,
+        0,
+        2
+      ],
+      "scores": [
+        6,
+        15
+      ]
+    },
+    {
+      "name": "self.death",
+      "time": 190,
+      "x": 58.75,
+      "y": 18.73,
+      "hp": 0,
+      "earned": 2781,
+      "items": [
+        3,
+        4,
+        0,
+        2
+      ],
+      "scores": [
+        6,
+        17
+      ]
+    },
+    {
+      "name": "collapse",
+      "time": 202,
+      "x": 58.75,
+      "y": 18.73,
+      "hp": 0,
+      "earned": 2841,
+      "items": [
+        3,
+        4,
+        0,
+        2
+      ],
+      "scores": [
+        6,
+        18
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 206,
+      "x": 3,
+      "y": 17.65,
+      "hp": 2226,
+      "earned": 2861,
+      "items": [
+        3,
+        4,
+        0,
+        2
+      ],
+      "scores": [
+        6,
+        18
+      ]
+    },
+    {
+      "name": "self.death",
+      "time": 212.25,
+      "x": 27.48,
+      "y": 18.36,
+      "hp": 0,
+      "earned": 2891,
+      "items": [
+        3,
+        4,
+        0,
+        2
+      ],
+      "scores": [
+        6,
+        19
+      ]
+    },
+    {
+      "name": "buy1",
+      "time": 226,
+      "x": 27.48,
+      "y": 18.36,
+      "hp": 0,
+      "earned": 2961,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1
+      ],
+      "scores": [
+        6,
+        19
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 229.25,
+      "x": 3,
+      "y": 17.65,
+      "hp": 2226,
+      "earned": 2976,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1
+      ],
+      "scores": [
+        6,
+        19
+      ]
+    },
+    {
+      "name": "buy5",
+      "time": 275,
+      "x": 35.07,
+      "y": 18.77,
+      "hp": 198,
+      "earned": 3740,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        8,
+        21
+      ]
+    },
+    {
+      "name": "self.death",
+      "time": 282.25,
+      "x": 63.65,
+      "y": 18.77,
+      "hp": 0,
+      "earned": 3819,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        8,
+        22
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 301.25,
+      "x": 3,
+      "y": 17.65,
+      "hp": 2422,
+      "earned": 3914,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        8,
+        23
+      ]
+    },
+    {
+      "name": "self.death",
+      "time": 345.75,
+      "x": 55.73,
+      "y": 17.84,
+      "hp": 0,
+      "earned": 4654,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        8,
+        25
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 366.75,
+      "x": 3,
+      "y": 17.65,
+      "hp": 2520,
+      "earned": 4759,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        8,
+        26
+      ]
+    },
+    {
+      "name": "collapse",
+      "time": 389,
+      "x": 19.02,
+      "y": 18.44,
+      "hp": 1264,
+      "earned": 5113,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        8,
+        27
+      ]
+    },
+    {
+      "name": "collapse",
+      "time": 476.5,
+      "x": 29.9,
+      "y": 19.07,
+      "hp": 1530,
+      "earned": 6623,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        10,
+        30
+      ]
+    },
+    {
+      "name": "target.core",
+      "time": 485.5,
+      "x": 85.48,
+      "y": 19.07,
+      "hp": 114,
+      "earned": 6668,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        10,
+        30
+      ]
+    },
+    {
+      "name": "self.death",
+      "time": 486,
+      "x": 85.48,
+      "y": 19.07,
+      "hp": 0,
+      "earned": 6673,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        10,
+        31
+      ]
+    },
+    {
+      "name": "self.spawn",
+      "time": 508,
+      "x": 3,
+      "y": 17.65,
+      "hp": 2618,
+      "earned": 6783,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        10,
+        32
+      ]
+    },
+    {
+      "name": "crystal",
+      "time": 519.3,
+      "x": 69.95,
+      "y": 18.41,
+      "hp": 2232,
+      "earned": 6838,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "scores": [
+        10,
+        33
+      ]
+    }
+  ],
+  "sizes": [
+    {
+      "width": 568,
+      "height": 320,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    },
+    {
+      "width": 852,
+      "height": 393,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    },
+    {
+      "width": 873,
+      "height": 393,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    },
+    {
+      "width": 932,
+      "height": 430,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    },
+    {
+      "width": 960,
+      "height": 432,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "clipped": [],
+      "scroll": [
+        0,
+        0
+      ],
+      "lines": 7
+    }
+  ],
+  "shots": [
+    "recall",
+    "fight",
+    "tower",
+    "dead",
+    "wave",
+    "core",
+    "destroyed",
+    "end-568",
+    "end-667",
+    "end-852",
+    "end-873",
+    "end-932",
+    "end-960",
+    "end-375",
+    "end-390",
+    "end-393",
+    "end-430",
+    "end-844",
+    "restart"
+  ],
+  "result": {
+    "time": 519.3,
+    "winner": 1,
+    "scores": [
+      10,
+      33
+    ],
+    "trace": {
+      "self.buy": 6,
+      "self.recall": 1,
+      "self.spawn": 11,
+      "pierce": 60,
+      "dash": 28,
+      "warn": 70,
+      "missile": 127,
+      "damage": 3680,
+      "rain": 18,
+      "ice": 66,
+      "fire": 35,
+      "slash": 99,
+      "hit": 1157,
+      "bow": 849,
+      "star": 35,
+      "sword": 570,
+      "arrowHit": 841,
+      "bolt": 414,
+      "kill": 40,
+      "death": 39,
+      "level": 55,
+      "self.pierce": 57,
+      "self.arrowHit": 466,
+      "self.bow": 462,
+      "target.hero": 202,
+      "self.rain": 18,
+      "self.damage": 182,
+      "self.hurt": 182,
+      "self.gold": 87,
+      "target.wolf": 22,
+      "self.level": 11,
+      "spawn": 37,
+      "tower": 155,
+      "target.tower": 37,
+      "self.death": 10,
+      "wind": 6,
+      "self.wind": 16,
+      "self.kill": 3,
+      "target.melee": 136,
+      "target.ranged": 60,
+      "collapse": 4,
+      "target.golem": 3,
+      "target.core": 2,
+      "crystal": 1
+    },
+    "player": {
+      "id": 3,
+      "kind": "hero",
+      "team": 0,
+      "role": 2,
+      "x": 69.94505722758832,
+      "y": 18.407598592687183,
+      "r": 0.53,
+      "name": "风羽",
+      "hp": 2232,
+      "maxHp": 2618,
+      "atk": 198,
+      "def": 115,
+      "speed": 6.35,
+      "range": 7,
+      "rate": 2.291,
+      "power": 1.38,
+      "level": 12,
+      "xp": 785,
+      "nextXp": 785,
+      "gold": 3118,
+      "earned": 6838,
+      "kills": 3,
+      "deaths": 10,
+      "assists": 6,
+      "damage": 89211.52333333333,
+      "items": [
+        3,
+        4,
+        0,
+        2,
+        1,
+        5
+      ],
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "attackCd": 0.2531572821184345,
+      "respawn": 0,
+      "recall": 0,
+      "angle": 1.8733817230215042,
+      "moving": true,
+      "anim": "attack",
+      "animTime": 0.18333333333333332,
+      "hit": 0,
+      "slow": 0,
+      "hidden": false,
+      "protected": false,
+      "state": "advance",
+      "target": 15,
+      "home": {
+        "x": 3,
+        "y": 17.65
+      },
+      "think": 0,
+      "reveal": 1.8166666666666673,
+      "lock": 0.19204859595518703,
+      "windup": 0,
+      "retreat": 0,
+      "nextBuy": 0,
+      "contributors": {},
+      "direction": 0
+    },
+    "audio": {
+      "state": "running",
+      "scene": "lose",
+      "musicPlaying": false,
+      "musicTime": 0,
+      "activeEffects": 0,
+      "music": 0.48,
+      "sound": 0.74,
+      "muted": false,
+      "decoded": [
+        "click",
+        "start",
+        "lobby",
+        "dash",
+        "slash",
+        "bolt",
+        "sword",
+        "bow",
+        "missile",
+        "fire",
+        "pierce",
+        "wind",
+        "hurt",
+        "hit",
+        "ice",
+        "rain",
+        "arrowHit",
+        "star",
+        "gold",
+        "level",
+        "death",
+        "kill",
+        "tower",
+        "buy",
+        "recall",
+        "spawn",
+        "collapse",
+        "warn",
+        "crystal",
+        "battle"
+      ],
+      "failed": [],
+      "played": {
+        "click": 17,
+        "lobby": 1,
+        "start": 1,
+        "battle": 1,
+        "buy": 4,
+        "recall": 1,
+        "spawn": 18,
+        "arrowHit": 95,
+        "bolt": 2,
+        "hit": 5,
+        "pierce": 47,
+        "kill": 32,
+        "death": 36,
+        "level": 44,
+        "bow": 101,
+        "hurt": 40,
+        "wind": 14,
+        "gold": 35,
+        "rain": 12,
+        "collapse": 4,
+        "sword": 4,
+        "tower": 2,
+        "crystal": 1
+      }
+    }
+  },
+  "board": "英雄\n击杀 / 死亡 / 助攻\n伤害\n总金币\n装备\n苍炎\nLv.12\n3 / 12 / 2\n60889\n5936\n星璃\nLv.12\n4 / 11 / 3\n79065\n6663\n风羽\nLv.12\n我\n3 / 10 / 6\n89212\n6838\n苍炎\nLv.12\n6 / 3 / 13\n59144\n7863\n星璃\nLv.12\n12 / 4 / 15\n86478\n9351\n风羽\nLv.12\n15 / 3 / 9\n85846\n9390",
+  "restart": {
+    "time": 1.25,
+    "player": {
+      "id": 3,
+      "kind": "hero",
+      "team": 0,
+      "role": 2,
+      "x": 3,
+      "y": 17.65,
+      "r": 0.53,
+      "name": "风羽",
+      "hp": 1060,
+      "maxHp": 1060,
+      "atk": 83,
+      "def": 26,
+      "speed": 5.5,
+      "range": 7,
+      "rate": 1.58,
+      "power": 1,
+      "level": 1,
+      "xp": 4,
+      "nextXp": 180,
+      "gold": 405,
+      "earned": 405,
+      "kills": 0,
+      "deaths": 0,
+      "assists": 0,
+      "damage": 0,
+      "items": [],
+      "cd": [
+        0,
+        0,
+        0
+      ],
+      "attackCd": 0,
+      "respawn": 0,
+      "recall": 0,
+      "angle": 0,
+      "moving": false,
+      "anim": "idle",
+      "animTime": 1.2500000000000004,
+      "hit": 0,
+      "slow": 0,
+      "hidden": false,
+      "protected": false,
+      "state": "advance",
+      "target": 0,
+      "home": {
+        "x": 3,
+        "y": 17.65
+      },
+      "think": 0,
+      "reveal": 0,
+      "lock": 0,
+      "windup": 0,
+      "retreat": 0,
+      "nextBuy": 0,
+      "contributors": {},
+      "direction": null
+    },
+    "scores": [
+      0,
+      0
+    ],
+    "trace": {},
+    "audio": {
+      "state": "running",
+      "scene": "battle",
+      "musicPlaying": true,
+      "musicTime": 0.026666666666667282,
+      "activeEffects": 1,
+      "music": 0.48,
+      "sound": 0.74,
+      "muted": false,
+      "decoded": [
+        "click",
+        "start",
+        "lobby",
+        "dash",
+        "slash",
+        "bolt",
+        "sword",
+        "bow",
+        "missile",
+        "fire",
+        "pierce",
+        "wind",
+        "hurt",
+        "hit",
+        "ice",
+        "rain",
+        "arrowHit",
+        "star",
+        "gold",
+        "level",
+        "death",
+        "kill",
+        "tower",
+        "buy",
+        "recall",
+        "spawn",
+        "collapse",
+        "warn",
+        "crystal",
+        "battle",
+        "lose"
+      ],
+      "failed": [],
+      "played": {
+        "click": 18,
+        "lobby": 1,
+        "start": 2,
+        "battle": 2,
+        "buy": 4,
+        "recall": 1,
+        "spawn": 18,
+        "arrowHit": 95,
+        "bolt": 2,
+        "hit": 5,
+        "pierce": 47,
+        "kill": 32,
+        "death": 36,
+        "level": 44,
+        "bow": 101,
+        "hurt": 40,
+        "wind": 14,
+        "gold": 35,
+        "rain": 12,
+        "collapse": 4,
+        "sword": 4,
+        "tower": 2,
+        "crystal": 1,
+        "lose": 1
+      }
+    }
+  },
+  "passed": true
+}
