@@ -1,3 +1,5 @@
+import { mkdirSync } from 'node:fs'
+mkdirSync('artifacts/mobile/deploy', { recursive: true })
 import { launch } from './browser.mjs'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { cpus, release, arch } from 'node:os'
@@ -27,7 +29,7 @@ const click = (a) =>
 const key = (k) => p.keyboard.press(k)
 const wait = (t) => p.waitForTimeout(t)
 const shot = (n) =>
-  p.screenshot({ path: 'artifacts/screenshots/' + n + '.jpg', quality: 92, animations: 'disabled' })
+  p.screenshot({ path: 'artifacts/mobile/deploy/' + n + '.jpg', quality: 92, animations: 'disabled' })
 try {
   for (const folder of ['art', 'sounds']) {
     for (const file of readdirSync('public/' + folder)) {
@@ -122,11 +124,11 @@ try {
   await wait(550)
   await p.keyboard.up('a')
   await click('settings')
-  await p.locator('select').selectOption('0.68')
+  await p.locator('#quality').selectOption('0.68')
   await click('close')
   await wait(1700)
   await click('settings')
-  await p.locator('select').selectOption('1.28')
+  await p.locator('#quality').selectOption('1.28')
   await click('close')
   await wait(1300)
   await key('p')
@@ -142,6 +144,6 @@ try {
   assert.deepEqual(data.errors, [])
   console.log({ ...data, assets: data.assets.length })
 } finally {
-  writeFileSync('artifacts/performance/production.json', JSON.stringify(data, null, 2))
+  writeFileSync('artifacts/mobile/deploy/production.json', JSON.stringify(data, null, 2))
   await b.close()
 }

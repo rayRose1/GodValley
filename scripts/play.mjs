@@ -1,9 +1,10 @@
 import { launch } from './browser.mjs'
-import { writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const browser = await launch(),
-  root = 'artifacts/',
+  root = 'artifacts/mobile/pc/',
   url = 'http://127.0.0.1:5173/'
+for (const name of ['screenshots', 'playtest']) mkdirSync(root + name, { recursive: true })
 const log = { chrome: browser.version(), errors: [], views: [], controls: [], rounds: [], manual: [] }
 const page = await browser.newPage()
 page.setDefaultTimeout(9000)
@@ -66,8 +67,8 @@ async function enter(r, pilot = false) {
       await page.locator('#mute').uncheck()
       await page.locator('#music').press('ArrowLeft')
       await page.locator('#sound').press('ArrowRight')
-      await page.locator('select').selectOption('0.68')
-      await page.locator('select').selectOption('1')
+      await page.locator('#quality').selectOption('0.68')
+      await page.locator('#quality').selectOption('1')
       await shot('settings')
       await click('close')
       await click('select')
@@ -90,6 +91,7 @@ async function manual(r) {
   const { width, height } = await enter(r)
   await at(0.3)
   await fits('battle')
+  assert.equal(await page.locator('#pad').isVisible(), false)
   await press('p')
   if (!r) {
     await page.waitForFunction(() =>

@@ -1,0 +1,55 @@
+
+> gods-arena@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.1.12 /Users/a1-6/Documents/projects/AI_ref/2_codex_projects/王者荣耀
+
+ ✓ tests/slice.test.ts > 苍炎对练，移动后向敌方挥剑造成伤害 6ms
+ ✓ tests/movement.test.ts > 镜头在 734 × 775 的泉水和地图边界始终包含英雄 4ms
+ ✓ tests/movement.test.ts > 镜头在 500 × 910 的泉水和地图边界始终包含英雄 1ms
+ ✓ tests/movement.test.ts > 镜头在 1366 × 768 的泉水和地图边界始终包含英雄 2ms
+ ✓ tests/movement.test.ts > 镜头在 1920 × 1080 的泉水和地图边界始终包含英雄 2ms
+ ✓ tests/movement.test.ts > 物理键优先，缺少 code 时也能移动；双键和失焦释放正确 9ms
+ ✓ tests/movement.test.ts > 数字键、物理键和技能图标共用技能槽，仅由发起预览的键释放 2ms
+ ✓ tests/movement.test.ts > 右键移动不打断左键普攻，失焦停止移动和攻击 5ms
+ ✓ tests/touch.test.ts > 摇杆补偿镜头纵深，360 个方向等速，零向量停步 14ms
+ ✓ tests/touch.test.ts > 智能普攻优先级、目标黏性、技能过滤和目标失效 1ms
+ ✓ tests/touch.test.ts > fixed 摇杆死区、超出半径、指针取消、技能跨区和松手 11ms
+ ✓ tests/touch.test.ts > floating 摇杆死区、超出半径、指针取消、技能跨区和松手 3ms
+ ✓ tests/touch.test.ts > 目标失效、触点取消、出屏或重置都不会施法 1ms
+ ✓ tests/touch.test.ts > 英雄 0 的三个技能均经过同一指令入口，每触点只触发一次 2ms
+ ✓ tests/touch.test.ts > 英雄 1 的三个技能均经过同一指令入口，每触点只触发一次 2ms
+ ✓ tests/touch.test.ts > 英雄 2 的三个技能均经过同一指令入口，每触点只触发一次 2ms
+ ✓ tests/touch.test.ts > 长按以原攻速攻击，瞄准不会抢夺普攻目标，取消后停攻 7ms
+ ✓ tests/touch.test.ts > 长按时原目标死亡，下一次普攻自动选择同射程内的可见敌人 2ms
+ ✓ tests/touch.test.ts > 阵亡立即放弃瞄准和持续输入，复活后老触点不能施法 42ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 三职业属性、初始冷却及双方阵容 4ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 短按也触发普攻，前摇后结算，冷却内不会双击 4ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 护甲双曲减伤与最低伤害 0ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 扇形有方向、射程和真实冷却 20ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 冲锋穿过目标但每个目标只结算一次 1ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 天火预警后造成范围伤害 1ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 星辰飞弹只命中直线上的首个目标 2ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 寒冰领域多段伤害与减速结束 8ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 星陨远距离瞄准会截断，预警期间可离开 1ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 穿透箭贯穿两个单位，不会重复命中 1ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 风羽位移不造成冲锋伤害 0ms
+ ✓ tests/sim.test.ts > 战斗与技能 > 苍穹箭雨持续六段 3ms
+ ✓ tests/sim.test.ts > 生命与成长 > 击杀、助攻、死亡清除普攻前摇，死亡期禁用技能并按时复活 15ms
+ ✓ tests/sim.test.ts > 生命与成长 > 回城受击中断，二次引导后返回泉水并恢复 24ms
+ ✓ tests/sim.test.ts > 生命与成长 > 六件装备各自生效，拒绝缺钱、重复与越界购买 1ms
+ ✓ tests/sim.test.ts > 生命与成长 > 升级有上限，死亡时升级和购入长生玉都不会提前复活 0ms
+ ✓ tests/sim.test.ts > 地图与系统 > 兵线定时生成、推进、交战，AI 可消费 86ms
+ ✓ tests/sim.test.ts > 地图与系统 > 防御塔自动锁定攻击入侵者，内塔和水晶受保护 2ms
+ ✓ tests/sim.test.ts > 地图与系统 > 野怪追击、脱战归巢、奖励与定时刷新 74ms
+ ✓ tests/sim.test.ts > 地图与系统 > 草丛隐藏，邻近敌人和攻击均显形 1ms
+ ✓ tests/sim.test.ts > 地图与系统 > 硬碰撞、边界及正面绕塔 14ms
+ ✓ tests/sim.test.ts > 地图与系统 > 固定步进可重复，重建世界清除全部对局状态 57ms
+ ✓ tests/sim.test.ts > 地图与系统 > 完整对局 idle 必须依次拆两塔和水晶，验证 AI 状态及结算冻结 648ms
+ ✓ tests/sim.test.ts > 地图与系统 > 完整对局 pilot 必须依次拆两塔和水晶，验证 AI 状态及结算冻结 858ms
+
+ Test Files  4 passed (4)
+      Tests  43 passed (43)
+   Start at  20:18:45
+   Duration  2.30s (transform 523ms, setup 0ms, import 680ms, tests 1.95s, environment 1ms)

@@ -839,7 +839,7 @@ if (names.includes('--verify')) {
       document.querySelector('button').onclick = () => bus.unlock()
     })
     await page.click('button')
-    await page.waitForFunction(() => bus.status().musicPlaying && bus.status().decoded.length === 29, null, {
+    await page.waitForFunction(() => bus.status().musicPlaying && bus.status().decoded.length === 3, null, {
       timeout: 10000,
     })
     const report = await page.evaluate(async () => {
@@ -868,6 +868,8 @@ if (names.includes('--verify')) {
         tracks[track] = { seconds: bus.main.buffer.duration, loop: bus.main.loop, peak: await measure() }
         if (tracks[track].peak < 0.001) throw Error(track)
       }
+      for (let i = 0; i < 150 && bus.status().decoded.length !== 32; i++) await delay(20)
+      if (bus.status().decoded.length !== 32) throw Error('未完成战斗音频预载')
       bus.set(0.8, 0.8, true)
       await delay(200)
       const muted = await measure()

@@ -1,6 +1,7 @@
 import { launch } from './browser.mjs'
 import assert from 'node:assert/strict'
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, mkdirSync } from 'node:fs'
+mkdirSync('artifacts/mobile/pages/', { recursive: true })
 const browser = await launch()
 try {
   const report = { chrome: browser.version(), errors: [], steps: [], view: [568, 320] }

@@ -1,0 +1,51 @@
+{
+  "url": "http://192.168.0.107:8090/",
+  "runs": [
+    {
+      "engine": "desktop",
+      "version": "158.0.8127.109",
+      "frames": 120,
+      "fps": 59.59179619596881,
+      "p95ms": 17.799999997019768,
+      "resolution": [
+        1440,
+        900
+      ],
+      "hud": "0\n00:02\n0\n全军出击　·　按 D 或 → 推进，或按住右键移动\n1\n风羽\n0 / 0 / 0\n1060 / 1060\nQ/1\n穿透箭\n6\nE/2\n疾风闪避\nR/3\n苍穹箭雨\nB/4\n回城\n左键\n普攻\n50\n商店\nP",
+      "assets": 30
+    },
+    {
+      "engine": "chrome",
+      "version": "158.0.8127.109",
+      "frames": 120,
+      "fps": 59.526762240014484,
+      "p95ms": 17.5,
+      "resolution": [
+        1620,
+        749
+      ],
+      "hud": "0\n00:02\n0\n全军出击　·　向右推进\n1\n1060 / 1060\n回城\n50\n商店\n兵\n塔\n6",
+      "assets": 30
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "frames": 120,
+      "fps": 30.015007503751875,
+      "p95ms": 34,
+      "resolution": [
+        1620,
+        749
+      ],
+      "hud": "0\n00:04\n0\n1\n1060 / 1060\n\n回城\n60\n商店\n兵塔\n4",
+      "assets": 30
+    }
+  ],
+  "errors": [],
+  "cache": {
+    "index": "no-cache",
+    "art": "public, max-age=3600, must-revalidate",
+    "music": "public, max-age=3600, must-revalidate",
+    "js": "public, max-age=31536000, immutable"
+  }
+}

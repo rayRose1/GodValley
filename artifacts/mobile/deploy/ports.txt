@@ -1,0 +1,2 @@
+NAME                       IMAGE                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+gods-arena-mobile-game-1   gods-arena-mobile-game   "/docker-entrypoint.…"   game      11 seconds ago   Up 10 seconds (healthy)   127.0.0.1:8090->80/tcp, 192.168.0.107:8090->80/tcp

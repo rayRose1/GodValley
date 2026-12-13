@@ -178,3 +178,38 @@ it('长按以原攻速攻击，瞄准不会抢夺普攻目标，取消后停攻'
   w.step(2)
   expect(w.events.filter((e) => e.id === p.id && e.type === 'bolt')).toHaveLength(3)
 })
+
+it('长按时原目标死亡，下一次普攻自动选择同射程内的可见敌人', () => {
+  const { input, w, p, finger } = controls(2)
+  const first = new Actor(31, 'melee', 1, 0, 7, p.y)
+  const second = new Actor(32, 'ranged', 1, 0, 8, p.y)
+  first.hp = 1
+  w.units = [p, first, second]
+  w.buildings = []
+  // 静止的单位只用于选择测试。击杀仍由正常普攻的前摇、飞行和结算完成。
+  for (const u of [first, second]) u.think = 20
+  input.down(finger(6, 780, 320, 'attack'))
+  w.step(1.25)
+  expect(first.alive).toBe(false)
+  expect(second.hp).toBeLessThan(second.maxHp)
+  expect(w.events.filter((e) => e.id === p.id && e.type === 'bow').map((e) => e.value)).toEqual([31, 32])
+})
+
+it('阵亡立即放弃瞄准和持续输入，复活后老触点不能施法', () => {
+  const { input, p, w, finger } = controls(1)
+  const cast = finger(3, 630, 290, 'skill1')
+  input.down(finger(1, 100, 280, 'stickZone'))
+  input.move(finger(1, 150, 280))
+  input.down(finger(2, 780, 320, 'attack'))
+  input.down(cast)
+  input.move(finger(3, 580, 290))
+  w.damage(w.heroes[3], p, 5000)
+  input.aim()
+  expect(input.preview).toBe(-1)
+  w.step(p.respawn + 0.1)
+  input.up(finger(3, 580, 290))
+  expect(p.alive).toBe(true)
+  expect(p.moving).toBe(false)
+  expect(p.cd[1]).toBe(0)
+  expect(w.zones.filter((z) => z.owner === p)).toHaveLength(0)
+})

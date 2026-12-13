@@ -1,3 +1,5 @@
+import { mkdirSync } from 'node:fs'
+mkdirSync('artifacts/mobile/deploy', { recursive: true })
 import { launch } from './browser.mjs'
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
@@ -46,7 +48,7 @@ try {
       )
     }
   })
-  await page.goto('http://127.0.0.1:8088/')
+  await page.goto('http://127.0.0.1:' + (process.env.ARENA_PORT || 8088) + '/')
   await click('select')
   let unblock
   const blocked = new Promise((r) => (unblock = r))
@@ -81,7 +83,7 @@ try {
     const after = await location()
     report[key] = { before, after }
     assert.ok((after[axis] - before[axis]) * sign > 4, key)
-    if (key === 'a') await page.screenshot({ path: 'artifacts/screenshots/left-edge.jpg' })
+    if (key === 'a') await page.screenshot({ path: 'artifacts/mobile/deploy/left-edge.jpg' })
   }
   const k = page.keyboard,
     mouse = page.mouse
@@ -136,9 +138,9 @@ try {
   await k.press('4')
   await page.getByText(/正在回城/).waitFor({ timeout: 1500 })
   report.recall = true
-  await page.screenshot({ path: 'artifacts/screenshots/controls.jpg' })
+  await page.screenshot({ path: 'artifacts/mobile/deploy/controls.jpg' })
   console.log(report)
-  writeFileSync('artifacts/playtest/movement.json', JSON.stringify(report, null, 2))
+  writeFileSync('artifacts/mobile/deploy/movement.json', JSON.stringify(report, null, 2))
 } finally {
   await browser.close()
 }

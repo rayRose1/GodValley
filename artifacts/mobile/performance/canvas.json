@@ -1,0 +1,116 @@
+{
+  "chrome": "158.0.8127.109",
+  "errors": [],
+  "renders": [
+    {
+      "stage": "start",
+      "time": 6.416666666666667,
+      "units": 24,
+      "frames": 65,
+      "counts": {
+        "field": {
+          "drawImage": 5225,
+          "fillRect": 4496,
+          "fill": 418,
+          "stroke": 501,
+          "createRadialGradient": 937,
+          "strokeRect": 67,
+          "strokeText": 284,
+          "fillText": 434
+        },
+        "mini": {
+          "fillRect": 528,
+          "fill": 3404,
+          "stroke": 396,
+          "strokeRect": 66
+        }
+      }
+    },
+    {
+      "stage": "base",
+      "time": 7.366666666666666,
+      "units": 24,
+      "frames": 125,
+      "counts": {
+        "field": {
+          "drawImage": 4554,
+          "fillRect": 2982,
+          "fill": 300,
+          "stroke": 300,
+          "createRadialGradient": 714,
+          "strokeRect": 60,
+          "strokeText": 180,
+          "fillText": 240
+        },
+        "mini": {
+          "fillRect": 112,
+          "fill": 756,
+          "stroke": 84,
+          "strokeRect": 14
+        }
+      }
+    },
+    {
+      "stage": "contact",
+      "time": 14.866666666666667,
+      "units": 23,
+      "frames": 200,
+      "counts": {
+        "field": {
+          "drawImage": 10465,
+          "fillRect": 9627,
+          "fill": 2733,
+          "stroke": 836,
+          "createRadialGradient": 2783,
+          "strokeRect": 135,
+          "strokeText": 648,
+          "fillText": 848
+        },
+        "mini": {
+          "fillRect": 712,
+          "fill": 4682,
+          "stroke": 441,
+          "strokeRect": 89
+        }
+      }
+    },
+    {
+      "stage": "battle",
+      "time": 15.816666666666666,
+      "units": 22,
+      "frames": 260,
+      "counts": {
+        "field": {
+          "drawImage": 4852,
+          "fillRect": 8976,
+          "fill": 6851,
+          "stroke": 780,
+          "createRadialGradient": 2675,
+          "strokeRect": 60,
+          "strokeText": 999,
+          "fillText": 1179
+        },
+        "mini": {
+          "fillRect": 112,
+          "fill": 700,
+          "stroke": 56,
+          "strokeRect": 14
+        }
+      }
+    }
+  ],
+  "slowClock": [
+    [
+      1620,
+      749
+    ],
+    [
+      1266,
+      585
+    ],
+    [
+      861,
+      398
+    ]
+  ]
+}

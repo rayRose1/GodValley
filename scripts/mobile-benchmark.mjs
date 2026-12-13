@@ -1,6 +1,7 @@
 import { launch } from './browser.mjs'
-import { writeFileSync } from 'node:fs'
-const dir = 'artifacts/mobile/' + process.argv[2] + '/'
+import { mkdirSync, writeFileSync } from 'node:fs'
+const dir = 'artifacts/mobile/' + (process.argv[2] || 'performance') + '/'
+mkdirSync(dir, { recursive: true })
 const b = await launch(),
   p = await b.newPage({ viewport: { width: 1440, height: 900 } })
 const errors = []
@@ -42,7 +43,7 @@ try {
   await p.waitForFunction(() => sample.length >= 240)
   await p.mouse.up()
   const result = await p.evaluate(() => ({
-    fps: (sample.length * 1000) / sample.reduce((a, b) => a + b),
+    combatFps: (sample.length * 1000) / sample.reduce((a, b) => a + b),
     p95: sample.sort((a, b) => a - b)[228],
     ...readGame(),
   }))

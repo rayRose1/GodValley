@@ -1,0 +1,42 @@
+{
+  url: 'http://127.0.0.1:8090/',
+  chrome: '158.0.8127.109',
+  cpu: 'Apple M2',
+  os: '27.2.0 arm64',
+  quality: '标准',
+  assets: 70,
+  errors: [],
+  gpu: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)',
+  debug: 'undefined',
+  sample: {
+    resolution: [ 1440, 900 ],
+    seconds: 6.011,
+    frames: 361,
+    fps: 60.0565629678922,
+    p95ms: 17.799999997019768
+  },
+  focusBefore: [ true, 'visible' ],
+  focusAway: [ false, 'visible' ],
+  autoPause: true,
+  hud: '1\n' +
+    '00:20\n' +
+    '2\n' +
+    '2\n' +
+    '风羽\n' +
+    '1 / 0 / 0\n' +
+    '727 / 1158\n' +
+    'Q/1\n' +
+    '穿透箭\n' +
+    'E/2\n' +
+    '疾风闪避\n' +
+    '8\n' +
+    'R/3\n' +
+    '苍穹箭雨\n' +
+    'B/4\n' +
+    '回城\n' +
+    '左键\n' +
+    '普攻\n' +
+    '388\n' +
+    '商店\n' +
+    'P'
+}

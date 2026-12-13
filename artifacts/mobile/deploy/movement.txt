@@ -1,0 +1,16 @@
+{
+  loading: [ 30, 52 ],
+  a: { before: [ 30, 52 ], after: [ 3, 56 ] },
+  w: { before: [ 3, 56 ], after: [ 3, 42 ] },
+  s: { before: [ 3, 42 ], after: [ 3, 56 ] },
+  d: { before: [ 3, 56 ], after: [ 16, 56 ] },
+  ArrowDown: { before: [ 16, 56 ], after: [ 16, 67 ] },
+  q: '4',
+  documentConflicts: [],
+  blocked: [ [ 'keydown', 'KeyD' ], [ 'keyup', 'KeyD' ] ],
+  ArrowRight: { before: [ 16, 67 ], after: [ 31, 75 ] },
+  rightMouse: { before: [ 31, 75 ], after: [ 47, 71 ] },
+  digit2: '7',
+  mouseCast: '21',
+  recall: true
+}
