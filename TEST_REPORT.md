@@ -38,3 +38,7 @@
 ## 移动回归 · 内置浏览器
 
 734×775 下原版苍炎向左走到地图边界后完全移出画面。镜头现按视口动态限位，开战和关面板时聚焦战场，接收载入期间保持按下的移动键，支持仅返回 key 的事件与方向键。新增镜头、坐标逆变换及输入测试后 30/30 通过。Docker 已重新构建，执行 `node scripts/movement.mjs` 验证读图时按住 D 和从暂停恢复后分别按 A、W、S、D、方向下，小地图绿点逐次向对应方向移动。[位移记录](artifacts/playtest/movement.json) · [左边界画面](artifacts/screenshots/left-edge.jpg)
+
+## 快捷键冲突回归
+
+生产容器重新构建并通过健康检查，构建与 32 项单测通过。用 Chrome 运行 `node scripts/movement.mjs`，注入两种模拟拦截器。先注册的 document 捕获监听器未收到 WASD 和 Q，四个方向的位移正确，Q 可右键取消，正常释放后进入冷却。改为在游戏加载前由 window 捕获并吞掉全部字母键，确认 D 被拦截，方向右键和鼠标右键仍使小地图横坐标分别从 16 增至 30、从 30 增至 47，松开后停止。数字 2 与点击第三个技能图标后左键施法均进入冷却，4 键开始回城。未复现用户设备上的具体浮窗，无法确认拦截来源。[测试记录](artifacts/playtest/movement.json) · [技能与回城画面](artifacts/screenshots/controls.jpg)

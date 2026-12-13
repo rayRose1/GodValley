@@ -38,7 +38,7 @@ export const btn = (k: string, title: string) =>
 export function hud(w: World) {
   const p = w.player
   return (
-    '<canvas id="field" tabindex="-1" aria-label="战场，WASD 或方向键移动"></canvas><section id="hud"><canvas width="400" height="128" id="mini"></canvas><div id="score"></div><div class="tools">' +
+    '<canvas id="field" tabindex="-1" aria-label="战场，WASD、方向键或按住右键移动"></canvas><section id="hud"><canvas width="400" height="128" id="mini"></canvas><div id="score"></div><div class="tools">' +
     btn('stats', '战绩 Tab') +
     btn('settings', '设置 Esc') +
     '</div><div id="notice"></div><div id="state"></div><div class="hero">' +
@@ -49,7 +49,9 @@ export function hud(w: World) {
     HEROES[p.role].skills
       .map(
         (s, i) =>
-          '<div class="spell" title="' +
+          '<button class="spell" data-a="cast' +
+          i +
+          '" title="点击后左键施法，右键取消 · ' +
           s.name +
           ' · ' +
           s.desc +
@@ -57,14 +59,16 @@ export function hud(w: World) {
           img(p.role * 4 + i) +
           '<b></b><kbd>' +
           'QER'[i] +
+          '/' +
+          (i + 1) +
           '</kbd><label>' +
           s.name +
-          '</label></div>',
+          '</label></button>',
       )
       .join('') +
     '<button class="spell" data-a="recall">' +
     img(15) +
-    '<kbd>B</kbd><label>回城</label></button><span>左键<br>普攻</span></div><button id="shop" data-a="shop">' +
+    '<kbd>B/4</kbd><label>回城</label></button><span>左键<br>普攻</span></div><button id="shop" data-a="shop">' +
     path('coin') +
     '<b></b> 商店 <kbd>P</kbd></button></section>'
   )

@@ -30,27 +30,62 @@
     ],
     "after": [
       3,
-      57
+      56
     ]
   },
   "d": {
     "before": [
       3,
-      57
+      56
     ],
     "after": [
       16,
-      57
+      56
     ]
   },
   "ArrowDown": {
     "before": [
       16,
-      57
+      56
     ],
     "after": [
       16,
       67
     ]
-  }
+  },
+  "q": "4",
+  "documentConflicts": [],
+  "blocked": [
+    [
+      "keydown",
+      "KeyD"
+    ],
+    [
+      "keyup",
+      "KeyD"
+    ]
+  ],
+  "ArrowRight": {
+    "before": [
+      16,
+      67
+    ],
+    "after": [
+      30,
+      75
+    ]
+  },
+  "rightMouse": {
+    "before": [
+      30,
+      75
+    ],
+    "after": [
+      47,
+      71
+    ]
+  },
+  "digit2": "7",
+  "mouseCast": "21",
+  "recall": true
 }

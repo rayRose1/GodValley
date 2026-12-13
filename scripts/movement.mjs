@@ -21,6 +21,31 @@ async function location() {
   })
 }
 try {
+  // 让一个更早加载的页面脚本尝试吞掉移动和施法键。
+  await page.addInitScript(() => {
+    window.conflicts = []
+    for (const type of ['keydown', 'keyup']) {
+      document.addEventListener(
+        type,
+        (e) => {
+          if (!/^Key[WASDQER]$/.test(e.code)) return
+          window.conflicts.push([type, e.code])
+          e.stopImmediatePropagation()
+        },
+        true,
+      )
+      window.addEventListener(
+        type,
+        (e) => {
+          if (window.blockLetters && e.code.startsWith('Key')) {
+            window.conflicts.push([type, e.code])
+            e.stopImmediatePropagation()
+          }
+        },
+        true,
+      )
+    }
+  })
   await page.goto('http://127.0.0.1:8088/')
   await click('select')
   let unblock
@@ -39,7 +64,7 @@ try {
   report.loading = await location()
   assert.ok(report.loading[0] > 18)
   await page.keyboard.press('Escape')
-  await page.getByRole('button', {name:'继续对战'}).click()
+  await page.getByRole('button', { name: '继续对战' }).click()
   assert.equal(await page.evaluate(() => document.activeElement.id), 'field')
   for (const [key, axis, sign, duration] of [
     ['a', 0, -1, 1500],
@@ -58,6 +83,60 @@ try {
     assert.ok((after[axis] - before[axis]) * sign > 4, key)
     if (key === 'a') await page.screenshot({ path: 'artifacts/screenshots/left-edge.jpg' })
   }
+  const k = page.keyboard,
+    mouse = page.mouse
+  const cooldown = (i) => page.locator('.spell b').nth(i)
+  const verifyCast = async (i) => {
+    await page.waitForFunction((i) => document.querySelectorAll('.spell b')[i].textContent !== '', i, {
+      timeout: 1600,
+    })
+    return cooldown(i).textContent()
+  }
+  await mouse.move(600, 395)
+  await k.down('q')
+  await mouse.click(600, 395, { button: 'right' })
+  await k.up('q')
+  await page.waitForTimeout(180)
+  assert.equal(await cooldown(0).textContent(), '')
+  await k.press('q')
+  report.q = await verifyCast(0)
+  report.documentConflicts = await page.evaluate(() => window.conflicts)
+  assert.deepEqual(report.documentConflicts, [])
+  // 在 window 先于游戏拦截字母键，验证独立的方向键、数字键和纯鼠标操作。
+  await page.evaluate(() => {
+    window.blockLetters = true
+  })
+  await k.press('d')
+  report.blocked = await page.evaluate(() => window.conflicts)
+  assert.deepEqual(report.blocked, [
+    ['keydown', 'KeyD'],
+    ['keyup', 'KeyD'],
+  ])
+  for (const method of ['ArrowRight', 'rightMouse']) {
+    const before = await location()
+    if (method === 'ArrowRight') await k.down(method)
+    else await mouse.down({ button: 'right' })
+    await page.waitForTimeout(720)
+    if (method === 'ArrowRight') await k.up(method)
+    else await mouse.up({ button: 'right' })
+    await page.waitForTimeout(120)
+    const after = await location()
+    assert.ok(after[0] - before[0] > 4, method)
+    await page.waitForTimeout(300)
+    assert.deepEqual(await location(), after)
+    report[method] = { before, after }
+  }
+  await k.press('2')
+  report.digit2 = await verifyCast(1)
+  await page.waitForTimeout(650)
+  await click('cast2')
+  await mouse.click(600, 395)
+  report.mouseCast = await verifyCast(2)
+  await page.waitForTimeout(700)
+  await k.press('4')
+  await page.getByText(/正在回城/).waitFor({ timeout: 1500 })
+  report.recall = true
+  await page.screenshot({ path: 'artifacts/screenshots/controls.jpg' })
   console.log(report)
   writeFileSync('artifacts/playtest/movement.json', JSON.stringify(report, null, 2))
 } finally {

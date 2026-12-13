@@ -3,7 +3,7 @@ import { home, choose, panel, end, type Settings } from './menus'
 import './style.css'
 import { World, type Role, type Action } from './sim'
 import { View } from './render'
-import { Input, isMovement, keyCode } from './input'
+import { Input, isCombatKey, isMovement, keyCode } from './input'
 import { AudioBus } from './audio'
 import { loadArt } from './sprites'
 import { $, hud, sync } from './hud'
@@ -62,7 +62,7 @@ async function start() {
   bus.play('start')
   sync(w)
   if (!slice) {
-    $('#notice').textContent = '全军出击　·　按 D 向右推进'
+    $('#notice').textContent = '全军出击　·　按 D 或 → 推进，或按住右键移动'
     noticeUntil = last + 3400
   }
   if (import.meta.env.DEV)
@@ -93,7 +93,7 @@ function tick(now: number) {
       w.step(0.1)
     }
   } else {
-    input.aim()
+    input.aim(w.player)
     w.step(dt)
   }
   const p = w.player
@@ -142,19 +142,22 @@ function tick(now: number) {
   if (w.winner !== null && (ending += dt) > 1.25) result()
 }
 requestAnimationFrame(tick)
-document.addEventListener('pointermove', (e) => {
-  if (playing() && (e.target as HTMLElement).id === 'field') input.pointer(e)
+document.addEventListener('mousemove', (e) => {
+  if (!playing()) return
+  if (input.steering && !(e.buttons & 2)) input.mouse(2, false)
+  if (input.steering || (e.target as HTMLElement).id === 'field') input.pointer(e)
 })
-document.addEventListener('pointerdown', (e) => {
+// 鼠标左右键可同时按住，分别处理每个按钮的按下和释放。
+document.addEventListener('mousedown', (e) => {
   bus.unlock()
-  if (playing() && (e.target as HTMLElement).id === 'field' && e.button === 0) {
+  if (playing() && (e.target as HTMLElement).id === 'field') {
     focusField()
     input.pointer(e)
-    send({ type: 'attack', down: true })
+    input.mouse(e.button, true)
   }
 })
-window.addEventListener('pointerup', () => {
-  if (mode === 'game') send({ type: 'attack', down: false })
+window.addEventListener('mouseup', (e) => {
+  if (playing()) input.mouse(e.button, false)
 })
 function suspendPlay() {
   loadingKeys.clear()
@@ -167,40 +170,35 @@ window.addEventListener('blur', suspendPlay)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) suspendPlay()
 })
-window.addEventListener('keydown', (e) => {
-  bus.unlock()
+// 在事件到达 document 和页面快捷键之前接收战斗按键，放行浏览器组合键与菜单输入。
+function handleKey(e: KeyboardEvent) {
+  const down = e.type === 'keydown'
   const code = keyCode(e)
-  if (e.metaKey || e.altKey || e.ctrlKey) return
-  if (isMovement(code) && (playing() || mode === 'load')) {
+  const shortcut = e.metaKey || e.altKey || e.ctrlKey
+  if (down && shortcut) return
+  const combat = (playing() && isCombatKey(code)) || (mode === 'load' && isMovement(code))
+  const shop = code === 'KeyP' && mode === 'game' && (!modal || modal === 'shop')
+  const stats = code === 'Tab' && (playing() || modal === 'stats')
+  if (!combat && !shop && !stats && code !== 'Escape') return
+  if (!shortcut) {
     e.preventDefault()
-    if (mode === 'load') loadingKeys.add(code)
-    else if (!input.keys.has(code)) input.key(code, true)
+    e.stopImmediatePropagation()
+  }
+  if (mode === 'load') {
+    if (isMovement(code)) {
+      if (down) loadingKeys.add(code)
+      else loadingKeys.delete(code)
+    }
     return
   }
-  if (['Tab', 'Space', 'KeyB', 'KeyP'].includes(code)) e.preventDefault()
-  if (e.repeat || mode === 'load') return
-  if (code === 'Escape') {
-    show(modal ? '' : 'settings')
-    return
-  }
-  if (mode === 'game') {
-    if (code === 'KeyP' && (!modal || modal === 'shop')) {
-      show(modal ? '' : 'shop')
-      return
-    }
-    if (code === 'Tab' && !modal) {
-      show('stats')
-      return
-    }
-  }
-  if (playing()) input.key(code, true)
-})
-window.addEventListener('keyup', (e) => {
-  const code = keyCode(e)
-  loadingKeys.delete(code)
-  if (code === 'Tab' && modal === 'stats') show('')
-  else if (playing()) input.key(code, false)
-})
+  if (down && e.repeat) return
+  if (down) bus.unlock()
+  if (combat) input.key(code, down)
+  else if (stats) show(down ? 'stats' : '')
+  else if (down) show(modal ? '' : shop ? 'shop' : 'settings')
+}
+window.addEventListener('keydown', handleKey, true)
+window.addEventListener('keyup', handleKey, true)
 let agent: ((w: World) => Action[]) | undefined
 let options: Settings = { music: 0.48, sound: 0.74, muted: false, quality: 1 }
 try {
@@ -226,10 +224,7 @@ function result() {
   app.innerHTML = end(w)
 }
 document.addEventListener('contextmenu', (e) => {
-  if (mode === 'game') {
-    e.preventDefault()
-    input.preview = -1
-  }
+  if (playing()) e.preventDefault()
 })
 document.addEventListener('input', (e) => {
   const el = e.target as HTMLInputElement
@@ -264,8 +259,13 @@ document.addEventListener('click', (e) => {
     show('')
   } else if (k === 'start') void start()
   else if (k === 'close') show('')
-  else if (k === 'recall') input.key('KeyB', true)
-  else if (k.startsWith('buy')) {
+  else if (k === 'recall') {
+    input.key('KeyB', true)
+    focusField()
+  } else if (k.startsWith('cast')) {
+    input.select(Number(k.slice(-1)))
+    focusField()
+  } else if (k.startsWith('buy')) {
     send({ type: 'buy', index: Number(k.slice(-1)) })
     sync(w)
     show('shop')
