@@ -4,13 +4,13 @@ import { launch } from './browser.mjs'
 
 // 风羽沿兵线推进，射程内停步，危险时后撤。决策只读取开发服公开的快照。
 // 输出是摇杆方向与按钮名，下方只通过浏览器触点操作，不调用游戏动作或测试控制器。
+const monkey = process.argv.includes('--wu')
+const role = monkey ? 3 : 2
+const spells = monkey ? ['sweep', 'cloud', 'clones'] : ['pierce', 'wind', 'rain']
 const dist = (u, v) => Math.hypot(u.x - v.x, u.y - v.y)
 const soldier = (u) => u.kind === 'melee' || u.kind === 'ranged'
-const gear = [3, 4, 0, 2, 1, 5]
-const prices = [680, 620, 580, 360, 720, 760]
-function plan({ player: p, roster, trace }) {
-  const item = gear.find((i) => !p.items.includes(i))
-  if (item !== undefined && p.gold >= prices[item]) return { item }
+function plan({ player: p, roster, trace, recommendation }) {
+  if (recommendation && p.gold >= recommendation.price) return { item: recommendation.index }
   if (p.hp <= 0 || p.recall > 0) return {}
   if (!trace['self.recall'] && p.x > 12) return { recall: true }
   const foes = roster.filter((u) => u.team === 1 && u.hp > 0 && !u.protected && !u.hidden)
@@ -25,6 +25,35 @@ function plan({ player: p, roster, trace }) {
   const hero = foes.find((u) => u.kind === 'hero' && dist(p, u) < 9)
   let x = 1,
     y = 0
+  // 近战先拉近距离，进入攻击范围就停下，技能间穿插普攻触发叠影。
+  if (monkey) {
+    const approach = (t) => {
+      const dx = t.x - p.x,
+        dy = (t.y - p.y) * 0.76
+      const l = Math.max(0.01, Math.hypot(dx, dy))
+      return { x: dx / l, y: dy / l }
+    }
+    if (siege && (tower.kind === 'core' || gap < 7))
+      return { ...(gap < p.range + tower.r - 0.08 ? { x: 0, y: 0 } : approach(tower)), attack: 'siege' }
+    const safe = siege || gap > 14
+    const move =
+      !siege && gap < tower.range + 1.6
+        ? { x: -1, y: 0 }
+        : d < 9
+          ? d <= p.range + 0.35
+            ? { x: 0, y: 0 }
+            : approach(near)
+          : approach({ x: p.x + 4, y: 17.9 })
+    const skill =
+      !p.cd[2] && hero && dist(p, hero) < 4
+        ? 2
+        : !p.cd[0] && d < 4.8
+          ? 0
+          : !p.cd[1] && safe && d > 4.8 && d < 7 && near.x > p.x
+            ? 1
+            : undefined
+    return { ...move, attack: d < 8 ? 'attack' : undefined, skill }
+  }
   // 在主路下沿用水平和垂直拖动绕开塔基，避免角色偏向野区。
   if (Math.abs(p.y - 17.8) > 1.6) {
     x = 0
@@ -46,7 +75,7 @@ function plan({ player: p, roster, trace }) {
   return { x, y, attack: d > 8.5 ? undefined : !hero ? 'creep' : 'attack', skill }
 }
 
-const root = 'artifacts/mobile/match/'
+const root = 'artifacts/phase4/' + (monkey ? 'wu-match/' : 'match/')
 mkdirSync(root, { recursive: true })
 const speed = Number(process.env.ARENA_SPEED ?? 5)
 const interval = 50
@@ -54,6 +83,8 @@ const mobile = { viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, ha
 const url = 'http://127.0.0.1:5173/?speed=' + speed
 const browser = await launch()
 const page = await browser.newPage(mobile)
+// 回归期间隔离开发服热更新，防止加速时钟触发整页重载。
+await page.routeWebSocket(/^ws:\/\/127\.0\.0\.1:5173\//, () => {})
 const cdp = await page.context().newCDPSession(page)
 const log = {
   browser: browser.version(),
@@ -106,7 +137,7 @@ async function drive({ x, y, attack, skill, item, recall }) {
     if (recall) await tap('recall')
     if (item !== undefined) {
       await tap('shop')
-      await tap('buy' + item)
+      await tap('outfit')
       await tap('close')
       assert.ok((await state()).player.items.includes(item))
     }
@@ -133,7 +164,7 @@ async function drive({ x, y, attack, skill, item, recall }) {
     const point = { id: 3, ...(await center('[data-skill="' + skill + '"]')) }
     await touch('touchStart', point)
     if (skill === 1) {
-      point.x -= 42
+      point.x += monkey ? 42 : -42
       await touch('touchMove', point)
     }
     await touch('touchEnd', point)
@@ -168,7 +199,9 @@ function record(name, { time, player: p, scores }) {
 }
 async function play() {
   let s = await state()
-  assert.equal(s.player.role, 2)
+  assert.equal(s.player.role, role)
+  log.team = s.team
+  assert.deepEqual(s.team, monkey ? [3, 1, 2] : [3, 1, 2])
   assert.ok(s.roster)
   stick = await center('#stick')
   let next = 0
@@ -196,9 +229,7 @@ async function play() {
       'self.kill',
       'collapse',
       'crystal',
-      'self.pierce',
-      'self.wind',
-      'self.rain',
+      ...spells.map((fx) => 'self.' + fx),
       'target.hero',
       'target.melee',
       'target.ranged',
@@ -210,7 +241,7 @@ async function play() {
     }
     for (const [name, ready] of Object.entries({
       recall: s.player.recall > 0,
-      fight: t['target.hero'] && t['self.rain'],
+      fight: t['target.hero'] && t['self.' + spells[2]],
       dead: s.player.respawn > 0,
       wave: t['target.melee'] || t['target.ranged'],
       tower: t['target.tower'],
@@ -301,7 +332,17 @@ try {
   await page.clock.pauseAt(now + 1000)
   await page.goto(url)
   await tap('select')
-  await tap('pick2')
+  await tap('pick' + role)
+  if (!monkey) {
+    await tap('team')
+    await tap('ally0')
+    await tap('ally1')
+    await tap('ally3')
+    await tap('ally1')
+    await tap('confirmTeam')
+  }
+  log.difficulty = monkey ? 1 : 0
+  await page.locator('#difficulty').selectOption(String(log.difficulty))
   await tap('start')
   await page.waitForSelector('#stick')
   await play()
@@ -312,13 +353,11 @@ try {
     'self.spawn',
     'self.death',
     'self.buy',
-    'self.bow',
-    'self.pierce',
-    'self.rain',
-    'self.wind',
+    ...(monkey ? ['self.sword', 'self.echo', 'self.cloneHit'] : ['self.bow']),
+    ...spells.map((fx) => 'self.' + fx),
     'target.hero',
     'target.tower',
-    'target.core',
+    ...(monkey ? [] : ['target.core']),
     'crystal',
   ])
     assert.ok(trace[name], name)

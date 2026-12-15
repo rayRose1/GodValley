@@ -1,0 +1,101 @@
+{
+  "type": "synthetic-render",
+  "browser": "158.0.8127.109",
+  "results": [
+    {
+      "scene": "warning",
+      "width": 1280,
+      "height": 720,
+      "detail": true,
+      "locked": 9,
+      "zones": [
+        "star"
+      ],
+      "shots": [
+        "missile",
+        "pierce"
+      ],
+      "events": [
+        "missile",
+        "pierce",
+        "warn",
+        "damage",
+        "arrowHit"
+      ]
+    },
+    {
+      "scene": "burst",
+      "width": 1280,
+      "height": 720,
+      "detail": true,
+      "locked": 9,
+      "zones": [],
+      "shots": [],
+      "events": [
+        "missile",
+        "pierce",
+        "warn",
+        "damage",
+        "arrowHit",
+        "damage",
+        "hit",
+        "star",
+        "damage",
+        "hurt",
+        "damage",
+        "damage",
+        "damage",
+        "damage",
+        "damage",
+        "damage",
+        "damage",
+        "gold"
+      ]
+    },
+    {
+      "scene": "collapse",
+      "width": 1280,
+      "height": 720,
+      "detail": true,
+      "locked": 9,
+      "zones": [
+        "star"
+      ],
+      "shots": [
+        "missile",
+        "pierce"
+      ],
+      "events": [
+        "missile",
+        "pierce",
+        "warn",
+        "damage",
+        "arrowHit",
+        "collapse",
+        "gold"
+      ]
+    },
+    {
+      "scene": "low",
+      "width": 574,
+      "height": 265,
+      "detail": false,
+      "locked": 9,
+      "zones": [
+        "star"
+      ],
+      "shots": [
+        "missile",
+        "pierce"
+      ],
+      "events": [
+        "missile",
+        "pierce",
+        "warn",
+        "damage",
+        "arrowHit"
+      ]
+    }
+  ],
+  "errors": []
+}

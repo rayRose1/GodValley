@@ -1,0 +1,91 @@
+{
+  "loading": [
+    35,
+    52
+  ],
+  "a": {
+    "before": [
+      35,
+      52
+    ],
+    "after": [
+      3,
+      56
+    ]
+  },
+  "w": {
+    "before": [
+      3,
+      56
+    ],
+    "after": [
+      3,
+      42
+    ]
+  },
+  "s": {
+    "before": [
+      3,
+      42
+    ],
+    "after": [
+      3,
+      55
+    ]
+  },
+  "d": {
+    "before": [
+      3,
+      55
+    ],
+    "after": [
+      16,
+      55
+    ]
+  },
+  "ArrowDown": {
+    "before": [
+      16,
+      55
+    ],
+    "after": [
+      16,
+      66
+    ]
+  },
+  "q": "4",
+  "documentConflicts": [],
+  "blocked": [
+    [
+      "keydown",
+      "KeyD"
+    ],
+    [
+      "keyup",
+      "KeyD"
+    ]
+  ],
+  "ArrowRight": {
+    "before": [
+      16,
+      66
+    ],
+    "after": [
+      30,
+      75
+    ]
+  },
+  "rightMouse": {
+    "before": [
+      30,
+      75
+    ],
+    "after": [
+      46,
+      71
+    ]
+  },
+  "digit2": "7",
+  "mouseCast": "21",
+  "recall": true
+}

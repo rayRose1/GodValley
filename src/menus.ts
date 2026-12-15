@@ -1,6 +1,9 @@
-import { HEROES, ITEMS, type World, type Role } from './sim'
-import { btn, img, path, icons, time } from './hud'
-const posters = ['sky', 'liSky', 'yuSky']
+import { gearIcon } from './equipmentArt'
+import { shop } from './shop'
+import { HEROES, type World, type Role } from './sim'
+import type { Lineup } from './sim/lineup'
+import { btn, img, path, time, skillIcon } from './hud'
+const posters = ['sky', 'liSky', 'yuSky', 'wuSky', 'yueSky', 'xiSky']
 const panelBg = (role: Role) => 'style="background-image:url(/art/' + posters[role] + '.webp)"'
 const decor =
   '<svg viewBox="0 0 150 18" fill="none" stroke="currentColor"><path d="M0 9L117 8l9-5-5 6 5 6-9-5zM125 9l7-6 7 6-7 6zM139 9h11"/></svg>'
@@ -22,7 +25,7 @@ export function home(mute: boolean) {
   ).join('')
   return (
     '<section class="scene home" ' +
-    panelBg(0) +
+    panelBg(3) +
     '><div class="embers">' +
     flecks +
     '</div><div class="tools">' +
@@ -42,12 +45,16 @@ export function home(mute: boolean) {
     '操作说明</button></div></div><div class="mode"><i></i>3V3　人机对战</div></section>'
   )
 }
-export function choose(r: Role) {
+export function choose(r: Role, difficulty: number, team: Lineup) {
   const h = HEROES[r]
   const list = HEROES.map(
     (hero, i) =>
       '<button data-a="pick' +
       i +
+      '" aria-label="' +
+      hero.name +
+      '" aria-pressed="' +
+      (r === i) +
       '" class="' +
       (r === i ? 'active' : '') +
       '">' +
@@ -60,7 +67,7 @@ export function choose(r: Role) {
     .map(
       (s, i) =>
         '<div class="skill">' +
-        img(r * 4 + i) +
+        skillIcon(r, i) +
         '<div><b><kbd>' +
         'QER'[i] +
         '</kbd>' +
@@ -80,6 +87,12 @@ export function choose(r: Role) {
     '><div class="back">' +
     btn('back', '返回大厅') +
     '选择英雄</div><div class="tools">' +
+    select('difficulty', '敌方', difficulty, [
+      [0, '简单'],
+      [1, '普通'],
+      [2, '困难'],
+      [3, '专家'],
+    ]) +
     btn('settings', '游戏设置') +
     '</div><article><section class="portraits">' +
     list +
@@ -88,7 +101,7 @@ export function choose(r: Role) {
     '<span>' +
     h.job +
     '　/　' +
-    ['近战突进', '远程控制', '持续输出'][r] +
+    h.specialty +
     '</span></h2><div class="props">生命 <b>' +
     h.hp +
     '</b> 攻击 <b>' +
@@ -98,8 +111,15 @@ export function choose(r: Role) {
     '</b> 射程 <b>' +
     h.range +
     '</b></div>' +
+    '<div class="passive">被动 · ' +
+    h.passive +
+    '</div>' +
     spells +
     '</article><div class="enter">' +
+    `<div class="routes"><button data-a="team">阵容 <span>${team
+      .filter((i) => i !== r)
+      .map((i) => HEROES[i].name)
+      .join(' · ')}</span></button><button data-a="practice">训练场</button></div>` +
     cta('开始对战', 'start') +
     '</div></section>'
   )
@@ -130,7 +150,7 @@ export function scores(w: World) {
           '</span><span>' +
           u.earned +
           '</span><span>' +
-          u.items.map((i) => img(icons[i])).join('') +
+          u.items.map(gearIcon).join('') +
           '</span></div>',
       )
       .join('') +
@@ -208,12 +228,13 @@ export function panel(kind: string, o: Settings, w?: World) {
           ['左侧摇杆', '拖动移动，松开停步。可在设置切换固定或浮动摇杆'],
           ['右侧普攻', '轻点攻击，长按连击。按兵或塔优先清兵或拆建筑'],
           ['技能', '轻点快放，拖动瞄准，松开施放。拖到取消区松开可放弃施法'],
+          ['锁敌', '点敌方头像锁定普攻和轻点施法，再点解除'],
           ['回城', '点回城返回泉水，移动或受伤会中断'],
-          ['商店', '点金币购买装备'],
+          ['商店', '点金币购买或预购，亮起后可快捷购买'],
         ]) +
         controls('键盘鼠标', [
           ['WASD / 方向键', '移动英雄，也可按住右键移动'],
-          ['左键', '点按普攻，按住连续攻击'],
+          ['左键', '按住连续攻击。点头像锁定，F 切换目标'],
           ['QER / 123', '按住瞄准，松开施法，右键取消'],
           ['技能图标', '点击图标后左键施法，右键取消'],
           ['B / 4', '回城，移动或受伤会中断'],
@@ -227,32 +248,13 @@ export function panel(kind: string, o: Settings, w?: World) {
         '<h3>三人组队，摧毁水晶</h3><p>跟随两名蓝方队友向右推进，拆掉两座镇界塔，再摧毁红方水晶。</p>' +
         '<h3>跟随兵线推进</h3><p>让小兵先进入塔圈。没有己方小兵时，建筑受到的伤害大幅降低。</p>' +
         '<h3>积累优势</h3><p>清兵、击杀英雄或狩猎野怪，赚取金币购买装备。回泉水可恢复生命。</p>' +
+        '<h3>视野与野区</h3><p>英雄、兵线与建筑共享视野，草丛可以藏身。上方的玄曜在 1 分 10 秒苏醒，击败它可为全队提供 45 秒的伤害加成，90 秒后再次刷新。</p>' +
         '<button data-a="keys" class="ghost">操作说明</button>'
       break
     case 'shop': {
       const p = w!.player
       title = '装备商店　·　' + p.gold + ' 金币'
-      body =
-        '<div class="goods">' +
-        ITEMS.map((a, i) => {
-          const owned = p.items.includes(i)
-          return (
-            '<button data-a="buy' +
-            i +
-            '" ' +
-            (owned || p.gold < a.price ? 'disabled' : '') +
-            '>' +
-            img(icons[i]) +
-            '<span><b>' +
-            a.name +
-            '</b><p>' +
-            a.desc +
-            '</p></span><strong>' +
-            (owned ? '已装备' : a.price + ' 金') +
-            '</strong></button>'
-          )
-        }).join('') +
-        '</div><p>随时购买，每件限购一次。灰色表示金币不足或已装备。</p>'
+      body = shop(w!)
       break
     }
     case 'stats':

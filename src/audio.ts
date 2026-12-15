@@ -30,6 +30,19 @@ const cues = [
   'spawn',
   'warn',
 ]
+const variants: Record<string, string> = {
+  sweep: 'slash',
+  cloud: 'wind',
+  echo: 'hit',
+  clones: 'fire',
+  cloneHit: 'sword',
+  guard: 'spawn',
+  bash: 'slash',
+  seal: 'fire',
+  petal: 'missile',
+  bloom: 'ice',
+  tide: 'level',
+}
 const voices = new Set(cues)
 const priority = new Set([
   'click',
@@ -171,6 +184,7 @@ export class AudioBus {
   }
 
   play(name: string, amount = 1) {
+    name = variants[name] ?? name
     const ctx = this.ctx
     if (!ctx || !voices.has(name) || this.levels.muted || !volume(amount)) return
     const t = ctx.currentTime

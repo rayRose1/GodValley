@@ -3,6 +3,17 @@ import { home, choose, panel, end, loading, loadError } from './menus'
 import './style.css'
 import './pad.css'
 import './pages.css'
+import './battle.css'
+import './academy.css'
+import { teamPanel, drills } from './academy'
+import { defaultTeam, withAllies } from './sim/lineup'
+import type { Exercise } from './sim/training'
+import { eventVisible, unitVisible } from './sim/vision'
+import { Effects } from './effects'
+import { quickBuy, shopAction, shopPlan } from './shop'
+import { nextItem, priceOf, ITEMS } from './sim/equipment'
+import { focusBar, syncBattle } from './battle'
+import type { Difficulty } from './sim'
 import { pad, syncPad } from './pad'
 import { TouchInput } from './touch'
 import { root, rotation, fullscreen, preferences, touchDefault } from './device'
@@ -19,13 +30,18 @@ const query = new URLSearchParams(location.search),
 let w: World,
   view: View,
   input: Input,
-  role: Role = 0,
+  role: Role = slice ? 0 : 3,
+  lineup = defaultTeam(role),
+  draft: Role[] = [],
+  training = false,
+  difficulty: Difficulty = 1,
   mode = 'lobby',
   modal = '',
   last = 0,
   update = 0,
   ending = 0,
-  noticeUntil = 0
+  noticeUntil = 0,
+  alerted = false
 const prefs = preferences(),
   options = prefs.options
 let touch = false,
@@ -40,6 +56,7 @@ function reset() {
   secondary.clear()
   loadingKeys.clear()
   if (mode === 'game') {
+    w.action({ type: 'clearBuffer' })
     fingers.reset()
     input.reset()
   }
@@ -121,7 +138,8 @@ async function start() {
         timeout = window.setTimeout(reject, 30000)
       }),
     ])
-    if (import.meta.env.DEV && query.has('pilot')) agent = (await import('../tests/pilot')).pilot
+    agent = undefined
+    if (import.meta.env.DEV && !training && query.has('pilot')) agent = (await import('../tests/pilot')).pilot
   } catch {
     mode = 'error'
     app.innerHTML = loadError()
@@ -129,9 +147,9 @@ async function start() {
   } finally {
     clearTimeout(timeout)
   }
-  w = new World(role, slice)
+  w = new World(role, slice, difficulty, lineup, training)
   app.innerHTML = hud(w)
-  $('#hud').insertAdjacentHTML('beforeend', pad(w))
+  $('#hud').insertAdjacentHTML('beforeend', pad(w) + focusBar(w))
   if (!$<HTMLCanvasElement>('#field').getContext('2d', { alpha: false })) {
     mode = 'error'
     app.innerHTML = '<div id="loading">当前浏览器无法绘制战场，请启用 Canvas 2D 或更新浏览器。</div>'
@@ -145,6 +163,7 @@ async function start() {
   started = last = performance.now()
   frames = update = ending = noticeUntil = 0
   trace = {}
+  alerted = false
   mode = 'game'
   focusField()
   if (!touch) for (const code of loadingKeys) input.key(code, true)
@@ -157,7 +176,11 @@ async function start() {
   if (background) show('settings')
   layout()
   if (!slice) {
-    $('#notice').textContent = touch ? '全军出击　·　向右推进' : '全军出击　·　按 D 或 → 推进，或按住右键移动'
+    $('#notice').textContent = training
+      ? '点击上方「训练设置」切换陪练或重置技能'
+      : touch
+        ? '全军出击　·　向右推进'
+        : '全军出击　·　按 D 或 → 推进，或按住右键移动'
     noticeUntil = last + 3400
   }
   if (import.meta.env.DEV)
@@ -165,6 +188,13 @@ async function start() {
       time: w.time,
       winner: w.winner,
       trace,
+      locked: w.lockedTarget,
+      difficulty: w.difficulty,
+      training: w.training,
+      freeSkills: w.freeSkills,
+      sparring: w.sparring,
+      team: w.heroes.filter((h) => h.team === 0).map((h) => h.role),
+      recommendation: recommendation(),
       frames,
       fps: (frames * 1000) / (performance.now() - started),
       player: { ...w.player, swing: undefined, dash: undefined },
@@ -174,22 +204,34 @@ async function start() {
       invalid: touch && fingers.invalid,
       touch,
       aim: w.aim,
-      roster: w.units.map(({ id, team, kind, hp, x, y, hidden, protected: shield, r, range }) => ({
-        id,
-        team,
-        kind,
-        hp,
-        x,
-        y,
-        hidden,
-        protected: shield,
-        r,
-        range,
-      })),
+      roster: w.units
+        .filter((u) => u.building || unitVisible(w, u))
+        .map(({ id, team, kind, role, name, hp, x, y, hidden, protected: shield, r, range }) => ({
+          id,
+          team,
+          kind,
+          role,
+          name,
+          hp,
+          x,
+          y,
+          hidden,
+          protected: shield,
+          r,
+          range,
+        })),
       camera: { x: view.cam.x, y: view.cam.y, scale: view.cam.scale },
       buildings: w.buildings.map((u) => [u.kind, u.team, u.hp]),
       units: w.units.length,
     })
+}
+function recommendation() {
+  const index = nextItem(w.player.role, w.player.items, shopPlan(w))
+  if (index !== undefined) return { index, price: priceOf(index, w.player.items) }
+}
+function lockOn(id: number) {
+  send({ type: 'lock', id: w.lockedTarget === id ? 0 : id })
+  syncBattle(w, quickBuy(w))
 }
 function tick(now: number) {
   requestAnimationFrame(tick)
@@ -223,7 +265,11 @@ function tick(now: number) {
         trace[key] = (trace[key] || 0) + 1
       }
     }
-    if (dist < 19 || e.type === 'crystal' || e.type === 'collapse') {
+    if (e.type === 'tower' && e.value === p.id && !alerted) {
+      bus.play('warn', 0.92)
+      alerted = true
+    }
+    if ((dist < 19 && eventVisible(w, e)) || e.type === 'crystal' || e.type === 'collapse') {
       if (!agent || w.winner !== null) view.fx.add(e)
       bus.play(
         e.type,
@@ -235,7 +281,7 @@ function tick(now: number) {
               ? 1
               : Math.max(0, 1 - dist / 19) * (u?.soldier ? 0.13 : 0.42),
       )
-      if (dist < 9 && ['fire', 'star', 'collapse', 'crystal'].includes(e.type)) view.cam.shake = 9
+      if (dist < 9 && ['fire', 'star', 'collapse', 'crystal', 'seal'].includes(e.type)) view.cam.shake = 9
       if (self && e.type === 'hurt') view.cam.shake = 3
     }
     if (e.text || (self && e.type === 'level' && noticeUntil <= now)) {
@@ -243,6 +289,7 @@ function tick(now: number) {
       noticeUntil = now + 1750
     }
   }
+  if (!w.underFire()) alerted = false
   w.events.length = 0
   if (now > noticeUntil && noticeUntil) {
     $('#notice').textContent = ''
@@ -252,6 +299,7 @@ function tick(now: number) {
   if (now >= update) {
     sync(w)
     if (touch) syncPad(w)
+    syncBattle(w, quickBuy(w))
     update = now + 85
   }
   if (w.winner !== null && (ending += dt) > 1.25) result()
@@ -339,6 +387,15 @@ function handleKey(e: KeyboardEvent) {
   if (down && shortcut) return
   if (rotated) return
   if (down && playing() && touch && options.control === 'auto' && isCombatKey(code)) controls(false)
+  if (playing() && !touch && code === 'KeyF' && down) {
+    e.preventDefault()
+    if (!e.repeat) {
+      const candidates = w.heroes.filter((h) => w.lockable(h))
+      const next = candidates.findIndex((h) => h.id === w.lockedTarget) + 1
+      lockOn(candidates[next]?.id ?? 0)
+    }
+    return
+  }
   const combat = !touch && ((playing() && isCombatKey(code)) || (mode === 'load' && isMovement(code)))
   const shop = code === 'KeyP' && mode === 'game' && (!modal || modal === 'shop')
   const stats = code === 'Tab' && (playing() || modal === 'stats')
@@ -373,7 +430,14 @@ function show(kind: string) {
   reset()
   modal = kind
   rotated = false
-  $('#overlay').innerHTML = kind ? panel(kind, options, mode === 'game' ? w : undefined) : ''
+  $('#overlay').innerHTML =
+    kind === 'team'
+      ? teamPanel(role, draft)
+      : kind === 'drills' && w?.training
+        ? drills(w)
+        : kind
+          ? panel(kind, options, mode === 'game' ? w : undefined)
+          : ''
   layout()
   if (playing()) {
     last = performance.now()
@@ -392,6 +456,7 @@ document.addEventListener('contextmenu', (e) => {
 })
 document.addEventListener('input', (e) => {
   const el = e.target as HTMLInputElement
+  if (el.id === 'difficulty') difficulty = Number(el.value) as Difficulty
   if (el.id === 'music' || el.id === 'sound') options[el.id] = Number(el.value) / 100
   if (el.id === 'mute') options.muted = el.checked
   if (el.id === 'quality') options.quality = Number(el.value)
@@ -418,17 +483,59 @@ document.addEventListener('click', (e) => {
     show('')
     bus.scene('lobby')
   } else if (k === 'select' || k.startsWith('pick')) {
-    if (k !== 'select') role = Number(k.slice(-1)) as Role
+    if (k !== 'select' && role !== Number(k.slice(-1))) {
+      role = Number(k.slice(-1)) as Role
+      lineup = defaultTeam(role)
+    }
+    reset()
     mode = 'select'
-    app.innerHTML = choose(role)
+    if (modal === 'drills') bus.scene('lobby')
+    show('')
+    app.innerHTML = choose(role, difficulty, lineup)
+  } else if (k === 'team') {
+    draft = lineup.filter((r) => r !== role)
+    show('team')
+  } else if (modal === 'team' && k.startsWith('ally')) {
+    const r = Number(k.slice(-1)) as Role
+    if (draft.includes(r)) draft = draft.filter((i) => i !== r)
+    else {
+      if (draft.length === 2) draft.shift()
+      draft.push(r)
+    }
+    show('team')
+  } else if (modal === 'team' && k === 'confirmTeam' && draft.length === 2) {
+    lineup = withAllies(role, draft[0], draft[1])
+    show('')
+    app.innerHTML = choose(role, difficulty, lineup)
+  } else if (modal === 'drills' && k.startsWith('train-')) {
+    const command = k.slice(6) as Exercise
+    send({ type: 'train', command })
+    if (command === 'reset' || command === 'rival') view.fx = new Effects()
+    show('')
+    sync(w)
+    syncBattle(w, quickBuy(w))
+    if (touch) syncPad(w)
+    notify(
+      command === 'free'
+        ? w.freeSkills
+          ? '技能无冷却已开启'
+          : '已恢复正常冷却'
+        : command === 'rival'
+          ? w.sparring
+            ? '陪练已就位'
+            : '演武木桩已就位'
+          : (el.textContent ?? ''),
+    )
   } else if (k === 'full') {
     void fullscreen(touch, rotated)
   } else if (k === 'muted' || k === 'sound') {
     options.muted = !options.muted
     apply()
     show('')
-  } else if (k === 'start') void start()
-  else if (k === 'close') show('')
+  } else if (k === 'start' || k === 'practice') {
+    if (mode === 'select') training = k === 'practice'
+    void start()
+  } else if (k === 'close') show('')
   else if (k === 'recall') {
     reset()
     send({ type: 'recall' })
@@ -436,9 +543,25 @@ document.addEventListener('click', (e) => {
   } else if (k.startsWith('cast')) {
     input.select(Number(k.slice(-1)))
     focusField()
-  } else if (k.startsWith('buy')) {
-    send({ type: 'buy', index: Number(k.slice(-1)) })
+  } else if (k.startsWith('lock') && playing()) {
+    lockOn(Number(k.slice(4)))
+  } else if (k === 'quick' && playing()) {
+    const index = quickBuy(w)
+    if (index !== undefined) {
+      send({ type: 'buy', index })
+      notify('已装备 · ' + ITEMS[index].name)
+      sync(w)
+      syncBattle(w, quickBuy(w))
+    }
+  } else if (modal === 'shop' && (/^(buy|sell)\d+$/.test(k) || k === 'outfit' || shopAction(w, k))) {
+    if (k.startsWith('buy')) send({ type: 'buy', index: Number(k.slice(3)) })
+    if (k.startsWith('sell')) send({ type: 'sell', index: Number(k.slice(4)) })
+    if (k === 'outfit') {
+      const item = recommendation()
+      if (item) send({ type: 'buy', index: item.index })
+    }
     sync(w)
+    syncBattle(w, quickBuy(w))
     if (touch) syncPad(w)
     show('shop')
   } else show(k)

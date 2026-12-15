@@ -1,5 +1,5 @@
 import { mkdirSync } from 'node:fs'
-mkdirSync('artifacts/mobile/deploy', { recursive: true })
+mkdirSync('artifacts/phase4/deploy', { recursive: true })
 import { launch } from './browser.mjs'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { cpus, release, arch } from 'node:os'
@@ -29,7 +29,7 @@ const click = (a) =>
 const key = (k) => p.keyboard.press(k)
 const wait = (t) => p.waitForTimeout(t)
 const shot = (n) =>
-  p.screenshot({ path: 'artifacts/mobile/deploy/' + n + '.jpg', quality: 92, animations: 'disabled' })
+  p.screenshot({ path: 'artifacts/phase4/deploy/' + n + '.jpg', quality: 92, animations: 'disabled' })
 try {
   for (const folder of ['art', 'sounds']) {
     for (const file of readdirSync('public/' + folder)) {
@@ -144,6 +144,6 @@ try {
   assert.deepEqual(data.errors, [])
   console.log({ ...data, assets: data.assets.length })
 } finally {
-  writeFileSync('artifacts/mobile/deploy/production.json', JSON.stringify(data, null, 2))
+  writeFileSync('artifacts/phase4/deploy/production.json', JSON.stringify(data, null, 2))
   await b.close()
 }

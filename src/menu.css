@@ -392,37 +392,6 @@ dd {
   border: 1px solid #e2cd99;
   padding: 6px 22px;
 }
-.dialog.shop {
-  width: min(840px, 90vw);
-}
-.goods {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.goods button {
-  display: flex;
-  gap: 16px;
-  text-align: left;
-  align-items: center;
-  padding: 13px;
-  background: #172b3f;
-  border: 1px solid #b99054;
-}
-.goods img {
-  width: 54px;
-  border: 1px solid #b18649;
-}
-.goods strong {
-  margin-left: auto;
-  color: #ffd389;
-}
-.goods button:disabled {
-  opacity: 0.56;
-  filter: grayscale(0.5);
-  cursor: default;
-  transform: none;
-}
 .dialog.stats,
 .end article {
   width: min(880px, 92vw);
@@ -536,9 +505,6 @@ footer .cta svg {
   }
 }
 
-.goods img {
-  height: 54px;
-}
 .line img {
   aspect-ratio: 1;
   object-fit: cover;

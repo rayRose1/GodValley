@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { launch } from './browser.mjs'
-const dir = 'artifacts/mobile/performance/'
+const dir = 'artifacts/phase4/performance/'
 mkdirSync(dir, { recursive: true })
 const b = await launch()
 const p = await b.newPage({
@@ -10,6 +10,8 @@ const p = await b.newPage({
   hasTouch: true,
   deviceScaleFactor: 3,
 })
+// 回归期间隔离开发服热更新，防止加速时钟触发整页重载。
+await p.routeWebSocket(/^ws:\/\/127\.0\.0\.1:5173\//, () => {})
 const cdp = await p.context().newCDPSession(p)
 const log = { chrome: b.version(), errors: [], renders: [], slowClock: [] }
 p.on('pageerror', (e) => log.errors.push(e.message))
@@ -91,6 +93,17 @@ try {
   await profile('battle')
   assert.deepEqual(log.errors, [])
   assert.ok(log.renders.at(-1).counts.field.drawImage > 0)
+  // 在同一局切回自动档，按 16ms 一帧模拟稳定时钟，确保能回升且不会超过初始上限。
+  await tap('settings')
+  await p.locator('#quality').selectOption('0')
+  await tap('close')
+  log.recovered = []
+  for (let n = 0; n < 2; n++) {
+    await p.clock.runFor(12600)
+    log.recovered.push(await size())
+  }
+  assert.deepEqual(log.recovered.at(-1), initial)
+  assert.deepEqual(log.errors, [])
   console.log(log)
   writeFileSync(dir + 'canvas.json', JSON.stringify(log, null, 2))
 } finally {

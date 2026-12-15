@@ -1,5 +1,5 @@
 import { HEROES, type World } from './sim'
-import { img, path } from './hud'
+import { skillIcon, path } from './hud'
 
 // 摇杆的刻度和八个方向标记用同一极坐标系，避免按不同 DPI 准备多套位图。
 function compass() {
@@ -20,7 +20,7 @@ export function pad(w: World) {
  <path fill="#c98032" d="M20 42L55 9l-4 10-28 25z"/><path fill="#fff" d="M13 9l2 4 4 1-4 1-2 5-1-5-5-1 5-1z"/></svg></button>
  <button id="creep" aria-label="优先清兵">兵</button>
  <button id="siege" aria-label="优先攻击建筑">塔</button>
- ${HEROES[role].skills.map((s, i) => `<button class="ability" data-skill="${i}" aria-label="${s.name}">${img(role * 4 + i)}<b></b></button>`).join('')}
+ ${HEROES[role].skills.map((s, i) => `<button class="ability" data-skill="${i}" aria-label="${s.name}">${skillIcon(role, i)}<b></b></button>`).join('')}
  <div id="cancel">${path('close')}<span>取消</span></div>
  </div>`
 }

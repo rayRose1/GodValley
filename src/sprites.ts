@@ -3,7 +3,17 @@ const atlas: Record<string, HTMLImageElement> = {}
 export const art = (name: string | number) => '/art/' + name + '.webp'
 export async function loadArt(slice = false, progress?: (percent: number) => void) {
   const names = ['terrain', 'yan', ...Array.from({ length: 9 }, (_, i) => 'p' + i)]
-  if (!slice) names.push('li', 'yu', 'creeps', 'red', ...Array.from({ length: 16 }, (_, i) => String(i)))
+  if (!slice)
+    names.push(
+      'li',
+      'yu',
+      'wu',
+      'yue',
+      'xi',
+      'creeps',
+      'red',
+      ...Array.from({ length: 25 }, (_, i) => String(i)),
+    )
   let finished = 0
   await Promise.all(
     names.map(async (key) => {
@@ -57,8 +67,16 @@ export function drawActor(c: Pen, u: Unit, t: number) {
   const frame = hero
     ? pose(u)
     : (rows[u.kind] ?? 0) + (death ? 3 : swing ? 2 : run ? Math.floor(u.animTime * 9) % 2 : 0)
-  const size = hero ? 2.32 : u.kind === 'golem' ? 2.42 : u.kind === 'wolf' ? 1.95 : 1.32
-  const im = texture(hero ? ['yan', 'li', 'yu'][u.role] : u.team === 1 ? 'red' : 'creeps')
+  const size = hero
+    ? u.role === 3
+      ? 2.65
+      : 2.32
+    : u.kind === 'golem'
+      ? 2.42
+      : u.kind === 'wolf'
+        ? 1.95
+        : 1.32
+  const im = texture(hero ? ['yan', 'li', 'yu', 'wu', 'yue', 'xi'][u.role] : u.team === 1 ? 'red' : 'creeps')
   c.save()
   if (death) c.globalAlpha = Math.max(0, 1 - u.animTime * 0.78)
   else if (u.hidden) c.globalAlpha = 0.61
@@ -66,6 +84,15 @@ export function drawActor(c: Pen, u: Unit, t: number) {
   const thrust = swing ? 0.24 * Math.sin(Math.min(1, u.animTime / 0.35) * Math.PI) : 0
   c.translate(Math.cos(u.angle) * thrust, Math.sin(u.angle) * thrust - bob)
   c.scale(Math.cos(u.angle) < 0 ? -1 : 1, death ? 1 : 1 + 0.014 * Math.sin(t * 4 + u.id))
+  if (u.shield > 0) {
+    c.beginPath()
+    c.ellipse(0, -1, 1.22, 1.42, 0, 0, 2 * Math.PI)
+    c.fillStyle = '#66ffde33'
+    c.fill()
+    c.lineWidth = 0.05
+    c.strokeStyle = '#a9ffea'
+    c.stroke()
+  }
   if (u.hit > 0.08) c.filter = 'brightness(1.85)'
   c.drawImage(im, (frame % 4) * 256, Math.floor(frame / 4) * 256, 256, 256, -size / 2, -size, size, size)
   c.restore()

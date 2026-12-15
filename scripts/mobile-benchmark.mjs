@@ -1,6 +1,6 @@
 import { launch } from './browser.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
-const dir = 'artifacts/mobile/' + (process.argv[2] || 'performance') + '/'
+const dir = 'artifacts/phase4/' + (process.argv[2] || 'performance') + '/'
 mkdirSync(dir, { recursive: true })
 const b = await launch(),
   p = await b.newPage({ viewport: { width: 1440, height: 900 } })

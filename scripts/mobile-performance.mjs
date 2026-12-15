@@ -2,7 +2,7 @@ import { launch } from './browser.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { cpus, arch, release } from 'node:os'
 import assert from 'node:assert/strict'
-const dir = 'artifacts/mobile/performance/'
+const dir = 'artifacts/phase4/performance/'
 mkdirSync(dir, { recursive: true })
 const url = 'http://' + (process.env.ARENA_HOST || '127.0.0.1') + ':' + (process.env.ARENA_PORT || 8090) + '/'
 const browser = await launch()

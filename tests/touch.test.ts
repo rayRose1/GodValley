@@ -213,3 +213,48 @@ it('阵亡立即放弃瞄准和持续输入，复活后老触点不能施法', (
   expect(p.cd[1]).toBe(0)
   expect(w.zones.filter((z) => z.owner === p)).toHaveLength(0)
 })
+
+it('锁定英雄优先于近处残血敌人，手动拖动仍以落点为准', () => {
+  const { input, p, w, finger } = controls(1)
+  const close = w.heroes[3],
+    locked = w.heroes[4]
+  Object.assign(close, { x: p.x + 1, y: p.y, hp: 1 })
+  Object.assign(locked, { x: p.x + 6, y: p.y + 1 })
+  w.action({ type: 'lock', id: locked.id })
+  const e = finger(2, 630, 290, 'skill1')
+  input.down(e)
+  expect(dist(w.aim, locked)).toBeLessThan(1e-6)
+  input.move(finger(2, 550, 290))
+  expect(w.aim.x).toBeLessThan(p.x)
+  input.cancel(e)
+  input.down(e)
+  input.up(e)
+  expect(dist(w.zones[0], locked)).toBeLessThan(1e-6)
+})
+
+it('轻点技能衔接保留最初落点，同时允许目标进入草丛后解锁', () => {
+  const { input, p, w, finger } = controls(1)
+  const foe = w.heroes[3]
+  Object.assign(foe, { x: p.x + 4, y: p.y })
+  w.action({ type: 'lock', id: foe.id })
+  const first = finger(1, 630, 290, 'skill0')
+  input.down(first)
+  input.up(first)
+  w.step(0.1)
+  const second = finger(2, 630, 290, 'skill1')
+  input.down(second)
+  const { x, y } = w.aim
+  input.up(second)
+  expect(p.cd[1]).toBe(0)
+  foe.hidden = true
+  expect(w.focusTarget()).toBeUndefined()
+  input.aim()
+  w.step(0.25)
+  expect(p.cd[1]).toBeGreaterThan(0)
+  expect(
+    dist(
+      w.zones.find((z) => z.owner === p)!,
+      { x, y },
+    ),
+  ).toBeLessThan(1e-6)
+})

@@ -1,0 +1,109 @@
+{
+  "version": "158.0.8127.109",
+  "errors": [],
+  "samples": [
+    {
+      "label": "mobile",
+      "stage": "reserve",
+      "time": 0,
+      "locked": 0,
+      "items": [
+        3
+      ],
+      "gold": 40,
+      "difficulty": 3,
+      "fit": []
+    },
+    {
+      "label": "mobile",
+      "stage": "quick",
+      "time": 110,
+      "locked": 0,
+      "items": [
+        3
+      ],
+      "gold": 590,
+      "difficulty": 3,
+      "fit": []
+    },
+    {
+      "label": "mobile",
+      "stage": "upgrade",
+      "time": 110,
+      "locked": 0,
+      "items": [
+        15
+      ],
+      "gold": 10,
+      "difficulty": 3,
+      "fit": []
+    },
+    {
+      "label": "mobile",
+      "stage": "lock",
+      "time": 7.5,
+      "locked": 9,
+      "items": [],
+      "gold": 435,
+      "difficulty": 1,
+      "fit": []
+    },
+    {
+      "label": "pc",
+      "stage": "reserve",
+      "time": 0,
+      "locked": 0,
+      "items": [
+        3
+      ],
+      "gold": 40,
+      "difficulty": 3,
+      "fit": []
+    },
+    {
+      "label": "pc",
+      "stage": "quick",
+      "time": 110,
+      "locked": 0,
+      "items": [
+        3
+      ],
+      "gold": 590,
+      "difficulty": 3,
+      "fit": []
+    },
+    {
+      "label": "pc",
+      "stage": "upgrade",
+      "time": 110,
+      "locked": 0,
+      "items": [
+        15
+      ],
+      "gold": 10,
+      "difficulty": 3,
+      "fit": []
+    },
+    {
+      "label": "pc",
+      "stage": "lock",
+      "time": 7.5,
+      "locked": 9,
+      "items": [],
+      "gold": 435,
+      "difficulty": 1,
+      "fit": []
+    },
+    {
+      "label": "pc",
+      "stage": "chain",
+      "time": 8.7,
+      "locked": 9,
+      "items": [],
+      "gold": 440,
+      "difficulty": 1,
+      "fit": []
+    }
+  ],
+  "passed": true
+}

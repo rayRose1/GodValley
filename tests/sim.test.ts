@@ -183,13 +183,13 @@ describe('生命与成长', () => {
     w.step(3)
     expect(p.hp).toBe(p.maxHp)
   })
-  it('六件装备各自生效，拒绝缺钱、重复与越界购买', () => {
+  it('六件基础装备各自生效，拒绝缺钱、重复与越界购买', () => {
     const { w, p } = duel()
     w.action({ type: 'buy', index: 0 })
     expect(p.items).toHaveLength(0)
     p.reward(4000, 0)
     const stats = () => [p.atk, p.def, p.maxHp, p.speed, p.rate, p.power]
-    for (const [i, item] of ITEMS.entries()) {
+    for (const [i, item] of ITEMS.slice(0, 6).entries()) {
       const old = stats(),
         gold = p.gold
       w.action({ type: 'buy', index: i })

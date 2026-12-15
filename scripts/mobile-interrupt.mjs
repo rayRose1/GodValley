@@ -1,7 +1,7 @@
 import { launch } from './browser.mjs'
 import assert from 'node:assert/strict'
 import { writeFileSync, mkdirSync } from 'node:fs'
-const folder = 'artifacts/mobile/layout/'
+const folder = 'artifacts/phase4/layout/'
 mkdirSync(folder, { recursive: true })
 const b = await launch()
 const p = await b.newPage({

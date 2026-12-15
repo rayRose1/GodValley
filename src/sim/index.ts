@@ -1,10 +1,13 @@
-import type { Action, AttackPriority, Kind, Role, Team, Vec } from './types'
+import type { Action, AttackPriority, Difficulty, Kind, Role, Team, Vec } from './types'
 import { selectTarget } from '../target'
-import { Combat, canSee, inReach } from './combat'
+import { Combat, canBuffer, inputWindow, canSee, inReach } from './combat'
 import { Actor } from './unit'
 import { BUSHES, FOUNTAINS } from './config'
 import { angle, constrain, dist, point } from './navigation'
 import { decide } from './ai'
+import { initObjective, announceBoss } from './objective'
+import { practice, spar } from './training'
+import { type Lineup, defaultTeam, validTeam } from './lineup'
 export * from './config'
 export * from './types'
 export { reduced } from './combat'
@@ -13,6 +16,10 @@ export { reduced } from './combat'
 const remaining = (seconds: number, dt: number) => (seconds <= dt + 1e-9 ? 0 : seconds - dt)
 export class World extends Combat {
   aim: Vec = { x: 50, y: 16 }
+  freeSkills = false
+  sparring = false
+  lockedTarget = 0
+  private queued?: { index: number; aim: Vec; until: number }
   private seq = 0
   private move: Vec = { x: 0, y: 0 }
   private attacking = false
@@ -31,8 +38,12 @@ export class World extends Combat {
   constructor(
     role: Role = 0,
     readonly slice = false,
+    difficulty: Difficulty = 1,
+    teamRoles: Lineup = defaultTeam(role),
+    training = false,
   ) {
     super()
+    this.difficulty = difficulty
     if (slice) {
       this.player = this.spawn('hero', 0, 53, 16, 0)
       this.spawn('hero', 1, 58, 16, 0)
@@ -40,10 +51,20 @@ export class World extends Combat {
       this.aim = { x: 58, y: 16 }
       return
     }
+    if (training) {
+      this.training = true
+      this.player = this.spawn('hero', 0, 47, 16, role)
+      this.spawn('hero', 1, 49, 16, 0)
+      this.spawn('hero', 0, 46, 18.5, role === 2 ? 1 : 2)
+      this.aim = { x: 49, y: 16 }
+      practice(this, 'reset')
+      return
+    }
+    if (!validTeam(role, teamRoles)) throw new RangeError('阵容必须含本人与两名不同的队友')
     for (const team of [0, 1] as const) {
       const x = (position: number) => (team === 0 ? position : 100 - position)
-      for (const r of [0, 1, 2] as const) {
-        const unit = this.spawn('hero', team, x(3), 16 + (r - 1) * 1.65, r)
+      for (const [slot, r] of teamRoles.entries()) {
+        const unit = this.spawn('hero', team, x(3), 16 + (slot - 1) * 1.65, r)
         if (team === 0 && r === role) this.player = unit
       }
       this.spawn('tower', team, x(36), 16)
@@ -52,6 +73,7 @@ export class World extends Combat {
       this.spawn('golem', 2, x(33), team === 0 ? 8 : 24)
       this.spawn('wolf', 2, x(42), team === 0 ? 23 : 9)
     }
+    initObjective(this, this.spawn('golem', 2, 50, 7.6))
   }
   private wave() {
     for (const team of [0, 1] as const) {
@@ -72,12 +94,26 @@ export class World extends Combat {
     }
     this.nextWave += this.time < 270 ? 18 : 14
   }
+  // 头像显示与锁定共用可见性半径。死亡、离开战场或进入草丛后不再追踪。
+  lockable(v: Actor) {
+    const p = this.player
+    return p.alive && v.kind === 'hero' && canSee(p, v) && dist(p, v) <= 12
+  }
+  focusTarget() {
+    if (!this.lockedTarget) return
+    const v = this.heroes.find((h) => h.id === this.lockedTarget)
+    if (v && this.lockable(v)) return v
+    this.lockedTarget = 0
+  }
   action(cmd: Action) {
     if (this.winner !== null) return
     if ((cmd.type === 'move' || cmd.type === 'aim') && (!Number.isFinite(cmd.x) || !Number.isFinite(cmd.y)))
       return
     const p = this.player
     switch (cmd.type) {
+      case 'train':
+        practice(this, cmd.command)
+        break
       case 'aim':
         this.aim = { x: cmd.x, y: cmd.y }
         break
@@ -95,8 +131,19 @@ export class World extends Combat {
           if (v) this.attack(p, v)
         }
         break
+      case 'lock':
+        this.lockedTarget = cmd.id
+        this.focusTarget()
+        break
+      case 'clearBuffer':
+        this.queued = undefined
+        break
       case 'cast':
-        if (Number.isInteger(cmd.index)) this.cast(p, cmd.index, this.aim)
+        if (!Number.isInteger(cmd.index) || !canBuffer(p, cmd.index)) return
+        // 最后一次有效释放覆盖前一次，快照保存松开时的世界落点，不跟随下一帧光标。
+        this.queued = this.cast(p, cmd.index, this.aim)
+          ? undefined
+          : { index: cmd.index, aim: { ...this.aim }, until: this.time + inputWindow }
         break
       case 'recall':
         if (!p.alive || p.recall || p.dash) return
@@ -108,10 +155,14 @@ export class World extends Combat {
         this.emit(p, 'recall', 1, 4)
         break
       case 'stop':
+        this.queued = undefined
         this.attacking = false
         this.priority = undefined
         this.move = { x: 0, y: 0 }
         p.recall = 0
+        break
+      case 'sell':
+        if (Number.isInteger(cmd.index) && p.sell(cmd.index)) this.emit(p, 'buy', 0, cmd.index)
         break
       case 'buy':
         if (Number.isInteger(cmd.index) && p.buy(cmd.index)) this.emit(p, 'buy', 0, cmd.index)
@@ -123,6 +174,11 @@ export class World extends Combat {
     u.direction = x || y ? Math.atan2(y, x) : null
     if (!u.lock) u.angle = u.direction ?? angle(u, this.aim)
     // 普攻选敌和技能预瞄互相独立。仅显式要求辅助瞄准时替换光标选敌。
+    const locked = this.focusTarget()
+    if (locked && (!this.priority || this.priority === 'auto') && inReach(u, locked)) {
+      u.target = locked.id
+      return
+    }
     if (this.priority) {
       u.target = selectTarget(u, this.units, this.priority)?.id ?? 0
       return
@@ -171,7 +227,8 @@ export class World extends Combat {
   private update(u: Actor, dt: number) {
     u.animTime += dt
     if (u.kind === 'hero') {
-      for (let i = 0; i < 3; i++) u.cd[i] = remaining(u.cd[i]!, dt)
+      for (let i = 0; i < 3; i++)
+        u.cd[i] = this.training && this.freeSkills && u === this.player ? 0 : remaining(u.cd[i]!, dt)
     }
     if (!u.alive) {
       if (u.respawn > 0 && (u.respawn = remaining(u.respawn, dt)) === 0) {
@@ -182,6 +239,7 @@ export class World extends Combat {
         u.animate('idle')
         Object.assign(u, u.home)
         this.emit(u, 'spawn', 1)
+        announceBoss(this, u)
       }
       return
     }
@@ -209,8 +267,16 @@ export class World extends Combat {
       u.windup = 0
       this.strike(u)
     }
-    if (u === this.player) this.control(u)
-    else if ((u.think -= dt) <= 0) decide(this, u, this.slice)
+    if (u === this.player) {
+      const cmd = this.queued
+      if (cmd && (this.time > cmd.until + 1e-9 || this.cast(u, cmd.index, cmd.aim))) this.queued = undefined
+      // 普攻伤害已发出时允许接跑动动画，实际攻击间隔仍由 attackCd 控制。
+      if (u.anim === 'attack' && !u.windup && (this.move.x || this.move.y)) u.lock = 0
+      this.control(u)
+    } else if ((u.think -= dt) <= 0) {
+      if (this.training) spar(this, u)
+      else decide(this, u, this.slice)
+    }
     if (!u.building) this.walk(u, dt)
     if (u.target && (u !== this.player || this.attacking)) {
       const v = this.units.find((b) => b.id === u.target)
@@ -250,7 +316,7 @@ export class World extends Combat {
     while (this.carry >= tick - 1e-10 && this.winner === null) {
       this.carry -= tick
       this.time = ++this.ticks / 60
-      if (!this.slice) {
+      if (!this.slice && !this.training) {
         if (this.time >= this.nextWave) this.wave()
         if (this.time >= this.nextGold) {
           for (const h of this.heroes) if (h.reward(5, 4)) this.emit(h, 'level', 1, h.level)
@@ -269,6 +335,11 @@ export class World extends Combat {
       }
       this.separate()
       this.advanceEffects(tick)
+      if (this.training) {
+        for (const h of this.heroes) if (!h.alive) h.respawn = Math.min(h.respawn, 1.5)
+      }
+      if (!this.player.alive) this.queued = undefined
+      if (this.lockedTarget) this.focusTarget()
       this.units = this.units.filter((u) => !u.soldier || u.alive || u.animTime < 1.25)
     }
   }

@@ -11,7 +11,7 @@ assert.ok(
   '请指定本机的 LAN_IP',
 )
 const url = 'http://' + host + ':' + (process.env.ARENA_PORT || 8090) + '/'
-const dir = 'artifacts/mobile/deploy/'
+const dir = 'artifacts/phase4/deploy/'
 mkdirSync(dir, { recursive: true })
 const report = { url, runs: [], errors: [] }
 const index = await fetch(url)
@@ -45,7 +45,7 @@ for (const engine of ['desktop', 'chrome', 'webkit']) {
   try {
     await p.goto(url + '?slice&pilot&speed=10')
     await tap('select')
-    await tap('pick2')
+    await tap('pick3')
     await tap('start')
     await p.waitForSelector('#field')
     assert.equal(await p.locator('#stick').isVisible(), mobile)
@@ -83,6 +83,7 @@ for (const engine of ['desktop', 'chrome', 'webkit']) {
       }
     })
     assert.ok(sample.assets > 0)
+    assert.ok((await p.locator('.hero strong').textContent()) === '孙悟空')
     await p.screenshot({ path: dir + 'lan-' + engine + '.jpg', scale: 'css', quality: 88 })
     report.runs.push({ engine, version: b.version(), ...sample })
   } finally {

@@ -1,0 +1,222 @@
+/* 一个图案代表一系，边色同时出现在商店、装备栏与结算页。 */
+.gear-1 {
+  filter: sepia(0.5) saturate(2.1);
+  outline: 2px solid #ff9763;
+  outline-offset: -2px;
+}
+.gear-2 {
+  filter: hue-rotate(92deg) saturate(1.3);
+  box-shadow: inset 0 0 0 1px #9ef;
+  border: 2px solid #97e6af;
+}
+.gear-3 {
+  filter: hue-rotate(-80deg) saturate(1.4);
+  border: 2px double #dbc3ff;
+}
+.dialog.shop {
+  --gap: clamp(4px, 1.45vh, 14px);
+  --row: clamp(44px, 15.3vh, 94px);
+  --control: clamp(44px, 11.8vh, 56px);
+  width: min(974px, 100%);
+  padding: clamp(10px, 3vh, 30px) clamp(12px, 2.3vw, 36px);
+}
+.dialog.shop > h2 {
+  font-size: clamp(17px, 4.9vh, 27px);
+  line-height: 1.28;
+  padding-bottom: var(--gap);
+  margin-bottom: var(--gap);
+}
+.dialog.shop > .small {
+  top: clamp(1px, calc(5vh - 15px), 20px);
+  right: 8px;
+}
+.shop-grid,
+.goods,
+.shop-grid nav,
+.catalog,
+.shop-grid aside,
+.slots,
+.detail {
+  display: grid;
+  gap: var(--gap);
+}
+.shop-grid {
+  grid-template-columns: minmax(0, 2.15fr) minmax(152px, 1fr);
+  font-size: clamp(12px, min(1.8vw, 3.8vh), 16px);
+}
+.shop-grid button {
+  font-size: inherit;
+  white-space: nowrap;
+}
+.shop-grid button:disabled {
+  cursor: default;
+  filter: none;
+  transform: none;
+}
+.catalog {
+  grid-template-rows: var(--control) auto var(--control);
+}
+.shop-grid nav {
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0;
+  background: #08142288;
+}
+.shop-grid nav button {
+  color: #adc7de;
+  border-bottom: 1px solid #52718a;
+}
+.shop-grid nav [aria-pressed='true'] {
+  color: #ffe29e;
+  background: linear-gradient(transparent, #dba25e3d);
+  border-bottom: 2px solid #edc57d;
+  font-weight: bold;
+}
+.goods {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: var(--row);
+}
+.stock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border: 1px solid #46617a;
+  background: #0b1d30aa;
+}
+.stock.selected {
+  background: linear-gradient(95deg, #385269, #273645);
+  border-color: #f3cc82;
+}
+.stock button:first-child,
+.detail div {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: clamp(4px, 1vw, 12px);
+  padding-left: clamp(4px, 1vw, 12px);
+}
+.stock img {
+  width: min(5.7vw, calc(var(--row) * 0.72));
+  aspect-ratio: 1;
+}
+.shop-grid b {
+  font: bold 1.14em var(--serif);
+  color: #fff3d1;
+}
+.shop-grid small {
+  display: block;
+  color: #b3cce2;
+  font-size: 0.9em;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+.stock small {
+  line-height: 1.15;
+}
+.stock em {
+  margin-left: 0.5em;
+  color: #8eecd8;
+  font-style: normal;
+  font-size: 0.8em;
+}
+.stock button:last-child {
+  color: #ffe19c;
+  border-left: 1px solid #ddbd7b4a;
+  background: linear-gradient(105deg, #94734a2b, #d8974838);
+  min-width: 4.3em;
+}
+.stock button:last-child:disabled {
+  color: #a1b6c9;
+  background: #28415344;
+  border-color: #5c778c66;
+}
+.slots {
+  grid-template-columns: repeat(6, minmax(0, var(--control)));
+  justify-content: space-evenly;
+}
+.slots button,
+.slots i {
+  background: #04101dbb;
+  border: 1px solid #66819780;
+}
+.slots img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.shop-grid aside {
+  grid-template-rows: 1fr var(--control) var(--control);
+}
+.detail {
+  text-align: center;
+  align-content: center;
+  grid-template-rows: auto auto var(--control);
+  background: radial-gradient(ellipse at 20% 0, #537ca534, transparent 75%), #11263c;
+  border: 1px solid #455c73;
+  padding: var(--gap);
+}
+.detail div {
+  padding-left: 0;
+  justify-content: center;
+}
+.detail img {
+  width: min(7vw, calc(var(--row) * 0.94));
+  aspect-ratio: 1;
+}
+.detail > small {
+  margin: 0;
+  color: #e1eef6;
+}
+.detail button {
+  background: #1a344e;
+  border: 1px solid #c2a069;
+}
+.shop-grid [data-a='outfit'] {
+  border: 1px solid #f8dfae;
+  color: #382309;
+  font-weight: 700;
+  background: linear-gradient(#ffe8b7, #e4b064);
+}
+.shop-grid [data-a='outfit']:disabled {
+  color: #d4c6ac;
+  background: #66553c55;
+  border-color: #a78d60;
+}
+@media (max-width: 700px) {
+  .shop-grid b {
+    font-size: 1.05em;
+  }
+  .stock small {
+    font-size: 10px;
+    line-height: 1.14;
+  }
+  .stock button:last-child {
+    min-width: 44px;
+    font-size: 11px;
+  }
+  .stock em {
+    margin-left: 3px;
+    font-size: 9px;
+  }
+  .stock img {
+    width: 32px;
+  }
+  .shop-grid {
+    --gap: 4px;
+  }
+}
+@media (max-width: 520px) {
+  .shop-grid {
+    grid-template-columns: 1fr;
+    --row: 58px;
+    --control: 40px;
+  }
+  .detail img {
+    width: 48px;
+  }
+  .stock img {
+    width: 24px;
+  }
+  .stock em {
+    display: none;
+  }
+}

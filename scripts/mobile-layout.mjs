@@ -1,7 +1,7 @@
 import { launch, webkit } from './browser.mjs'
 import assert from 'node:assert/strict'
 import { mkdirSync, writeFileSync } from 'node:fs'
-const dir = 'artifacts/mobile/layout/'
+const dir = 'artifacts/phase4/layout/'
 mkdirSync(dir, { recursive: true })
 const url = 'http://127.0.0.1:5173/'
 const landscape = [
@@ -27,6 +27,7 @@ for (const engine of process.argv.length > 2 ? process.argv.slice(2) : ['chrome'
     hasTouch: true,
     deviceScaleFactor: 2,
   })
+  if (engine === 'chrome') await p.routeWebSocket(/^ws:\/\/127\.0\.0\.1:5173\//, () => {})
   p.setDefaultTimeout(6500)
   const log = { version: b.version(), errors: [], checks: [], restarts: [] }
   p.on('pageerror', (e) => log.errors.push(e.message))
@@ -122,7 +123,10 @@ for (const engine of process.argv.length > 2 ? process.argv.slice(2) : ['chrome'
       if (save) await shot('home-' + width)
       await tap('select')
       await tap('pick1')
-      await check('choice', '.enter button,.portraits button,.choice h2,.skill,.props,.back button')
+      await check(
+        'choice',
+        '.enter button,#difficulty,.portraits button,.choice h2,.skill,.props,.back button',
+      )
       if (save) await shot('pick-' + width)
       await tap('start')
       await p.waitForSelector('#stick')
@@ -145,7 +149,7 @@ for (const engine of process.argv.length > 2 ? process.argv.slice(2) : ['chrome'
       assert.equal((await state()).touch, true)
       if (save) await shot('hud-' + width)
       await tap('shop')
-      await check('shop', '.goods button,.dialog h2,.dialog .small')
+      await check('shop', '.shop-grid button,.dialog h2,.dialog .small')
       await tap('buy3')
       assert.deepEqual((await state()).player.items, [3])
       if (save) await shot('shop-' + width)

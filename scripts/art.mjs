@@ -114,3 +114,6 @@ await write(
   }),
   'red',
 )
+
+// 同时重建第四期英雄立绘、头像、技能和姿态图集。
+await import('./art4.mjs')

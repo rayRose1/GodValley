@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { launch } from './browser.mjs'
 
-const root = 'artifacts/mobile/gestures/'
+const root = 'artifacts/phase4/gestures/'
 mkdirSync(root, { recursive: true })
 const url = 'http://127.0.0.1:5173/'
 const mobile = { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 }

@@ -1,0 +1,1330 @@
+[
+  {
+    "difficulty": 0,
+    "role": "苍炎",
+    "mode": "pilot",
+    "seconds": 410.62,
+    "score": [
+      26,
+      10
+    ],
+    "winner": 0,
+    "inTarget": true,
+    "destroyed": [
+      64,
+      78,
+      92
+    ],
+    "sequential": true,
+    "focusSamples": 567,
+    "enemyStateSamples": {
+      "advance": 2608,
+      "fight": 2110,
+      "kite": 135,
+      "retreat": 2290,
+      "dead": 3619,
+      "clear": 1113,
+      "cover": 300,
+      "siege": 146
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5
+      ],
+      [
+        21,
+        11,
+        2,
+        1,
+        0,
+        4
+      ],
+      [
+        3,
+        22,
+        0,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 0,
+    "role": "星璃",
+    "mode": "pilot",
+    "seconds": 468.28,
+    "score": [
+      15,
+      24
+    ],
+    "winner": 0,
+    "inTarget": true,
+    "destroyed": [
+      64,
+      78,
+      92
+    ],
+    "sequential": true,
+    "focusSamples": 684,
+    "enemyStateSamples": {
+      "advance": 2957,
+      "fight": 2544,
+      "kite": 388,
+      "retreat": 2994,
+      "clear": 1452,
+      "dead": 2571,
+      "cover": 855,
+      "siege": 288
+    },
+    "enemyItems": [
+      [
+        15,
+        6,
+        14,
+        1,
+        5,
+        4
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        12,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        14,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 0,
+    "role": "风羽",
+    "mode": "pilot",
+    "seconds": 483.57,
+    "score": [
+      16,
+      27
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 732,
+    "enemyStateSamples": {
+      "advance": 3181,
+      "fight": 2832,
+      "kite": 328,
+      "retreat": 3703,
+      "dead": 2115,
+      "clear": 1635,
+      "cover": 438,
+      "siege": 276
+    },
+    "enemyItems": [
+      [
+        15,
+        6,
+        14,
+        1,
+        5,
+        4
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        12,
+        16
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        14,
+        23
+      ]
+    ]
+  },
+  {
+    "difficulty": 0,
+    "role": "苍炎",
+    "mode": "idle",
+    "seconds": 378.8,
+    "score": [
+      6,
+      18
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 350,
+    "enemyStateSamples": {
+      "advance": 3109,
+      "fight": 1362,
+      "cover": 909,
+      "retreat": 3261,
+      "clear": 989,
+      "siege": 672,
+      "dead": 1060,
+      "kite": 2
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5,
+        4
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        12,
+        4
+      ],
+      [
+        21,
+        22,
+        0,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 0,
+    "role": "星璃",
+    "mode": "idle",
+    "seconds": 338.52,
+    "score": [
+      1,
+      13
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 613,
+    "enemyStateSamples": {
+      "advance": 2464,
+      "fight": 1773,
+      "kite": 258,
+      "clear": 829,
+      "cover": 931,
+      "retreat": 2926,
+      "dead": 90,
+      "siege": 887
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5
+      ],
+      [
+        21,
+        11,
+        8,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        0,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 0,
+    "role": "风羽",
+    "mode": "idle",
+    "seconds": 308.07,
+    "score": [
+      1,
+      17
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 552,
+    "enemyStateSamples": {
+      "advance": 2140,
+      "fight": 1484,
+      "kite": 288,
+      "retreat": 2430,
+      "clear": 869,
+      "siege": 989,
+      "cover": 843,
+      "dead": 200
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5
+      ],
+      [
+        21,
+        11,
+        2,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 1,
+    "role": "苍炎",
+    "mode": "pilot",
+    "seconds": 337.12,
+    "score": [
+      12,
+      22
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 406,
+    "enemyStateSamples": {
+      "advance": 2274,
+      "fight": 1817,
+      "kite": 105,
+      "retreat": 2197,
+      "dead": 1649,
+      "clear": 805,
+      "cover": 664,
+      "siege": 571,
+      "farm": 34
+    },
+    "enemyItems": [
+      [
+        3,
+        13,
+        0,
+        2,
+        4
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 1,
+    "role": "星璃",
+    "mode": "pilot",
+    "seconds": 519.08,
+    "score": [
+      21,
+      21
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 740,
+    "enemyStateSamples": {
+      "advance": 3030,
+      "fight": 3016,
+      "kite": 490,
+      "retreat": 2886,
+      "dead": 3363,
+      "clear": 2045,
+      "siege": 443,
+      "cover": 296,
+      "farm": 4
+    },
+    "enemyItems": [
+      [
+        15,
+        12,
+        14,
+        13,
+        4,
+        5
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        12,
+        16
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 1,
+    "role": "风羽",
+    "mode": "pilot",
+    "seconds": 468.02,
+    "score": [
+      21,
+      22
+    ],
+    "winner": 0,
+    "inTarget": true,
+    "destroyed": [
+      64,
+      78,
+      92
+    ],
+    "sequential": true,
+    "focusSamples": 707,
+    "enemyStateSamples": {
+      "advance": 2728,
+      "fight": 2614,
+      "kite": 340,
+      "retreat": 2785,
+      "dead": 3200,
+      "clear": 1620,
+      "cover": 477,
+      "siege": 271,
+      "farm": 8
+    },
+    "enemyItems": [
+      [
+        15,
+        12,
+        2,
+        13,
+        4,
+        5
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        12,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        14,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 1,
+    "role": "苍炎",
+    "mode": "idle",
+    "seconds": 342.2,
+    "score": [
+      11,
+      15
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 320,
+    "enemyStateSamples": {
+      "advance": 2542,
+      "fight": 1357,
+      "cover": 959,
+      "clear": 718,
+      "retreat": 2218,
+      "siege": 823,
+      "dead": 1570,
+      "farm": 79
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1
+      ],
+      [
+        21,
+        11,
+        8,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 1,
+    "role": "星璃",
+    "mode": "idle",
+    "seconds": 310.22,
+    "score": [
+      5,
+      12
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 510,
+    "enemyStateSamples": {
+      "advance": 2006,
+      "fight": 1564,
+      "kite": 272,
+      "clear": 743,
+      "retreat": 2224,
+      "dead": 560,
+      "cover": 927,
+      "farm": 60,
+      "siege": 953
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1
+      ],
+      [
+        21,
+        11,
+        2,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        0,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 1,
+    "role": "风羽",
+    "mode": "idle",
+    "seconds": 329.62,
+    "score": [
+      5,
+      13
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 560,
+    "enemyStateSamples": {
+      "advance": 1989,
+      "fight": 1884,
+      "kite": 92,
+      "retreat": 2353,
+      "clear": 988,
+      "cover": 1038,
+      "siege": 718,
+      "dead": 829
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5,
+        4
+      ],
+      [
+        21,
+        11,
+        2,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        0,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 2,
+    "role": "苍炎",
+    "mode": "pilot",
+    "seconds": 367.58,
+    "score": [
+      6,
+      23
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 583,
+    "enemyStateSamples": {
+      "advance": 2129,
+      "fight": 2079,
+      "evade": 600,
+      "dead": 849,
+      "clear": 835,
+      "siege": 718,
+      "cover": 1516,
+      "retreat": 2134,
+      "kite": 115,
+      "farm": 53
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5,
+        4
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        12,
+        16
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        14,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 2,
+    "role": "星璃",
+    "mode": "pilot",
+    "seconds": 450.9,
+    "score": [
+      10,
+      24
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 769,
+    "enemyStateSamples": {
+      "advance": 2849,
+      "fight": 2623,
+      "evade": 692,
+      "dead": 1494,
+      "cover": 539,
+      "clear": 1676,
+      "retreat": 2959,
+      "siege": 429,
+      "kite": 266
+    },
+    "enemyItems": [
+      [
+        15,
+        0,
+        13,
+        2,
+        4,
+        5
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        12,
+        16
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        14,
+        23
+      ]
+    ]
+  },
+  {
+    "difficulty": 2,
+    "role": "风羽",
+    "mode": "pilot",
+    "seconds": 367.13,
+    "score": [
+      9,
+      23
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 657,
+    "enemyStateSamples": {
+      "advance": 2420,
+      "fight": 2273,
+      "evade": 448,
+      "dead": 1049,
+      "retreat": 2494,
+      "clear": 731,
+      "cover": 641,
+      "siege": 582,
+      "kite": 343,
+      "farm": 35
+    },
+    "enemyItems": [
+      [
+        15,
+        6,
+        2,
+        1,
+        5,
+        4
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 2,
+    "role": "苍炎",
+    "mode": "idle",
+    "seconds": 286.43,
+    "score": [
+      5,
+      18
+    ],
+    "winner": 1,
+    "inTarget": false,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 244,
+    "enemyStateSamples": {
+      "advance": 1914,
+      "fight": 1001,
+      "evade": 376,
+      "cover": 888,
+      "clear": 674,
+      "siege": 1416,
+      "retreat": 1685,
+      "dead": 640,
+      "kite": 1
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1
+      ],
+      [
+        21,
+        11,
+        8,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        0,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 2,
+    "role": "星璃",
+    "mode": "idle",
+    "seconds": 238.45,
+    "score": [
+      3,
+      18
+    ],
+    "winner": 1,
+    "inTarget": false,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 541,
+    "enemyStateSamples": {
+      "advance": 1240,
+      "fight": 1451,
+      "evade": 203,
+      "retreat": 1014,
+      "clear": 519,
+      "cover": 838,
+      "siege": 1273,
+      "kite": 181,
+      "farm": 56,
+      "dead": 380
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1
+      ],
+      [
+        3,
+        11,
+        2,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 2,
+    "role": "风羽",
+    "mode": "idle",
+    "seconds": 283.42,
+    "score": [
+      2,
+      22
+    ],
+    "winner": 1,
+    "inTarget": false,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 599,
+    "enemyStateSamples": {
+      "advance": 1577,
+      "fight": 1682,
+      "evade": 381,
+      "retreat": 1603,
+      "clear": 474,
+      "siege": 1250,
+      "kite": 210,
+      "cover": 1031,
+      "dead": 297
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5
+      ],
+      [
+        21,
+        11,
+        8,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 3,
+    "role": "苍炎",
+    "mode": "pilot",
+    "seconds": 381.3,
+    "score": [
+      7,
+      21
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 823,
+    "enemyStateSamples": {
+      "advance": 2596,
+      "fight": 2382,
+      "evade": 529,
+      "cover": 535,
+      "retreat": 2778,
+      "clear": 1084,
+      "siege": 557,
+      "kite": 119,
+      "dead": 849,
+      "farm": 10
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5,
+        4
+      ],
+      [
+        21,
+        17,
+        8,
+        13,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        14,
+        23
+      ]
+    ]
+  },
+  {
+    "difficulty": 3,
+    "role": "星璃",
+    "mode": "pilot",
+    "seconds": 309.33,
+    "score": [
+      6,
+      28
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 656,
+    "enemyStateSamples": {
+      "advance": 1891,
+      "fight": 1733,
+      "evade": 586,
+      "retreat": 1466,
+      "clear": 571,
+      "cover": 1150,
+      "siege": 766,
+      "kite": 190,
+      "dead": 909,
+      "farm": 20
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5,
+        4
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        12,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 3,
+    "role": "风羽",
+    "mode": "pilot",
+    "seconds": 361.67,
+    "score": [
+      7,
+      25
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 588,
+    "enemyStateSamples": {
+      "advance": 2388,
+      "fight": 2126,
+      "evade": 523,
+      "retreat": 2405,
+      "dead": 970,
+      "clear": 857,
+      "cover": 921,
+      "farm": 34,
+      "kite": 105,
+      "siege": 522
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        13,
+        2,
+        4
+      ],
+      [
+        21,
+        11,
+        8,
+        13,
+        12,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        7,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 3,
+    "role": "苍炎",
+    "mode": "idle",
+    "seconds": 300.78,
+    "score": [
+      2,
+      22
+    ],
+    "winner": 1,
+    "inTarget": true,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 331,
+    "enemyStateSamples": {
+      "advance": 1887,
+      "fight": 1213,
+      "evade": 309,
+      "cover": 1222,
+      "clear": 714,
+      "siege": 1346,
+      "retreat": 2073,
+      "dead": 260
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5,
+        4
+      ],
+      [
+        21,
+        11,
+        8,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        0,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 3,
+    "role": "星璃",
+    "mode": "idle",
+    "seconds": 245.87,
+    "score": [
+      1,
+      21
+    ],
+    "winner": 1,
+    "inTarget": false,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 540,
+    "enemyStateSamples": {
+      "advance": 1130,
+      "fight": 1581,
+      "evade": 203,
+      "clear": 590,
+      "cover": 1202,
+      "siege": 1356,
+      "retreat": 957,
+      "kite": 154,
+      "farm": 34,
+      "dead": 170
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5,
+        4
+      ],
+      [
+        21,
+        11,
+        8,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        0,
+        1,
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "difficulty": 3,
+    "role": "风羽",
+    "mode": "idle",
+    "seconds": 285.95,
+    "score": [
+      3,
+      20
+    ],
+    "winner": 1,
+    "inTarget": false,
+    "destroyed": [
+      36,
+      22,
+      8
+    ],
+    "sequential": true,
+    "focusSamples": 536,
+    "enemyStateSamples": {
+      "advance": 1357,
+      "fight": 1296,
+      "kite": 148,
+      "evade": 303,
+      "retreat": 1285,
+      "clear": 704,
+      "siege": 1367,
+      "cover": 1689,
+      "dead": 420,
+      "farm": 11
+    },
+    "enemyItems": [
+      [
+        3,
+        6,
+        2,
+        1,
+        5
+      ],
+      [
+        21,
+        11,
+        8,
+        1,
+        0,
+        4
+      ],
+      [
+        21,
+        22,
+        6,
+        1,
+        2,
+        5
+      ]
+    ]
+  }
+]

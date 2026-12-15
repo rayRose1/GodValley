@@ -2,11 +2,13 @@ import { launch } from './browser.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const browser = await launch(),
-  root = 'artifacts/mobile/pc/',
+  root = 'artifacts/phase4/pc/',
   url = 'http://127.0.0.1:5173/'
 for (const name of ['screenshots', 'playtest']) mkdirSync(root + name, { recursive: true })
 const log = { chrome: browser.version(), errors: [], views: [], controls: [], rounds: [], manual: [] }
 const page = await browser.newPage()
+// 回归期间隔离开发服热更新，防止加速时钟触发整页重载。
+await page.routeWebSocket(/^ws:\/\/127\.0\.0\.1:5173\//, () => {})
 page.setDefaultTimeout(9000)
 page.on('pageerror', (e) => log.errors.push(e.message))
 page.on('response', (r) => {
@@ -48,6 +50,7 @@ async function enter(r, pilot = false) {
     [1366, 768],
     [1440, 900],
     [1920, 1080],
+    [1366, 768],
   ][r]
   await page.setViewportSize({ width, height })
   await page.goto(url + (pilot ? '?pilot' : ''))
@@ -139,9 +142,9 @@ async function manual(r) {
   await wait(180)
   await shot('aim' + r)
   await k.up('q')
-  await wait(430)
+  await at((await state()).time + 0.44)
   await press('e')
-  await wait(500)
+  await at((await state()).time + 0.5)
   await press('r')
   await wait(r === 0 ? 540 : r === 1 ? 850 : 470)
   await shot('combat' + r)
@@ -154,6 +157,7 @@ async function manual(r) {
     ['sword', 'slash', 'dash', 'fire'],
     ['bolt', 'missile', 'ice', 'star'],
     ['bow', 'pierce', 'wind', 'rain'],
+    ['sword', 'sweep', 'cloud', 'clones', 'cloneHit'],
   ][r])
     assert.ok(d.trace['self.' + type], type)
   assert.ok(
@@ -187,8 +191,8 @@ async function round(r) {
 }
 const key = process.argv[2] || 'all'
 try {
-  if (key !== 'rounds') for (const r of key === 'gold' ? [0] : [0, 1, 2]) await manual(r)
-  if (key !== 'manual' && key !== 'gold') for (const r of [0, 1, 2]) await round(r)
+  if (key !== 'rounds') for (const r of key === 'gold' ? [0] : [0, 1, 2, 3]) await manual(r)
+  if (key !== 'manual' && key !== 'gold') for (const r of [0, 1, 2, 3]) await round(r)
   assert.deepEqual(log.errors, [])
 } finally {
   console.log(log.errors)

@@ -1,7 +1,7 @@
 import { launch } from './browser.mjs'
 import assert from 'node:assert/strict'
 import { writeFileSync, mkdirSync } from 'node:fs'
-mkdirSync('artifacts/mobile/pages/', { recursive: true })
+mkdirSync('artifacts/phase4/pages/', { recursive: true })
 const browser = await launch()
 try {
   const report = { chrome: browser.version(), errors: [], steps: [], view: [568, 320] }
@@ -49,7 +49,7 @@ try {
   await p.route('**/terrain.webp', (r) => r.abort(), { times: 1 })
   await tap('start')
   await p.locator('#loading [role=alert]').waitFor()
-  await p.screenshot({ path: 'artifacts/mobile/pages/error.jpg', quality: 88, scale: 'css' })
+  await p.screenshot({ path: 'artifacts/phase4/pages/error.jpg', quality: 88, scale: 'css' })
   await tap('start')
   await p.locator('#field').waitFor()
   await tap('shop')
@@ -64,7 +64,7 @@ try {
   await tap('back')
   await p.locator('.home').waitFor()
   assert.deepEqual(report.errors, [])
-  writeFileSync('artifacts/mobile/pages/menu-check.json', JSON.stringify(report, null, 2))
+  writeFileSync('artifacts/phase4/pages/menu-check.json', JSON.stringify(report, null, 2))
   console.log(report)
 } finally {
   await browser.close()

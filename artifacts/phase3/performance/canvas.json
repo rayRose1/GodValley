@@ -1,0 +1,126 @@
+{
+  "chrome": "158.0.8127.109",
+  "errors": [],
+  "renders": [
+    {
+      "stage": "start",
+      "time": 6.416666666666667,
+      "units": 24,
+      "frames": 65,
+      "counts": {
+        "field": {
+          "drawImage": 5158,
+          "fillRect": 5716,
+          "fill": 1083,
+          "stroke": 556,
+          "createRadialGradient": 937,
+          "strokeRect": 67,
+          "strokeText": 284,
+          "fillText": 434
+        },
+        "mini": {
+          "fillRect": 528,
+          "fill": 3404,
+          "stroke": 396,
+          "strokeRect": 66
+        }
+      }
+    },
+    {
+      "stage": "base",
+      "time": 7.366666666666666,
+      "units": 24,
+      "frames": 125,
+      "counts": {
+        "field": {
+          "drawImage": 4498,
+          "fillRect": 4194,
+          "fill": 960,
+          "stroke": 360,
+          "createRadialGradient": 718,
+          "strokeRect": 60,
+          "strokeText": 180,
+          "fillText": 240
+        },
+        "mini": {
+          "fillRect": 112,
+          "fill": 756,
+          "stroke": 84,
+          "strokeRect": 14
+        }
+      }
+    },
+    {
+      "stage": "contact",
+      "time": 14.866666666666667,
+      "units": 24,
+      "frames": 200,
+      "counts": {
+        "field": {
+          "drawImage": 10338,
+          "fillRect": 12206,
+          "fill": 7027,
+          "stroke": 930,
+          "createRadialGradient": 2848,
+          "strokeRect": 135,
+          "strokeText": 705,
+          "fillText": 936
+        },
+        "mini": {
+          "fillRect": 712,
+          "fill": 4740,
+          "stroke": 468,
+          "strokeRect": 89
+        }
+      }
+    },
+    {
+      "stage": "battle",
+      "time": 15.816666666666666,
+      "units": 24,
+      "frames": 260,
+      "counts": {
+        "field": {
+          "drawImage": 4899,
+          "fillRect": 9589,
+          "createRadialGradient": 2819,
+          "fill": 15187,
+          "strokeRect": 60,
+          "stroke": 732,
+          "strokeText": 998,
+          "fillText": 1217
+        },
+        "mini": {
+          "fillRect": 112,
+          "fill": 733,
+          "stroke": 70,
+          "strokeRect": 14
+        }
+      }
+    }
+  ],
+  "slowClock": [
+    [
+      1620,
+      749
+    ],
+    [
+      1266,
+      585
+    ],
+    [
+      861,
+      398
+    ]
+  ],
+  "recovered": [
+    [
+      1266,
+      585
+    ],
+    [
+      1620,
+      749
+    ]
+  ]
+}

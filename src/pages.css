@@ -240,8 +240,7 @@
   .skill small {
     font-size: 12px;
   }
-  .skill p,
-  .goods p {
+  .skill p {
     line-height: 1.32;
     font-size: 1em;
     margin-top: 0.18em;
@@ -299,37 +298,8 @@
     font-size: 16px;
     white-space: nowrap;
   }
-  .dialog.shop,
   .dialog.stats {
     width: min(100%, 800px);
-  }
-  .goods {
-    gap: clamp(6px, 2vh, 12px);
-  }
-  .goods button {
-    padding: clamp(5px, 2vh, 10px) 10px;
-    gap: 8px;
-    font-size: 15px;
-  }
-  .goods button:disabled {
-    opacity: 0.7;
-  }
-  .goods img {
-    width: clamp(38px, 12vh, 52px);
-    height: auto;
-  }
-  .goods strong {
-    font-size: 14px;
-    white-space: nowrap;
-  }
-  .goods p {
-    white-space: nowrap;
-    font-size: 13px;
-  }
-  .goods + p {
-    font-size: 13px;
-    margin: 9px 0 0;
-    text-align: center;
   }
   .end {
     padding: var(--edges);
@@ -427,10 +397,6 @@
   .enter .cta svg {
     display: none;
   }
-  .goods button {
-    padding-inline: 6px;
-    gap: 6px;
-  }
   .controls dl {
     line-height: 1.4;
   }
@@ -464,9 +430,6 @@
   .line span {
     height: 8vh;
   }
-  .goods button {
-    padding-block: 5px;
-  }
   .end h2 {
     font-size: 23px;
   }
@@ -482,8 +445,7 @@
     padding-inline: 16px;
   }
   .controls,
-  .dialog > .settings,
-  .goods {
+  .dialog > .settings {
     grid-template-columns: 1fr;
     gap: 6px;
   }

@@ -1,15 +1,16 @@
-import { writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { World } from '../src/sim'
 import { pilot } from '../tests/pilot'
 const games = []
 for (const mode of ['idle', 'pilot'])
-  for (const role of [0, 1, 2] as const) {
+  for (const role of [0, 1, 2, 3, 4, 5] as const) {
     const w = new World(role)
     const targets = new Map(w.units.map((u) => [u.id, u.kind]))
-    const basic = ['sword', 'bolt', 'bow'][role]
+    const basic = ['sword', 'bolt', 'bow', 'sword', 'sword', 'bolt'][role]
     const playerAttacks: Record<string, number> = {}
     const timeline = []
     const counts: Record<string, number> = {}
+    const playerEvents: Record<string, number> = {}
     const states = new Set<string>()
     let maxPopulation = 0
     for (let turn = 0; turn < 9000 && w.winner === null; turn++) {
@@ -18,6 +19,7 @@ for (const mode of ['idle', 'pilot'])
       maxPopulation = Math.max(maxPopulation, w.units.length)
       for (const h of w.heroes) if (h !== w.player) states.add(h.state)
       for (const e of w.events) {
+        if (e.id === w.player.id) playerEvents[e.type] = (playerEvents[e.type] || 0) + 1
         counts[e.type] = (counts[e.type] || 0) + 1
         if (e.type === basic && e.id === w.player.id) {
           const kind = targets.get(e.value) ?? 'minion'
@@ -37,6 +39,8 @@ for (const mode of ['idle', 'pilot'])
       deaths: h.deaths,
       assists: h.assists,
       earned: h.earned,
+      gold: h.gold,
+      upgrades: h.items.filter((i) => i >= 6).length,
       items: h.items,
       damage: Math.round(h.damage),
     }))
@@ -52,7 +56,17 @@ for (const mode of ['idle', 'pilot'])
       timeline.map((t) => [t.at, t.position]),
       playerAttacks,
     )
-    games.push({ ...summary, players, states: [...states], maxPopulation, counts, timeline, playerAttacks })
+    games.push({
+      ...summary,
+      players,
+      states: [...states],
+      maxPopulation,
+      counts,
+      playerEvents,
+      timeline,
+      playerAttacks,
+    })
   }
-writeFileSync('artifacts/playtest/sim.json', JSON.stringify(games, null, 2) + '\n')
+mkdirSync('artifacts/phase4', { recursive: true })
+writeFileSync('artifacts/phase4/sim.json', JSON.stringify(games, null, 2) + '\n')
 if (games.some((g) => g.winner === null)) process.exitCode = 1

@@ -1,13 +1,17 @@
-export type Role = 0 | 1 | 2 // 苍炎 星璃 风羽
+export type Difficulty = 0 | 1 | 2 | 3
+export type Role = 0 | 1 | 2 | 3 | 4 | 5 // 苍炎 星璃 风羽 孙悟空 玄岳 灵汐
 export type Team = 0 | 1 | 2 // 蓝 红 中立
 export type Kind = 'hero' | 'tower' | 'core' | 'melee' | 'ranged' | 'wolf' | 'golem'
 export type Vec = { x: number; y: number }
 export type Disc = Vec & { r: number }
 export type AttackPriority = 'auto' | 'creep' | 'siege'
 export type Action =
+  | { type: 'train'; command: 'refresh' | 'reset' | 'rival' | 'level' | 'gold' | 'free' }
   | ({ type: 'move' | 'aim' } & Vec)
   | { type: 'attack'; down: boolean; priority?: AttackPriority }
-  | { type: 'cast' | 'buy'; index: number }
+  | { type: 'cast' | 'buy' | 'sell'; index: number }
+  | { type: 'lock'; id: number }
+  | { type: 'clearBuffer' }
   | { type: 'stop' | 'recall' }
 export interface Unit extends Disc {
   id: number
@@ -42,6 +46,7 @@ export interface Unit extends Disc {
   anim: 'idle' | 'run' | 'attack' | 'skill1' | 'skill2' | 'skill3' | 'hit' | 'death' | 'recall'
   animTime: number // 动画已运行秒数
   hit: number // 受击剩余秒数 0..0.16
+  shield: number // 护盾剩余吸收量
   slow: number // 冰霜减速剩余秒数
   hidden: boolean // 对敌人隐形
   protected: boolean // 建筑无敌
@@ -82,6 +87,8 @@ export interface Skill {
 export interface Hero {
   name: string
   job: string
+  passive?: string
+  specialty?: string
   hp: number
   atk: number
   def: number

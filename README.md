@@ -1,10 +1,13 @@
 # 诸神峡谷 · Gods Arena
 
-PC 键鼠与手机横屏触控共享的单路 3V3 人机 MOBA。选苍炎、星璃或风羽，与两名 AI 队友对抗三名敌方英雄。跟随兵线从左向右推进，拆掉两座塔，再击碎水晶。运行时不需要账户、数据库或外部素材服务。
+PC 键鼠与手机横屏触控共享的单路 3V3 人机 MOBA。从孙悟空、玄岳、灵汐、苍炎、星璃和风羽中任选一人，与两名 AI 队友对抗三名敌方英雄。跟随兵线从左向右推进，拆掉两座塔，再击碎水晶。运行时不需要账户、数据库或外部素材服务。
 
-![大厅](artifacts/screenshots/home0.jpg)
-![星璃选将](artifacts/screenshots/pick1.jpg)
-![风羽参战](artifacts/screenshots/combat2.jpg)
+**第四期 · 齐天入阵**　默认选中孙悟空。点「训练场」试招，或通过「阵容」挑两名队友再开局。上方野区的玄曜在 1 分 10 秒苏醒，留意小地图的皇冠。详见[第四期玩法与验证](PHASE4.md)。
+
+ 选将右上角可切换简单、普通、困难和专家。战场点击敌方头像锁定，重复点击解除。技能收招前 0.2 秒可以提前输入下一招。商店提供 24 件装备，每位英雄有三套推荐。详见 [第三期说明与实测](PHASE3.md)。
+
+![孙悟空选将](artifacts/phase4/academy/pc-hero-3.jpg)
+![横屏练习身外化身](artifacts/phase4/academy/touch-r-3.jpg)
 
 ## 本地运行
 
@@ -19,7 +22,7 @@ npm run dev -- --host 127.0.0.1
 
 ## 手机试玩与局域网部署
 
-推荐使用 Docker Desktop 和 Node。电脑和手机连同一可信 Wi-Fi，在项目根目录执行以下命令。
+若已运行局域网预览服务，直接用手机访问该服务，保持电脑唤醒。要改用容器部署，先停止同端口预览服务。推荐使用 Docker Desktop 和 Node。电脑和手机连同一可信 Wi-Fi，在项目根目录执行以下命令。
 
 ```sh
 ipconfig getifaddr en0
@@ -48,7 +51,7 @@ ARENA_PORT=8090 docker compose -p gods-arena-mobile -f docker-compose.yml -f doc
 
 左下摇杆拖动移动，松手停步。右下大按钮点按普攻、按住连击，兵和塔分别优先清兵与攻击建筑。三个技能沿弧线排列，轻点自动瞄准，拖动指定方向或落点，松手释放。移入红色取消区再松手可放弃施法。没有目标时可拖动指定方向，位移按朝向或摇杆方向，自身技能原地施放。底部回城，左上金币开商店，右上查看战绩和设置。可切换固定或浮动摇杆、大小、瞄准灵敏度及自动、流畅、标准、精细画质。电脑可在设置切换触控模式，用鼠标试拖单个控件。
 
-![触控战场](artifacts/mobile/gestures/move-aim.jpg)
+![触控战场](artifacts/phase3/gestures/move-aim.jpg)
 
 ## Docker 本机部署（沿用一期默认端口）
 
@@ -70,9 +73,12 @@ docker compose ps
 |鼠标与左键|指向目标，单击普攻或按住持续攻击，攻击野怪时指向其附近|
 |Q E R 或 1 2 3|按住预览，松开施放，右键取消。也可点击技能图标后左键施法|
 |B 或 4|引导 4 秒回城，移动或受伤会中断|
+|F / 点击敌方头像|依次锁定附近可见敌人，循环到最后解除。点击当前头像也可解除|
 |P / Tab / Esc|购买装备 / 按住看战绩 / 设置或关闭面板|
 
-每件装备限购一次，最多 12 级。星璃的冰域能限制走位，风羽可边后撤边射击，苍炎可用冲锋接天火。草丛可隐藏行踪。详见 [策划和数值](GDD.md)。
+商店点装备图标查看详情，点价格购买，点已装备物品可出售。每系限一件，基础装升级时全额抵扣。右侧选择职业出装后点下方按钮买下一件。预购后，钱够时战场上会出现购买按钮，仍需手动确认。出售返还总价的 70%。
+
+英雄最多 12 级。星璃的冰域能限制走位，风羽可边后撤边射击，苍炎可用冲锋接天火。草丛可隐藏行踪。详见 [策划和数值](GDD.md)。
 
 ## 开发与验证
 
@@ -95,11 +101,11 @@ ARENA_HEADED=1 node scripts/production.mjs
 
 单人本机对战，刷新页面会丢失本局。图集以有限姿态、左右镜像和远向跑步帧表现方向，镜头为固定斜俯视。手机需要支持 Pointer Events、Canvas 2D 和 WebP。当前已验证桌面浏览器模拟，真实 Android Chrome 和 iOS Safari 待验。
 
-## 二期验证
+## 双端验证
 
 [移动设计](MOBILE_DESIGN.md) · [验收表](MOBILE_TASKS.md) · [实测报告](MOBILE_TEST_REPORT.md) · [截图及记录](artifacts/mobile)
 
-先完成工具安装，运行 `npm test`、`npm run build`，另开终端保持 5173 开发服。每条浏览器命令单独运行，性能采样时尽量避免其它负载。开发版还支持 `?speed=5` 加速固定步进，生产构建移除测试入口。
+第四期回归结果保存在 [artifacts/phase4](artifacts/phase4)，[第三期](artifacts/phase3)与二期记录继续保留。先完成工具安装，运行 `npm test`、`npm run build`，另开终端保持 5173 开发服。每条浏览器命令单独运行，性能采样时尽量避免其它负载。开发版还支持 `?speed=5` 加速固定步进，生产构建移除测试入口。
 
 ```sh
 node scripts/mobile-menu.mjs
@@ -107,6 +113,8 @@ node scripts/mobile-layout.mjs
 node scripts/mobile-interrupt.mjs
 node scripts/mobile-gestures.mjs
 node scripts/mobile-match.mjs
+node scripts/mobile-match.mjs --wu
+node scripts/phase4.mjs
 node scripts/mobile-profile.mjs
 node scripts/mobile-benchmark.mjs
 npm run e2e
@@ -123,6 +131,6 @@ ARENA_PORT=8090 ARENA_HEADED=1 node scripts/production.mjs
 分别用 Android Chrome 和 iPhone Safari 完成一遍，记录机型、系统、浏览器版本、画质和现象。
 
 1. 从手机打开脚本打印的地址，竖屏查看大厅、选将与设置。进局转横，收放地址栏、左右翻转，确认安全区、英雄、地图和全部按钮可见。
-2. 试固定和浮动摇杆，八向转动、出界和松手。左手持续移动，右手长按普攻、切换兵塔、拖动与取消技能。确认取消不进冷却，左手仍可走。三名英雄逐一测试。
+2. 试固定和浮动摇杆，八向转动、出界和松手。左手持续移动，右手长按普攻、切换兵塔、拖动与取消技能。确认取消不进冷却，左手仍可走。六名英雄逐一测试。
 3. 试商店、战绩、回城、音量和静音。瞄准时切应用、锁屏再返回，继续后检查无残留移动、攻击、误放或音乐叠加。
 4. 至少打一整局到结算，核对战绩，重新开局。切换画质，记录团战、发热后帧率与卡顿。可用 Android 远程调试或 Safari Web 检查器采样，实测结果与模拟记录分开保存。

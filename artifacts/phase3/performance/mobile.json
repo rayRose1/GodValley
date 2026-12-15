@@ -1,0 +1,98 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "version": "158.0.8127.109",
+  "cpu": "Apple M2",
+  "arch": "arm64",
+  "os": "27.2.0",
+  "runs": [
+    {
+      "dpr": 3,
+      "canvas": [
+        1620,
+        749
+      ],
+      "seconds": 3.9956999999997205,
+      "frames": 240,
+      "fps": 60.064569412122225,
+      "p95": 17.699999999720603,
+      "longTasksMs": [],
+      "score": "1\n00:10\n1",
+      "hp": "716 / 1060",
+      "quality": "0",
+      "loadMs": 868,
+      "lobbyBytes": 1231661,
+      "totalResourceBytes": 10034787,
+      "heapBytes": 4620928,
+      "TaskDurationMs": 630.533,
+      "ScriptDurationMs": 293.43299999999994,
+      "LayoutDurationMs": 9.117
+    },
+    {
+      "dpr": 3,
+      "canvas": [
+        861,
+        398
+      ],
+      "seconds": 3.995799999999814,
+      "frames": 240,
+      "fps": 60.063066219533304,
+      "p95": 17.600000000093132,
+      "longTasksMs": [],
+      "score": "1\n00:10\n1",
+      "hp": "716 / 1060",
+      "quality": "0.68",
+      "loadMs": 863,
+      "lobbyBytes": 1231661,
+      "totalResourceBytes": 10034787,
+      "heapBytes": 4375996,
+      "TaskDurationMs": 633.816,
+      "ScriptDurationMs": 283.25800000000004,
+      "LayoutDurationMs": 9.836999999999998
+    },
+    {
+      "dpr": 3,
+      "canvas": [
+        1266,
+        585
+      ],
+      "seconds": 3.995899999999907,
+      "frames": 240,
+      "fps": 60.06156310218113,
+      "p95": 17.600000000093132,
+      "longTasksMs": [],
+      "score": "1\n00:10\n1",
+      "hp": "716 / 1060",
+      "quality": "1",
+      "loadMs": 863,
+      "lobbyBytes": 1231661,
+      "totalResourceBytes": 10034787,
+      "heapBytes": 4673412,
+      "TaskDurationMs": 592.041,
+      "ScriptDurationMs": 278.897,
+      "LayoutDurationMs": 8.638
+    },
+    {
+      "dpr": 3,
+      "canvas": [
+        1620,
+        749
+      ],
+      "seconds": 3.995200000000186,
+      "frames": 240,
+      "fps": 60.07208650380176,
+      "p95": 17.200000000186265,
+      "longTasksMs": [],
+      "score": "1\n00:10\n1",
+      "hp": "716 / 1060",
+      "quality": "1.28",
+      "loadMs": 860,
+      "lobbyBytes": 1231661,
+      "totalResourceBytes": 10034787,
+      "heapBytes": 5560384,
+      "TaskDurationMs": 631.779,
+      "ScriptDurationMs": 299.737,
+      "LayoutDurationMs": 8.578999999999997
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,144 @@
+.choice .tools label {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border: 1px solid #d5b779aa;
+  background: linear-gradient(#102a40ea, #031426ed);
+  color: #cfdce6;
+  padding-left: 14px;
+  border-radius: 22px;
+  font: 600 14px var(--serif);
+}
+#difficulty {
+  border: 0;
+  color: #ffe094;
+  background: transparent;
+  height: 100%;
+  padding: 0 7px;
+  font: 700 16px var(--serif);
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .choice .tools label {
+    padding-left: 10px;
+    font-size: 12px;
+  }
+  #difficulty {
+    font-size: 14px;
+    padding: 0 4px;
+  }
+}
+#focusBar {
+  position: absolute;
+  top: calc(4vh + 48px);
+  right: 2vw;
+  display: flex;
+  gap: 8px;
+}
+#focusBar button {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #f28c70;
+  box-shadow:
+    0 0 0 2px #091527bd,
+    0 2px 9px #112b;
+  background: #111b28;
+}
+#focusBar img {
+  width: 100%;
+  border-radius: 50%;
+}
+#focusBar i {
+  position: absolute;
+  bottom: -2px;
+  left: 6%;
+  width: 88%;
+  height: 6px;
+  border: 1px solid #251716;
+  border-radius: 2px;
+  background: linear-gradient(to right, #ff6957 var(--life), #101a2a var(--life));
+}
+#focusBar [aria-pressed='true'] {
+  border-color: #fff4b3;
+  box-shadow:
+    0 0 0 3px #b67323,
+    0 0 12px 3px #ffbd52;
+}
+#focusBar [aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 6px);
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  border: 1px solid #fff1a1;
+  background: #f99127;
+}
+#quick:not([hidden]) {
+  position: absolute;
+  right: 2vw;
+  bottom: calc(3vh + 66px);
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 4px 12px 4px 5px;
+  text-align: left;
+  border: 1px solid #f6d491;
+  border-radius: 4px;
+  background: linear-gradient(110deg, #71502d, #041323ec);
+  box-shadow: 0 0 10px #f5ac4f66;
+  color: #ffe2a5;
+  font: 600 14px/1.35 sans-serif;
+}
+#quick img {
+  width: 36px;
+  height: 36px;
+}
+.touch #focusBar {
+  top: 52px;
+  right: 0;
+  gap: 6px;
+}
+.touch #focusBar button {
+  width: 44px;
+  height: 44px;
+}
+.touch #hud.aiming #focusBar {
+  visibility: hidden;
+}
+.touch #quick:not([hidden]) {
+  top: calc(var(--map) * 0.32 + 6px);
+  bottom: auto;
+  left: 112px;
+  right: auto;
+  height: 44px;
+  font-size: 12px;
+  padding: 3px 6px;
+  gap: 4px;
+}
+.touch #quick img {
+  width: 28px;
+  height: 28px;
+}
+@media (max-width: 680px) {
+  .touch #quick:not([hidden]) {
+    left: 110px;
+    font-size: 11px;
+  }
+  .touch #hud:has(#quick:not([hidden])) #notice {
+    top: 92px;
+  }
+}
+#hud #state.danger {
+  color: #ffe0b8;
+  background: #6e1819dd;
+  border-color: #fa965e;
+}
+.touch #hud #state {
+  max-width: 38%;
+  line-height: 1.38;
+  top: 58%;
+}

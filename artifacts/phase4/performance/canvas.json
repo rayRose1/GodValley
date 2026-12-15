@@ -1,0 +1,138 @@
+{
+  "chrome": "158.0.8127.109",
+  "errors": [],
+  "renders": [
+    {
+      "stage": "start",
+      "time": 6.416666666666667,
+      "units": 25,
+      "frames": 65,
+      "counts": {
+        "field": {
+          "drawImage": 5225,
+          "fillRect": 5783,
+          "fill": 1083,
+          "stroke": 1159,
+          "createRadialGradient": 1004,
+          "strokeRect": 67,
+          "strokeText": 284,
+          "fillText": 434
+        },
+        "mini": {
+          "fillRect": 528,
+          "fill": 2960,
+          "drawImage": 66,
+          "stroke": 268,
+          "strokeText": 66,
+          "fillText": 66,
+          "strokeRect": 66
+        }
+      }
+    },
+    {
+      "stage": "base",
+      "time": 7.366666666666666,
+      "units": 25,
+      "frames": 125,
+      "counts": {
+        "field": {
+          "drawImage": 4553,
+          "fillRect": 4239,
+          "fill": 960,
+          "stroke": 900,
+          "createRadialGradient": 773,
+          "strokeRect": 60,
+          "strokeText": 180,
+          "fillText": 240
+        },
+        "mini": {
+          "fillRect": 112,
+          "fill": 692,
+          "drawImage": 14,
+          "stroke": 95,
+          "strokeText": 14,
+          "fillText": 14,
+          "strokeRect": 14
+        }
+      }
+    },
+    {
+      "stage": "contact",
+      "time": 14.866666666666667,
+      "units": 25,
+      "frames": 200,
+      "counts": {
+        "field": {
+          "drawImage": 10436,
+          "fillRect": 11899,
+          "fill": 8863,
+          "stroke": 2144,
+          "createRadialGradient": 2951,
+          "strokeRect": 135,
+          "strokeText": 675,
+          "fillText": 878
+        },
+        "mini": {
+          "fillRect": 712,
+          "fill": 4384,
+          "drawImage": 89,
+          "stroke": 480,
+          "strokeText": 89,
+          "fillText": 89,
+          "strokeRect": 89
+        }
+      }
+    },
+    {
+      "stage": "battle",
+      "time": 15.816666666666666,
+      "units": 25,
+      "frames": 260,
+      "counts": {
+        "field": {
+          "drawImage": 4688,
+          "fillRect": 7342,
+          "createRadialGradient": 2507,
+          "fill": 12952,
+          "strokeRect": 60,
+          "stroke": 960,
+          "strokeText": 827,
+          "fillText": 947
+        },
+        "mini": {
+          "fillRect": 112,
+          "fill": 672,
+          "drawImage": 14,
+          "stroke": 42,
+          "strokeText": 14,
+          "fillText": 14,
+          "strokeRect": 14
+        }
+      }
+    }
+  ],
+  "slowClock": [
+    [
+      1620,
+      749
+    ],
+    [
+      1266,
+      585
+    ],
+    [
+      861,
+      398
+    ]
+  ],
+  "recovered": [
+    [
+      1266,
+      585
+    ],
+    [
+      1620,
+      749
+    ]
+  ]
+}

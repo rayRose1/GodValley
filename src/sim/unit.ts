@@ -1,4 +1,5 @@
-import { HEROES, ITEMS } from './config'
+import { HEROES } from './config'
+import { ITEMS, SLOTS, priceOf, resale } from './equipment'
 import type { Kind, Role, Team, Unit, Vec } from './types'
 
 export class Actor implements Unit {
@@ -31,6 +32,9 @@ export class Actor implements Unit {
   anim: Unit['anim'] = 'idle'
   animTime = 0
   hit = 0
+  shield = 0
+  shieldUntil = 0
+  echoUntil = 0
   slow = 0
   hidden = false
   protected = false
@@ -91,20 +95,48 @@ export class Actor implements Unit {
     this.anim = anim
     this.lock = lock
   }
-  buy(i: number) {
-    const item = ITEMS[i]
-    if (!item || this.kind !== 'hero' || this.items.includes(i) || this.gold < item.price) return false
-    this.items.push(i)
-    this.gold -= item.price
-    if (i === 0) this.atk += 38
-    if (i === 1) this.def += 45
-    if (i === 2) {
-      this.maxHp += 480
-      if (this.alive) this.hp += 480
+  // 重算装备贡献，避免升阶与反复买卖叠加，也保留升级成长。生命按比例换算，防止倒卖回血。
+  private equip() {
+    const hero = HEROES[this.role]
+    const level = this.level - 1
+    let maxHp = hero.hp + 98 * level
+    this.atk = hero.atk + 7 * level
+    this.def = hero.def + 4 * level
+    this.speed = hero.speed
+    let haste = 0,
+      power = 0
+    for (const id of this.items) {
+      const b = ITEMS[id].bonus
+      maxHp += b.hp ?? 0
+      this.atk += b.atk ?? 0
+      this.def += b.def ?? 0
+      this.speed += b.speed ?? 0
+      haste += b.rate ?? 0
+      power += b.power ?? 0
     }
-    if (i === 3) this.speed += 0.85
-    if (i === 4) this.rate *= 1.45
-    if (i === 5) this.power += 0.38
+    this.rate = hero.rate * (1 + haste / 100)
+    this.power = 1 + power / 100
+    if (maxHp !== this.maxHp) {
+      this.hp = (this.hp / this.maxHp) * maxHp
+      this.maxHp = maxHp
+    }
+  }
+  buy(i: number) {
+    const price = priceOf(i, this.items)
+    if (this.kind !== 'hero' || !Number.isFinite(price) || this.gold < price) return false
+    const slot = this.items.indexOf(i % SLOTS)
+    if (slot < 0) this.items.push(i)
+    else this.items[slot] = i
+    this.gold -= price
+    this.equip()
+    return true
+  }
+  sell(i: number) {
+    const slot = this.items.indexOf(i)
+    if (this.kind !== 'hero' || slot < 0) return false
+    this.items.splice(slot, 1)
+    this.gold += resale(i)
+    this.equip()
     return true
   }
   reward(gold: number, xp: number) {

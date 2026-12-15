@@ -1,6 +1,6 @@
 import { Y } from './camera'
 import { HEROES, type Action, type Vec, type World } from './sim'
-import { canCast } from './sim/combat'
+import { canBuffer } from './sim/combat'
 import { angle, clamp, dist, point } from './sim/navigation'
 import { selectTarget } from './target'
 
@@ -155,7 +155,7 @@ export class TouchInput {
     const dead = 7
     let heading = p.direction ?? p.angle
     let reach = s.range
-    this.invalid = a.cancelling || !canCast(p, a.index)
+    this.invalid = a.cancelling || !canBuffer(p, a.index)
     if (s.type !== 'self' && length > dead) {
       heading = Math.atan2(y / Y, x)
       if (s.type === 'circle') {
@@ -168,7 +168,11 @@ export class TouchInput {
         reach *= Math.min(1, (length - dead) / (limit - dead))
       }
     } else if (s.type !== 'dash' && s.type !== 'self') {
-      const enemy = selectTarget(p, this.w.units, 'auto', s, a.target)
+      const locked = this.w.focusTarget()
+      const enemy =
+        locked && dist(p, locked) <= s.range + locked.r
+          ? locked
+          : selectTarget(p, this.w.units, 'auto', s, a.target)
       a.target = enemy?.id ?? 0
       if (enemy) {
         heading = angle(p, enemy)
@@ -185,7 +189,7 @@ export class TouchInput {
       this.adjust(a, e)
       if (a.cancelling) this.notice('已取消施法')
       else if (!this.invalid) this.send({ type: 'cast', index: a.index })
-      else this.notice(canCast(this.w.player, a.index) ? '无目标，拖动可指定方向' : '暂时无法施法')
+      else this.notice(canBuffer(this.w.player, a.index) ? '无目标，拖动可指定方向' : '暂时无法施法')
     }
     this.clear(e.pointerId)
   }

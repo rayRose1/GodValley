@@ -1,0 +1,14 @@
+
+> gods-arena@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 37 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.50 kB │ gzip:  0.33 kB
+dist/assets/index-3j6-bEXW.css  30.60 kB │ gzip:  9.25 kB
+dist/assets/index-DkW83LLm.js   83.78 kB │ gzip: 34.07 kB
+
+✓ built in 126ms

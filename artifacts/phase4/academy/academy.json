@@ -1,0 +1,159 @@
+{
+  "browser": "158.0.8127.109",
+  "errors": [],
+  "runs": [
+    {
+      "platform": "touch",
+      "hero": "孙悟空",
+      "trace": {
+        "self.sweep": 1,
+        "damage": 7,
+        "self.sword": 1,
+        "target.hero": 1,
+        "self.hit": 1,
+        "self.echo": 1,
+        "self.clones": 1,
+        "self.cloneHit": 3,
+        "self.cloud": 1
+      },
+      "damage": 673
+    },
+    {
+      "platform": "touch",
+      "hero": "玄岳",
+      "trace": {
+        "self.bash": 1,
+        "damage": 2,
+        "self.warn": 1,
+        "self.seal": 1,
+        "self.guard": 1
+      },
+      "damage": 326
+    },
+    {
+      "platform": "touch",
+      "hero": "灵汐",
+      "trace": {
+        "self.petal": 1,
+        "damage": 6,
+        "self.hit": 1,
+        "self.bloom": 1,
+        "heal": 6,
+        "self.tide": 1
+      },
+      "damage": 292
+    },
+    {
+      "platform": "pc",
+      "hero": "孙悟空",
+      "trace": {
+        "self.sweep": 1,
+        "damage": 7,
+        "self.sword": 1,
+        "target.hero": 1,
+        "self.hit": 1,
+        "self.echo": 1,
+        "self.clones": 1,
+        "self.cloneHit": 3,
+        "self.cloud": 1
+      },
+      "damage": 673
+    },
+    {
+      "platform": "pc",
+      "hero": "玄岳",
+      "trace": {
+        "self.bash": 1,
+        "damage": 2,
+        "self.warn": 1,
+        "self.seal": 1,
+        "self.guard": 1
+      },
+      "damage": 326
+    },
+    {
+      "platform": "pc",
+      "hero": "灵汐",
+      "trace": {
+        "self.petal": 1,
+        "damage": 6,
+        "self.hit": 1,
+        "self.bloom": 1,
+        "heal": 6,
+        "self.tide": 1
+      },
+      "damage": 292
+    }
+  ],
+  "views": [
+    {
+      "width": 375,
+      "height": 667,
+      "selector": ".choice button,.skill,.passive,#difficulty",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "selector": ".choice button,.skill,.passive,#difficulty",
+      "errors": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "selector": ".choice button,.skill,.passive,#difficulty",
+      "errors": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "selector": ".team button",
+      "errors": []
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "selector": ".choice button,.skill,.passive,#difficulty",
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "selector": ".choice button,.skill,.passive,#difficulty",
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "selector": ".drills button",
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "selector": ".drills button",
+      "errors": []
+    }
+  ],
+  "camp": {
+    "time": 70.7,
+    "x": 48.94595626916945,
+    "y": 5.860410596131411,
+    "guardian": {
+      "id": 17,
+      "team": 2,
+      "kind": "golem",
+      "role": 0,
+      "name": "玄曜",
+      "hp": 2750,
+      "x": 50,
+      "y": 7.6,
+      "hidden": false,
+      "protected": false,
+      "r": 1.08,
+      "range": 2.65
+    },
+    "after": 2620
+  },
+  "passed": true
+}

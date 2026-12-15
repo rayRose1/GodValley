@@ -1,10 +1,13 @@
+import { gearIcon } from './equipmentArt'
 import { World, HEROES } from './sim'
 import { art } from './sprites'
 export const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
 export const time = (s: number) =>
   [s / 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':')
 export const img = (i: number | string) => '<img draggable="false" src="' + art(i) + '" alt="">'
-export const icons = [3, 7, 11, 12, 13, 14]
+// 12 至 15 保留给旧装备与回城图标。
+export const skillIcon = (role: number, index: number) =>
+  img((role < 3 ? role * 4 : 16 + (role - 3) * 3) + index)
 export const path = (name: string) => {
   const d: Record<string, string> = {
     settings:
@@ -38,7 +41,11 @@ export const btn = (k: string, title: string) =>
 export function hud(w: World) {
   const p = w.player
   return (
-    '<canvas id="field" tabindex="-1" aria-label="战场，WASD、方向键或按住右键移动"></canvas><section id="hud"><canvas width="400" height="128" id="mini"></canvas><div id="score"></div><div class="tools">' +
+    '<canvas id="field" tabindex="-1" aria-label="战场，WASD、方向键或按住右键移动"></canvas><section id="hud"><canvas width="400" height="128" id="mini"></canvas>' +
+    (w.training
+      ? '<button id="score" data-a="drills" aria-label="训练设置"></button>'
+      : '<div id="score"></div>') +
+    '<div class="tools">' +
     btn('stats', '战绩 Tab') +
     btn('settings', '设置 Esc') +
     '</div><div id="notice"></div><div id="state"></div><div class="hero">' +
@@ -56,7 +63,7 @@ export function hud(w: World) {
           ' · ' +
           s.desc +
           '">' +
-          img(p.role * 4 + i) +
+          skillIcon(p.role, i) +
           '<b></b><kbd>' +
           'QER'[i] +
           '/' +
@@ -75,19 +82,26 @@ export function hud(w: World) {
 }
 export function sync(w: World) {
   const p = w.player
-  $('#score').innerHTML = '<b>' + w.score[0] + '</b>' + time(w.time) + '<b>' + w.score[1] + '</b>'
-  $('#lv').innerText = String(p.level)
-  $('#kda').innerText = p.kills + ' / ' + p.deaths + ' / ' + p.assists
-  $('#shop b').innerText = String(Math.floor(p.gold))
+  const score = $('#score')
+  const key = w.training ? String(Math.round(p.damage)) : Math.floor(w.time) + '-' + w.score.join('-')
+  if (score.dataset.key !== key) {
+    score.dataset.key = key
+    score.innerHTML = w.training
+      ? '训练设置　伤害 ' + key
+      : '<b>' + w.score[0] + '</b>' + time(w.time) + '<b>' + w.score[1] + '</b>'
+  }
+  $('#lv').textContent = String(p.level)
+  $('#kda').textContent = p.kills + ' / ' + p.deaths + ' / ' + p.assists
+  $('#shop b').textContent = String(Math.floor(p.gold))
   $('#hp').style.setProperty('--hp', (p.hp / p.maxHp) * 100 + '%')
-  $('#hp').innerText = Math.ceil(p.hp) + ' / ' + p.maxHp
+  $('#hp').textContent = Math.ceil(p.hp) + ' / ' + p.maxHp
   $('#xp').style.width = (p.xp / p.nextXp) * 100 + '%'
   const items = $('#items')
   if (items.dataset.list !== String(p.items)) {
     items.dataset.list = String(p.items)
     items.innerHTML = Array.from(
       { length: 6 },
-      (_, i) => '<i>' + (i < p.items.length ? img(icons[p.items[i]]) : '') + '</i>',
+      (_, i) => '<i>' + (i < p.items.length ? gearIcon(p.items[i]) : '') + '</i>',
     ).join('')
   }
   document
@@ -96,6 +110,21 @@ export function sync(w: World) {
       (e, i) =>
         (e.textContent = p.cd[i] > 0 ? (p.cd[i] < 1 ? p.cd[i].toFixed(1) : String(Math.ceil(p.cd[i]))) : ''),
     )
-  $('#state').innerText =
-    p.hp <= 0 ? '等待复活  ' + Math.ceil(p.respawn) : p.recall ? '正在回城  ' + p.recall.toFixed(1) : ''
+  $('#state').textContent =
+    p.hp <= 0
+      ? '等待复活  ' + Math.ceil(p.respawn) + (w.deathRecap ? '　' + w.deathRecap : '')
+      : p.recall
+        ? '正在回城  ' + p.recall.toFixed(1)
+        : w.underFire()
+          ? '敌方建筑正在攻击你'
+          : p.echoUntil > w.time
+            ? '叠影 · 强化普攻 ' + (p.echoUntil - w.time).toFixed(1) + ' 秒'
+            : p.shield > 0
+              ? '玄甲护盾 · ' + p.shield
+              : ''
+  $('#state').classList.toggle(
+    'bonus',
+    p.alive && !p.recall && !w.underFire() && (p.echoUntil > w.time || p.shield > 0),
+  )
+  $('#state').classList.toggle('danger', p.alive && w.underFire())
 }
